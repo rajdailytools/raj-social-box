@@ -1,0 +1,6 @@
+{
+  "name": "RajSocialBox",
+  "description": "Free social media tools to create, manage, and grow. Powerful online utilities for creators, marketers, influencers, and businesses — part of the RajToolBox Network founded by Raj Singh Sengar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

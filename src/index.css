@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand-purple: #6D28D9;
+  --color-brand-pink: #EC4899;
+  --color-brand-cyan: #06B6D4;
+  --color-surface-light: #FAF5FF;
+  --color-surface-dark: #160D2B;
+  --color-card-dark: #20143B;
+  --color-ink-main: #24143D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF5FF;
+    color: #24143D;
+  }
+
+  .dark body {
+    background-color: #160D2B;
+    color: #F5F0FF;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #6D28D9;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(90deg, #6D28D9 0%, #EC4899 65%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-gradient-bg {
+  background: linear-gradient(135deg, #6D28D9 0%, #EC4899 100%);
+}
+
+.brand-gradient-bg:hover {
+  background: linear-gradient(135deg, #5B21B6 0%, #DB2777 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
