@@ -26,6 +26,7 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from '../components/SeoHead';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 const HOME_FAQS = [
   {
@@ -241,6 +242,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Mobile-only 320x50 Ad Placement (below hero, well away from CTAs) */}
+      <div className="md:hidden max-w-7xl mx-auto px-0 sm:px-4 pt-8">
+        <AdsterraBanner unit="320x50" viewport="mobile" />
+      </div>
 
       {/* 2. FEATURED TOOLS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
@@ -600,6 +606,11 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Native Ad Placement between content sections */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* 8. RELATED INFORMATION & CREATOR GUIDES */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-purple-100/80 dark:border-purple-900/40">

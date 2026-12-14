@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Search } from 'lucide-react';
 import { ARTICLES, ARTICLE_CATEGORIES } from '../data/articles';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 export const ArticlesDirectoryPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -145,6 +146,10 @@ export const ArticlesDirectoryPage: React.FC = () => {
             ))}
           </div>
         )}
+
+        <div className="mt-12">
+          <AdsterraNativeBanner />
+        </div>
       </div>
     </>
   );

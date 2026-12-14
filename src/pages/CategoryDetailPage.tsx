@@ -5,6 +5,7 @@ import { getToolsByCategory } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 import { NotFoundPage } from './NotFoundPage';
 
 export const CategoryDetailPage: React.FC = () => {
@@ -58,10 +59,20 @@ export const CategoryDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        {/* Mobile-only 320x50 Banner below category intro */}
+        <div className="md:hidden mb-8 -mx-4 sm:mx-0">
+          <AdsterraBanner key={`${category.slug}-320x50`} unit="320x50" viewport="mobile" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {tools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
+        </div>
+
+        {/* Native Banner below category tool listing */}
+        <div className="mb-12">
+          <AdsterraNativeBanner key={`${category.slug}-native`} />
         </div>
 
         <div className="pt-10 border-t border-purple-100 dark:border-purple-900/50">

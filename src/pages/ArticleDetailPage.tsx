@@ -7,6 +7,7 @@ import { SITE_CONFIG } from '../data/categories';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SeoHead, buildBreadcrumbSchema, buildFaqSchema } from '../components/SeoHead';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 import { NotFoundPage } from './NotFoundPage';
 
 export const ArticleDetailPage: React.FC = () => {
@@ -65,8 +66,9 @@ export const ArticleDetailPage: React.FC = () => {
         ]}
       />
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-10">
-        {/* Breadcrumb & Header */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 xl:flex xl:items-start xl:justify-center xl:gap-8">
+        <article className="w-full max-w-4xl mx-auto xl:mx-0 min-w-0 space-y-10">
+          {/* Breadcrumb & Header */}
         <header className="space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500 dark:text-purple-300/75 flex flex-wrap items-center gap-2">
             <Link to="/" className="hover:text-[#6D28D9]">Home</Link>
@@ -102,37 +104,55 @@ export const ArticleDetailPage: React.FC = () => {
           </div>
         </header>
 
+        {/* Mobile-only 320x50 Banner below article header */}
+        <div className="md:hidden -mx-4 sm:mx-0">
+          <AdsterraBanner key={`${article.slug}-320x50`} unit="320x50" viewport="mobile" />
+        </div>
+
         {/* Main Content Body */}
         <div className="bg-white dark:bg-[#20143B] rounded-[24px] border border-purple-100 dark:border-purple-800/60 p-6 sm:p-9 space-y-8 shadow-xs">
           <p className="text-base sm:text-lg leading-relaxed text-[#24143D]/90 dark:text-purple-100 font-medium">
             {article.intro}
           </p>
 
-          {article.sections.map((section) => (
-            <section key={section.h2} className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#24143D] dark:text-white tracking-tight">
-                {section.h2}
-              </h2>
-              {section.paragraphs.map((p, idx) => (
-                <p key={idx} className="text-[15px] sm:text-base leading-relaxed text-slate-600 dark:text-purple-200/85">
-                  {p}
-                </p>
-              ))}
-              {section.subSections && (
-                <div className="space-y-4 pt-1">
-                  {section.subSections.map((sub) => (
-                    <div key={sub.h3} className="space-y-1.5">
-                      <h3 className="text-base sm:text-lg font-bold text-[#24143D] dark:text-white">
-                        {sub.h3}
-                      </h3>
-                      <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-purple-200/80">
-                        {sub.body}
-                      </p>
-                    </div>
-                  ))}
+          {article.sections.map((section, sectionIdx) => (
+            <React.Fragment key={section.h2}>
+              <section className="space-y-4">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#24143D] dark:text-white tracking-tight">
+                  {section.h2}
+                </h2>
+                {section.paragraphs.map((p, idx) => (
+                  <p key={idx} className="text-[15px] sm:text-base leading-relaxed text-slate-600 dark:text-purple-200/85">
+                    {p}
+                  </p>
+                ))}
+                {section.subSections && (
+                  <div className="space-y-4 pt-1">
+                    {section.subSections.map((sub) => (
+                      <div key={sub.h3} className="space-y-1.5">
+                        <h3 className="text-base sm:text-lg font-bold text-[#24143D] dark:text-white">
+                          {sub.h3}
+                        </h3>
+                        <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-purple-200/80">
+                          {sub.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              {/* Single 300x250 in-article placement after the first meaningful content section */}
+              {sectionIdx === 0 && article.sections.length > 1 && (
+                <div className="py-2 -mx-4 sm:mx-0">
+                  <AdsterraBanner
+                    key={`${article.slug}-300x250`}
+                    unit="300x250"
+                    viewport="all"
+                  />
                 </div>
               )}
-            </section>
+            </React.Fragment>
           ))}
 
           {/* Practical Example Box */}
@@ -149,6 +169,9 @@ export const ArticleDetailPage: React.FC = () => {
             </p>
           </section>
         </div>
+
+        {/* Native Banner below main article content */}
+        <AdsterraNativeBanner key={`${article.slug}-native`} />
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (
@@ -210,7 +233,17 @@ export const ArticleDetailPage: React.FC = () => {
             </div>
           </section>
         )}
-      </article>
+        </article>
+
+        {/* Optional Desktop Sidebar 160x300 Placement (xl screens only where spacious rail exists) */}
+        <div className="hidden xl:block w-[176px] shrink-0 sticky top-24">
+          <AdsterraBanner
+            key={`${article.slug}-160x300`}
+            unit="160x300"
+            viewport="xl-desktop"
+          />
+        </div>
+      </div>
     </>
   );
 };
