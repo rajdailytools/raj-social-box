@@ -11,7 +11,7 @@ export const CategoriesPage: React.FC = () => {
     <>
       <SeoHead
         title="Social Media Tool Categories – RajSocialBox"
-        description="Explore all 8 social media tool categories on RajSocialBox: Instagram, Facebook, YouTube, Content Creation, Hashtags, Analytics, Content Planning, and Marketing."
+        description={`Explore all ${CATEGORIES.length} social media tool categories on RajSocialBox across Instagram, YouTube, Facebook, TikTok, LinkedIn, Pinterest, Analytics, and Planning.`}
         canonicalPath="/categories"
         schemas={[
           buildBreadcrumbSchema([
@@ -33,7 +33,7 @@ export const CategoriesPage: React.FC = () => {
             Social Media Tool Categories
           </h1>
           <p className="mt-2.5 text-base text-slate-600 dark:text-purple-200/80">
-            Every creator workflow organized into 8 focused collections across platforms and marketing stages.
+            Every creator workflow organized into {CATEGORIES.length} focused collections across platforms and marketing stages.
           </p>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { CountryDefinition, CountrySlug, getCountryBySlug } from '../data/countries';
 
 interface AppContextValue {
   theme: 'light' | 'dark';
@@ -8,12 +9,19 @@ interface AppContextValue {
   isBookmarked: (slug: string) => boolean;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
+  selectedCountry: CountrySlug | 'all';
+  selectedCountryData: CountryDefinition | null;
+  setSelectedCountry: (country: CountrySlug | 'all') => void;
+  rememberCountry: boolean;
+  setRememberCountry: (remember: boolean) => void;
 }
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const BOOKMARKS_KEY = 'rsb-bookmarked-tools';
 const THEME_KEY = 'rsb-theme';
+const COUNTRY_KEY = 'rsb-preferred-country';
+const REMEMBER_COUNTRY_KEY = 'rsb-remember-country';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -35,6 +43,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
     } catch {
       return [];
+    }
+  });
+
+  const [rememberCountry, setRememberCountryState] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      const raw = localStorage.getItem(REMEMBER_COUNTRY_KEY);
+      return raw === null ? true : raw === 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const [selectedCountry, setSelectedCountryState] = useState<CountrySlug | 'all'>(() => {
+    if (typeof window === 'undefined') return 'all';
+    try {
+      const shouldRemember = localStorage.getItem(REMEMBER_COUNTRY_KEY);
+      if (shouldRemember === 'false') return 'all';
+      const saved = localStorage.getItem(COUNTRY_KEY);
+      if (saved && getCountryBySlug(saved)) {
+        return saved as CountrySlug;
+      }
+      return 'all';
+    } catch {
+      return 'all';
     }
   });
 
@@ -63,6 +96,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [bookmarks]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(REMEMBER_COUNTRY_KEY, String(rememberCountry));
+      if (!rememberCountry) {
+        localStorage.removeItem(COUNTRY_KEY);
+      } else if (selectedCountry !== 'all') {
+        localStorage.setItem(COUNTRY_KEY, selectedCountry);
+      } else {
+        localStorage.removeItem(COUNTRY_KEY);
+      }
+    } catch {
+      // ignore
+    }
+  }, [rememberCountry, selectedCountry]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -85,6 +133,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const isBookmarked = (slug: string) => bookmarks.includes(slug);
 
+  const setSelectedCountry = (country: CountrySlug | 'all') => {
+    setSelectedCountryState(country);
+  };
+
+  const setRememberCountry = (remember: boolean) => {
+    setRememberCountryState(remember);
+  };
+
+  const selectedCountryData =
+    selectedCountry === 'all' ? null : getCountryBySlug(selectedCountry) || null;
+
   return (
     <AppContext.Provider
       value={{
@@ -95,6 +154,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isBookmarked,
         searchOpen,
         setSearchOpen,
+        selectedCountry,
+        selectedCountryData,
+        setSelectedCountry,
+        rememberCountry,
+        setRememberCountry,
       }}
     >
       {children}

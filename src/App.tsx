@@ -7,9 +7,8 @@ import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
+import { CountryDetailPage } from './pages/CountryDetailPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { ArticlesDirectoryPage } from './pages/ArticlesDirectoryPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import {
   AboutPage,
   ContactPage,
@@ -31,7 +30,10 @@ export default function App() {
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/category/:slug" element={<CategoryDetailPage />} />
 
-            {/* All 18 Direct Tool Routes */}
+            {/* 10 International Country Routes */}
+            <Route path="/country/:slug" element={<CountryDetailPage />} />
+
+            {/* All Published Direct Tool Routes */}
             {TOOLS.map((tool) => (
               <Route
                 key={tool.slug}
@@ -40,10 +42,6 @@ export default function App() {
               />
             ))}
 
-            {/* 30 SEO Article Routes */}
-            <Route path="/articles" element={<ArticlesDirectoryPage />} />
-            <Route path="/articles/:slug" element={<ArticleDetailPage />} />
-
             {/* 5 Trust & Legal Pages */}
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -51,7 +49,7 @@ export default function App() {
             <Route path="/terms-and-conditions" element={<TermsPage />} />
             <Route path="/disclaimer" element={<DisclaimerPage />} />
 
-            {/* 404 Catch-All */}
+            {/* 404 Catch-All (tools-only: no blog/article routes) */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Layout>

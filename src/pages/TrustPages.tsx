@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Mail, ShieldCheck, Send } from 'lucide-react';
 import { SITE_CONFIG } from '../data/categories';
+import { TOOLS } from '../data/tools';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 
 const TrustWrapper: React.FC<{
@@ -80,8 +81,8 @@ export const AboutPage: React.FC = () => (
           platform rules, automate spam engagement, or show made-up search volumes.
         </li>
         <li>
-          <strong>Practical Education:</strong> Every utility is paired with real examples, verified
-          platform specifications, and in-depth creator guides.
+          <strong>Practical, Tools-Only Utility:</strong> Every tool includes real inputs, clear validation,
+          examples, and platform specifications—keeping RajSocialBox.online fast and focused.
         </li>
       </ul>
     </div>
@@ -276,7 +277,7 @@ export const PrivacyPolicyPage: React.FC = () => (
     <div className="space-y-2">
       <h2 className="text-lg font-bold text-[#24143D] dark:text-white">1. Client-Side Tool Processing</h2>
       <p>
-        All 18 tools on RajSocialBox—including the Social Media Image Resizer, YouTube Thumbnail Size
+        All {TOOLS.length} tools on RajSocialBox—including the Social Media Image Resizer, YouTube Thumbnail Size
         Checker, Bio/Caption Generators, and Analytics Calculators—execute locally inside your browser.
         Images you upload for resizing or validation are never transmitted to or stored on our servers.
       </p>
@@ -285,10 +286,10 @@ export const PrivacyPolicyPage: React.FC = () => (
     <div className="space-y-2">
       <h2 className="text-lg font-bold text-[#24143D] dark:text-white">2. Local Browser Storage</h2>
       <p>
-        Planning utilities (Content Calendar, Post Scheduler, Campaign Planner), bookmarked tools, and
-        your Light/Dark theme preference are saved exclusively in your browser’s <code>localStorage</code>{' '}
-        so your drafts remain available on your device. You may clear this data at any time through your
-        browser settings or each tool’s Reset control.
+        Planning utilities (Content Calendar, Post Scheduler, Campaign Planner), bookmarked tools, your
+        optional Remember My Country preference, and your Light/Dark theme preference are saved exclusively in
+        your browser’s <code>localStorage</code>. You may clear this data at any time through your browser
+        settings or each tool’s Reset control.
       </p>
     </div>
 
@@ -332,7 +333,7 @@ export const TermsPage: React.FC = () => (
     <div className="space-y-2">
       <h2 className="text-lg font-bold text-[#24143D] dark:text-white">1. Permitted Use</h2>
       <p>
-        RajSocialBox provides free browser-based utilities and educational articles for lawful content
+        RajSocialBox provides free browser-based social media tools and utilities for lawful content
         creation, planning, formatting, and marketing analysis. You remain solely responsible for any
         content you publish to third-party social networks and for complying with each platform’s own
         terms of service.

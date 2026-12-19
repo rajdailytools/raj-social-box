@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, BookOpen, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { ToolDefinition, getToolBySlug } from '../data/tools';
 import { getCategoryBySlug } from '../data/categories';
-import { getArticleBySlug } from '../data/articles';
 import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
@@ -34,6 +33,18 @@ import { ToolYoutubeThumbnailChecker } from '../components/tools/ToolYoutubeThum
 import { ToolFacebookFormatter } from '../components/tools/ToolFacebookFormatter';
 import { ToolLinkGenerator } from '../components/tools/ToolLinkGenerator';
 import { ToolCampaignPlanner } from '../components/tools/ToolCampaignPlanner';
+import { ToolYoutubeChannelNameGenerator } from '../components/tools/ToolYoutubeChannelNameGenerator';
+import { ToolYoutubeWatchTimeCalculator } from '../components/tools/ToolYoutubeWatchTimeCalculator';
+import { ToolYoutubeRevenueEstimator } from '../components/tools/ToolYoutubeRevenueEstimator';
+import { ToolInstagramReelIdeaGenerator } from '../components/tools/ToolInstagramReelIdeaGenerator';
+import { ToolFacebookEngagementCalculator } from '../components/tools/ToolFacebookEngagementCalculator';
+import { ToolTiktokCaptionGenerator } from '../components/tools/ToolTiktokCaptionGenerator';
+import { ToolTiktokUsernameGenerator } from '../components/tools/ToolTiktokUsernameGenerator';
+import { ToolTiktokEngagementCalculator } from '../components/tools/ToolTiktokEngagementCalculator';
+import { ToolLinkedinHeadlineGenerator } from '../components/tools/ToolLinkedinHeadlineGenerator';
+import { ToolLinkedinPostGenerator } from '../components/tools/ToolLinkedinPostGenerator';
+import { ToolPinterestPinGenerator } from '../components/tools/ToolPinterestPinGenerator';
+import { ToolPostingTimePlanner } from '../components/tools/ToolPostingTimePlanner';
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'social-media-bio-generator': ToolBioGenerator,
@@ -54,6 +65,18 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'facebook-post-formatter': ToolFacebookFormatter,
   'social-media-link-generator': ToolLinkGenerator,
   'social-media-campaign-planner': ToolCampaignPlanner,
+  'youtube-channel-name-generator': ToolYoutubeChannelNameGenerator,
+  'youtube-watch-time-calculator': ToolYoutubeWatchTimeCalculator,
+  'youtube-revenue-estimator': ToolYoutubeRevenueEstimator,
+  'instagram-reel-idea-generator': ToolInstagramReelIdeaGenerator,
+  'facebook-engagement-calculator': ToolFacebookEngagementCalculator,
+  'tiktok-caption-generator': ToolTiktokCaptionGenerator,
+  'tiktok-username-generator': ToolTiktokUsernameGenerator,
+  'tiktok-engagement-calculator': ToolTiktokEngagementCalculator,
+  'linkedin-headline-generator': ToolLinkedinHeadlineGenerator,
+  'linkedin-post-generator': ToolLinkedinPostGenerator,
+  'pinterest-pin-generator': ToolPinterestPinGenerator,
+  'social-media-posting-time-planner': ToolPostingTimePlanner,
 };
 
 interface ToolDetailPageProps {
@@ -69,10 +92,6 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ tool }) => {
   const relatedTools = tool.relatedToolSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolDefinition => Boolean(t));
-
-  const relatedArticles = tool.relatedArticleSlugs
-    .map((s) => getArticleBySlug(s))
-    .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -252,28 +271,18 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ tool }) => {
             </div>
           ))}
 
-          {relatedArticles.length > 0 && (
+          {tool.externalGuideUrl && (
             <div className="pt-5 border-t border-purple-100 dark:border-purple-800/50">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#EC4899] mb-3">
-                Related Creator Guides
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {relatedArticles.map((art) => (
-                  <Link
-                    key={art.slug}
-                    to={`/articles/${art.slug}`}
-                    className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-purple-100 dark:border-purple-800/60 hover:border-[#6D28D9] transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <BookOpen className="w-4 h-4 text-[#6D28D9] dark:text-[#06B6D4] shrink-0" />
-                      <span className="text-sm font-semibold text-[#24143D] dark:text-white truncate">
-                        {art.title}
-                      </span>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#EC4899] shrink-0" />
-                  </Link>
-                ))}
-              </div>
+              <a
+                href={tool.externalGuideUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-[#E9DDF5] dark:border-purple-800/60 hover:border-[#6D28D9] text-sm font-bold text-[#6D28D9] dark:text-[#06B6D4] transition-colors"
+              >
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>Learn how to use this social media tool</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
             </div>
           )}
         </section>

@@ -6,12 +6,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-brand-purple: #6D28D9;
+  --color-brand-violet: #9333EA;
   --color-brand-pink: #EC4899;
   --color-brand-cyan: #06B6D4;
   --color-surface-light: #FAF5FF;
   --color-surface-dark: #160D2B;
   --color-card-dark: #20143B;
-  --color-ink-main: #24143D;
+  --color-ink-main: #24133F;
+  --color-ink-secondary: #78678F;
+  --color-border-light: #E9DDF5;
 }
 
 @layer base {
@@ -22,7 +25,7 @@
 
   body {
     background-color: #FAF5FF;
-    color: #24143D;
+    color: #24133F;
   }
 
   .dark body {

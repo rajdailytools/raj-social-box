@@ -1,3 +1,16 @@
+import { ALL_COUNTRY_SLUGS, CountrySlug } from './countries';
+import {
+  ContentType,
+  EXISTING_TOOL_TAXONOMY,
+  SocialPlatform,
+  ToolFilterCategory,
+  ToolStatus,
+  ToolType,
+} from './toolTaxonomy';
+import { NEW_TOOLS } from './newTools';
+
+export type { ContentType, SocialPlatform, ToolFilterCategory, ToolStatus, ToolType };
+
 export interface ToolFaq {
   question: string;
   answer: string;
@@ -45,10 +58,26 @@ export interface ToolDefinition {
     | 'ScanSearch'
     | 'Type'
     | 'Link2'
-    | 'ClipboardList';
+    | 'ClipboardList'
+    | 'Film'
+    | 'Timer'
+    | 'DollarSign'
+    | 'Briefcase'
+    | 'Pin'
+    | 'Globe'
+    | 'PlaySquare'
+    | 'Calculator';
   featured: boolean;
   popular: boolean;
   recentlyAdded: boolean;
+  status?: ToolStatus;
+  platforms?: SocialPlatform[];
+  filterCategories?: ToolFilterCategory[];
+  toolType?: ToolType;
+  contentTypes?: ContentType[];
+  countries?: CountrySlug[];
+  keywords?: string[];
+  externalGuideUrl?: string;
   howToSteps: string[];
   examples: ToolExample[];
   referenceTitle?: string;
@@ -63,7 +92,7 @@ export interface ToolDefinition {
   relatedArticleSlugs: string[];
 }
 
-export const TOOLS: ToolDefinition[] = [
+const RAW_EXISTING_TOOLS: ToolDefinition[] = [
   {
     id: 'social-media-bio-generator',
     slug: 'social-media-bio-generator',
@@ -1362,6 +1391,108 @@ export const TOOLS: ToolDefinition[] = [
   },
 ];
 
+const ENRICHED_EXISTING_TOOLS: ToolDefinition[] = RAW_EXISTING_TOOLS.map((tool) => {
+  const tax = EXISTING_TOOL_TAXONOMY[tool.slug];
+  return {
+    ...tool,
+    status: tax?.status ?? 'published',
+    platforms: tax?.platforms ?? ['Instagram'],
+    filterCategories: tax?.filterCategories ?? [],
+    toolType: tax?.toolType ?? 'Generators',
+    contentTypes: tax?.contentTypes ?? ['Posts'],
+    countries: tax?.countries ?? ALL_COUNTRY_SLUGS,
+    keywords: tax?.keywords ?? [],
+    externalGuideUrl: tax?.externalGuideUrl,
+  };
+});
+
+export const ALL_TOOLS: ToolDefinition[] = [...ENRICHED_EXISTING_TOOLS, ...NEW_TOOLS];
+
+/**
+ * Only published tools are exposed publicly across listings, search, and sitemap.
+ */
+export const TOOLS: ToolDefinition[] = ALL_TOOLS.filter((t) => (t.status ?? 'published') === 'published');
+
+export type ToolSortOption = 'relevant' | 'recent' | 'alphabetical';
+
+export interface ToolFilterParams {
+  query?: string;
+  country?: CountrySlug | 'all';
+  platform?: SocialPlatform | 'all';
+  filterCategory?: ToolFilterCategory | 'all';
+  toolType?: ToolType | 'all';
+  contentType?: ContentType | 'all';
+  sortBy?: ToolSortOption;
+  savedOnly?: boolean;
+  bookmarks?: string[];
+}
+
+export function searchAndFilterTools(params: ToolFilterParams): ToolDefinition[] {
+  const q = (params.query || '').trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  const matched = TOOLS.filter((tool) => {
+    if (params.savedOnly && params.bookmarks && !params.bookmarks.includes(tool.slug)) {
+      return false;
+    }
+    if (params.country && params.country !== 'all') {
+      if (!tool.countries?.includes(params.country)) return false;
+    }
+    if (params.platform && params.platform !== 'all') {
+      if (!tool.platforms?.includes(params.platform)) return false;
+    }
+    if (params.filterCategory && params.filterCategory !== 'all') {
+      if (!tool.filterCategories?.includes(params.filterCategory)) return false;
+    }
+    if (params.toolType && params.toolType !== 'all') {
+      if (tool.toolType !== params.toolType) return false;
+    }
+    if (params.contentType && params.contentType !== 'all') {
+      if (!tool.contentTypes?.includes(params.contentType)) return false;
+    }
+    if (terms.length > 0) {
+      const haystack = [
+        tool.name,
+        tool.shortTitle,
+        tool.description,
+        tool.badgeLabel,
+        tool.toolType || '',
+        ...(tool.platforms || []),
+        ...(tool.filterCategories || []),
+        ...(tool.contentTypes || []),
+        ...(tool.keywords || []),
+        ...(tool.countries || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!terms.every((term) => haystack.includes(term))) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  const sortBy = params.sortBy || 'relevant';
+  return [...matched].sort((a, b) => {
+    if (sortBy === 'alphabetical') {
+      return a.name.localeCompare(b.name);
+    }
+    if (sortBy === 'recent') {
+      if (a.recentlyAdded !== b.recentlyAdded) return a.recentlyAdded ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    }
+    // Most relevant: prioritize query name match, then featured, then popular
+    if (q) {
+      const aName = a.name.toLowerCase().includes(q) ? 1 : 0;
+      const bName = b.name.toLowerCase().includes(q) ? 1 : 0;
+      if (aName !== bName) return bName - aName;
+    }
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    if (a.popular !== b.popular) return a.popular ? -1 : 1;
+    return 0;
+  });
+}
+
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return TOOLS.find((t) => t.slug === slug);
 }
@@ -1369,3 +1500,12 @@ export function getToolBySlug(slug: string): ToolDefinition | undefined {
 export function getToolsByCategory(categorySlug: string): ToolDefinition[] {
   return TOOLS.filter((t) => t.categories.includes(categorySlug));
 }
+
+export function getToolsByPlatform(platform: SocialPlatform): ToolDefinition[] {
+  return TOOLS.filter((t) => t.platforms?.includes(platform));
+}
+
+export function getToolsByCountry(countrySlug: CountrySlug): ToolDefinition[] {
+  return TOOLS.filter((t) => t.countries?.includes(countrySlug));
+}
+

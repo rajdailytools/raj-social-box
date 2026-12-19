@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
+import { TOOLS } from '../data/tools';
 import { SeoHead } from '../components/SeoHead';
 
 export const NotFoundPage: React.FC = () => {
@@ -8,7 +9,7 @@ export const NotFoundPage: React.FC = () => {
     <>
       <SeoHead
         title="Page Not Found (404) – RajSocialBox"
-        description="The page you requested could not be found on RajSocialBox. Explore our 18 free social media tools and 30 creator guides."
+        description={`The page you requested could not be found on RajSocialBox. Explore our ${TOOLS.length} free social media tools.`}
         canonicalPath="/404"
         noindex
       />
@@ -20,12 +21,12 @@ export const NotFoundPage: React.FC = () => {
         <p className="font-mono text-sm font-bold uppercase tracking-widest text-[#EC4899]">
           Error 404
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#24143D] dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#24133F] dark:text-white tracking-tight">
           We Could Not Find That Page
         </h1>
-        <p className="text-base text-slate-600 dark:text-purple-200/80 leading-relaxed">
-          The tool or guide URL may have moved or been typed incorrectly. Jump back to the homepage or
-          browse all 18 social media utilities below.
+        <p className="text-base text-[#78678F] dark:text-purple-200/80 leading-relaxed">
+          The tool URL may have moved or been typed incorrectly. Jump back to the homepage or
+          browse all {TOOLS.length} free social media utilities below.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -38,9 +39,9 @@ export const NotFoundPage: React.FC = () => {
           </Link>
           <Link
             to="/tools"
-            className="px-6 py-3 rounded-xl bg-white dark:bg-[#20143B] border border-purple-200 dark:border-purple-800 text-sm font-bold text-[#24143D] dark:text-white"
+            className="px-6 py-3 rounded-xl bg-white dark:bg-[#20143B] border border-[#E9DDF5] dark:border-purple-800 text-sm font-bold text-[#24133F] dark:text-white"
           >
-            Browse All 18 Tools
+            Browse All {TOOLS.length} Tools
           </Link>
         </div>
       </div>

@@ -13,7 +13,11 @@ export interface CategoryDefinition {
     | 'Hash'
     | 'BarChart3'
     | 'Calendar'
-    | 'Megaphone';
+    | 'Megaphone'
+    | 'Film'
+    | 'Briefcase'
+    | 'Pin'
+    | 'MessageSquareQuote';
   image?: string;
   imageAlt?: string;
 }
@@ -21,6 +25,7 @@ export interface CategoryDefinition {
 export const SITE_CONFIG = {
   brandName: 'RajSocialBox',
   domain: 'https://rajsocialbox.online',
+  guidesDomain: 'https://rajsocialbox.info',
   tagline: 'Create Better Content. Grow Smarter.',
   description:
     'Powerful online social media tools for creators, marketers, influencers and businesses.',
@@ -45,21 +50,11 @@ export const CATEGORIES: CategoryDefinition[] = [
     name: 'Instagram Tools',
     shortLabel: 'INSTAGRAM',
     description:
-      'Write standout captions, discover structured username ideas, calculate engagement rates, and resize posts for Instagram feeds, Reels, and Stories.',
+      'Write standout captions, plan Reel ideas, discover structured username ideas, calculate engagement rates, and resize posts for Instagram.',
     accentColor: 'pink',
     iconName: 'Instagram',
     image: '/src/assets/images/category_content_creation_1796876378325.jpg',
     imageAlt: 'Creator smartphone tripod, camera, and planning notebook for Instagram content creation',
-  },
-  {
-    id: 'facebook-tools',
-    slug: 'facebook-tools',
-    name: 'Facebook Tools',
-    shortLabel: 'FACEBOOK',
-    description:
-      'Format clean Facebook posts with readable paragraph breaks, generate share links, and resize visual assets to recommended feed and cover dimensions.',
-    accentColor: 'cyan',
-    iconName: 'Share2',
   },
   {
     id: 'youtube-tools',
@@ -67,11 +62,51 @@ export const CATEGORIES: CategoryDefinition[] = [
     name: 'YouTube Tools',
     shortLabel: 'YOUTUBE',
     description:
-      'Craft high-clarity YouTube titles, structured video descriptions, organized keyword tag sets, and inspect thumbnail files against official size specs.',
+      'Craft YouTube titles, descriptions, tags, channel names, check thumbnails, and calculate watch time and rough RPM revenue estimates.',
     accentColor: 'pink',
     iconName: 'Youtube',
     image: '/src/assets/images/category_video_youtube_1796876377099.jpg',
     imageAlt: 'YouTube creator editing workstation with timeline display and studio microphone',
+  },
+  {
+    id: 'facebook-tools',
+    slug: 'facebook-tools',
+    name: 'Facebook Tools',
+    shortLabel: 'FACEBOOK',
+    description:
+      'Format clean Facebook posts, calculate Page engagement rate, generate share links, and resize visuals for feed and cover dimensions.',
+    accentColor: 'cyan',
+    iconName: 'Share2',
+  },
+  {
+    id: 'tiktok-tools',
+    slug: 'tiktok-tools',
+    name: 'TikTok Tools',
+    shortLabel: 'TIKTOK',
+    description:
+      'Draft searchable TikTok captions, build rule-validated usernames, generate niche hashtags, and measure engagement rate by views or followers.',
+    accentColor: 'cyan',
+    iconName: 'Film',
+  },
+  {
+    id: 'linkedin-tools',
+    slug: 'linkedin-tools',
+    name: 'LinkedIn Tools',
+    shortLabel: 'LINKEDIN',
+    description:
+      'Write crisp 220-character LinkedIn headlines, structure high-clarity posts with preview fold checks, and craft professional bios.',
+    accentColor: 'purple',
+    iconName: 'Briefcase',
+  },
+  {
+    id: 'pinterest-tools',
+    slug: 'pinterest-tools',
+    name: 'Pinterest Tools',
+    shortLabel: 'PINTEREST',
+    description:
+      'Pair SEO-friendly Pinterest Pin titles and 500-character descriptions, resize vertical 2:3 pins, and generate clean Pin share links.',
+    accentColor: 'pink',
+    iconName: 'Pin',
   },
   {
     id: 'social-media-content-tools',
@@ -101,7 +136,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     name: 'Social Media Analytics',
     shortLabel: 'ANALYTICS',
     description:
-      'Transparently calculate engagement rates and follower growth percentages with step-by-step mathematical formulas and zero account login required.',
+      'Transparently calculate engagement rates, watch time, RPM estimates, and follower growth percentages with step-by-step mathematical formulas.',
     accentColor: 'cyan',
     iconName: 'BarChart3',
     image: '/src/assets/images/category_analytics_growth_1796876378616.jpg',
@@ -113,7 +148,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     name: 'Content Planning Tools',
     shortLabel: 'PLANNING',
     description:
-      'Map out monthly and weekly publishing schedules, organize draft queues, and export structured calendar files from your browser.',
+      'Map out monthly and weekly publishing schedules, convert posting slots across 10 international time zones, and export calendar files.',
     accentColor: 'purple',
     iconName: 'Calendar',
     image: '/src/assets/images/category_analytics_growth_1796876378616.jpg',
