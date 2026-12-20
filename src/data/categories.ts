@@ -1,170 +1,284 @@
+export type CategoryOrbVariant =
+  | 'content'
+  | 'hashtags'
+  | 'instagram'
+  | 'facebook'
+  | 'youtube'
+  | 'tiktok'
+  | 'reels'
+  | 'design'
+  | 'video'
+  | 'analytics'
+  | 'scheduling'
+  | 'seo'
+  | 'profile'
+  | 'marketing'
+  | 'productivity';
+
 export interface CategoryDefinition {
   id: string;
   slug: string;
   name: string;
   shortLabel: string;
   description: string;
+  accentHex: string;
+  glowHex: string;
   accentColor: 'purple' | 'pink' | 'cyan';
-  iconName:
-    | 'Instagram'
-    | 'Share2'
-    | 'Youtube'
-    | 'Sparkles'
-    | 'Hash'
-    | 'BarChart3'
-    | 'Calendar'
-    | 'Megaphone'
-    | 'Film'
-    | 'Briefcase'
-    | 'Pin'
-    | 'MessageSquareQuote';
+  iconName: string;
+  orbVariant: CategoryOrbVariant;
   image?: string;
-  imageAlt?: string;
+  imageAlt: string;
 }
 
 export const SITE_CONFIG = {
   brandName: 'RajSocialBox',
   domain: 'https://rajsocialbox.online',
   guidesDomain: 'https://rajsocialbox.info',
-  tagline: 'Create Better Content. Grow Smarter.',
+  tagline: 'Create. Connect. Grow.',
   description:
-    'Powerful online social media tools for creators, marketers, influencers and businesses.',
+    'All-in-One Toolkit for Creators, Influencers & Businesses. Free browser-based social media tools and calculators.',
   founder: 'Raj Singh Sengar',
   network: 'RajToolBox Network',
   email: 'contact@rajsocialbox.online',
   networkEmail: 'rajtoolboxofficial@gmail.com',
-  heroImage: '/src/assets/images/hero_social_workspace_1796876374237.jpg',
+  heroImage: '/src/assets/images/hero_midnight_smartphone_1797752394420.jpg',
   heroImageAlt:
-    'Modern creator workspace showing a social media content calendar, engagement analytics charts, and post previews with purple, pink, and cyan accents',
-  categoryImages: {
-    content: '/src/assets/images/category_content_creation_1796876378325.jpg',
-    analytics: '/src/assets/images/category_analytics_growth_1796876378616.jpg',
-    youtube: '/src/assets/images/category_video_youtube_1796876377099.jpg',
-  },
+    'Futuristic 3D smartphone with glowing red and cyan neon energy rings, floating social media icons, and rising engagement bar chart',
 };
 
+/**
+ * Exactly 15 main categories in the exact required order & naming.
+ */
 export const CATEGORIES: CategoryDefinition[] = [
+  {
+    id: 'social-media-content-creation',
+    slug: 'social-media-content-creation',
+    name: 'Social Media Content Creation',
+    shortLabel: 'Content Creation',
+    description:
+      'Generate post ideas, Reel storyboards, content calendars, outlines, and structured creative briefs inside your browser.',
+    accentHex: '#FF1744',
+    glowHex: 'rgba(255, 23, 68, 0.52)',
+    accentColor: 'pink',
+    iconName: 'Clapperboard',
+    orbVariant: 'content',
+    image: '/src/assets/images/cat_content_creation_1797752395695.jpg',
+    imageAlt: 'Glowing red and orange 3D clapperboard with dark glass storyboard cards',
+  },
+  {
+    id: 'caption-hashtag-tools',
+    slug: 'caption-hashtag-tools',
+    name: 'Caption & Hashtag Tools',
+    shortLabel: 'Caption & Hashtags',
+    description:
+      'Write engaging captions, draft TikTok and LinkedIn copy, build organized hashtag groups, and validate character counts.',
+    accentHex: '#00E5FF',
+    glowHex: 'rgba(0, 229, 255, 0.48)',
+    accentColor: 'cyan',
+    iconName: 'Hash',
+    orbVariant: 'hashtags',
+    image: '/src/assets/images/cat_caption_hashtags_1797752396296.jpg',
+    imageAlt: 'Glowing neon cyan 3D hashtag symbol paired with a dark glass speech bubble',
+  },
   {
     id: 'instagram-tools',
     slug: 'instagram-tools',
     name: 'Instagram Tools',
-    shortLabel: 'INSTAGRAM',
+    shortLabel: 'Instagram',
     description:
-      'Write standout captions, plan Reel ideas, discover structured username ideas, calculate engagement rates, and resize posts for Instagram.',
+      'Craft Instagram bios, rule-checked usernames, captions, Reel storyboards, engagement audits, and resized feed or story visuals.',
+    accentHex: '#FF6B00',
+    glowHex: 'rgba(255, 107, 0, 0.5)',
     accentColor: 'pink',
     iconName: 'Instagram',
-    image: '/src/assets/images/category_content_creation_1796876378325.jpg',
-    imageAlt: 'Creator smartphone tripod, camera, and planning notebook for Instagram content creation',
-  },
-  {
-    id: 'youtube-tools',
-    slug: 'youtube-tools',
-    name: 'YouTube Tools',
-    shortLabel: 'YOUTUBE',
-    description:
-      'Craft YouTube titles, descriptions, tags, channel names, check thumbnails, and calculate watch time and rough RPM revenue estimates.',
-    accentColor: 'pink',
-    iconName: 'Youtube',
-    image: '/src/assets/images/category_video_youtube_1796876377099.jpg',
-    imageAlt: 'YouTube creator editing workstation with timeline display and studio microphone',
+    orbVariant: 'instagram',
+    image: '/src/assets/images/cat_instagram_camera_1797752396578.jpg',
+    imageAlt: 'Glowing orange and red 3D camera lens floating above reflective dark glass photo frames',
   },
   {
     id: 'facebook-tools',
     slug: 'facebook-tools',
     name: 'Facebook Tools',
-    shortLabel: 'FACEBOOK',
+    shortLabel: 'Facebook',
     description:
-      'Format clean Facebook posts, calculate Page engagement rate, generate share links, and resize visuals for feed and cover dimensions.',
+      'Format clean Facebook posts, measure Page engagement rate, resize feed and cover images, and create clean sharing links.',
+    accentHex: '#168BFF',
+    glowHex: 'rgba(22, 139, 255, 0.5)',
     accentColor: 'cyan',
     iconName: 'Share2',
+    orbVariant: 'facebook',
+    imageAlt: 'Blue 3D social communication emblem with glowing creator dashboard nodes',
+  },
+  {
+    id: 'youtube-creator-tools',
+    slug: 'youtube-creator-tools',
+    name: 'YouTube Creator Tools',
+    shortLabel: 'YouTube',
+    description:
+      'Create searchable YouTube titles, descriptions, tags, channel names, check thumbnails, and calculate watch time and RPM ranges.',
+    accentHex: '#EF233C',
+    glowHex: 'rgba(239, 35, 60, 0.55)',
+    accentColor: 'pink',
+    iconName: 'Youtube',
+    orbVariant: 'youtube',
+    image: '/src/assets/images/cat_youtube_play_1797752396323.jpg',
+    imageAlt: 'Bold crimson 3D play button floating in front of a glowing video studio screen',
   },
   {
     id: 'tiktok-tools',
     slug: 'tiktok-tools',
     name: 'TikTok Tools',
-    shortLabel: 'TIKTOK',
+    shortLabel: 'TikTok',
     description:
-      'Draft searchable TikTok captions, build rule-validated usernames, generate niche hashtags, and measure engagement rate by views or followers.',
+      'Draft searchable TikTok captions, build 24-character valid usernames, generate hashtags, and calculate engagement by views.',
+    accentHex: '#00E5FF',
+    glowHex: 'rgba(0, 229, 255, 0.5)',
     accentColor: 'cyan',
     iconName: 'Film',
+    orbVariant: 'tiktok',
+    imageAlt: 'Neon cyan 3D short-video creator soundwave icon inside a reflective circle',
   },
   {
-    id: 'linkedin-tools',
-    slug: 'linkedin-tools',
-    name: 'LinkedIn Tools',
-    shortLabel: 'LINKEDIN',
+    id: 'reels-shorts-tools',
+    slug: 'reels-shorts-tools',
+    name: 'Reels & Shorts Tools',
+    shortLabel: 'Reels & Shorts',
     description:
-      'Write crisp 220-character LinkedIn headlines, structure high-clarity posts with preview fold checks, and craft professional bios.',
-    accentColor: 'purple',
-    iconName: 'Briefcase',
-  },
-  {
-    id: 'pinterest-tools',
-    slug: 'pinterest-tools',
-    name: 'Pinterest Tools',
-    shortLabel: 'PINTEREST',
-    description:
-      'Pair SEO-friendly Pinterest Pin titles and 500-character descriptions, resize vertical 2:3 pins, and generate clean Pin share links.',
+      'Brainstorm vertical video hooks, timed storyboards, short-form captions, aspect ratios, and pre-publish checklists.',
+    accentHex: '#FF6B00',
+    glowHex: 'rgba(255, 107, 0, 0.52)',
     accentColor: 'pink',
-    iconName: 'Pin',
+    iconName: 'PlaySquare',
+    orbVariant: 'reels',
+    imageAlt: '3D glowing orange vertical video screen and play symbol',
   },
   {
-    id: 'social-media-content-tools',
-    slug: 'social-media-content-tools',
-    name: 'Social Media Content Tools',
-    shortLabel: 'CONTENT',
+    id: 'social-media-design-tools',
+    slug: 'social-media-design-tools',
+    name: 'Social Media Design Tools',
+    shortLabel: 'Design Tools',
     description:
-      'Generate profile bios, brainstorm fresh post topics, count characters against platform limits, and resize images locally right inside your browser.',
+      'Resize images locally via HTML5 Canvas, verify YouTube thumbnail dimensions, and calculate exact video or graphic aspect ratios.',
+    accentHex: '#5B7CFA',
+    glowHex: 'rgba(91, 124, 250, 0.46)',
     accentColor: 'purple',
-    iconName: 'Sparkles',
-    image: '/src/assets/images/category_content_creation_1796876378325.jpg',
-    imageAlt: 'Content creation workspace with color swatches, notebook, and camera equipment',
+    iconName: 'Palette',
+    orbVariant: 'design',
+    imageAlt: 'Floating 3D design frames and neon color swatches on dark glass',
   },
   {
-    id: 'hashtag-caption-tools',
-    slug: 'hashtag-caption-tools',
-    name: 'Hashtag & Caption Tools',
-    shortLabel: 'HASHTAGS',
+    id: 'video-creator-tools',
+    slug: 'video-creator-tools',
+    name: 'Video Creator Tools',
+    shortLabel: 'Video Creator',
     description:
-      'Pair engaging caption frameworks with relevant, well-organized hashtag groups tailored for discoverability across social platforms.',
-    accentColor: 'purple',
-    iconName: 'Hash',
+      'Calculate video aspect ratios and file size estimates, check watch time, optimize titles and thumbnails, and plan video checklists.',
+    accentHex: '#FF1744',
+    glowHex: 'rgba(255, 23, 68, 0.52)',
+    accentColor: 'pink',
+    iconName: 'Video',
+    orbVariant: 'video',
+    imageAlt: '3D neon red video camera lens and timeline emblem on midnight black',
   },
   {
     id: 'social-media-analytics',
     slug: 'social-media-analytics',
     name: 'Social Media Analytics',
-    shortLabel: 'ANALYTICS',
+    shortLabel: 'Analytics',
     description:
-      'Transparently calculate engagement rates, watch time, RPM estimates, and follower growth percentages with step-by-step mathematical formulas.',
+      'Transparently calculate engagement rates, watch time, RPM revenue ranges, follower growth, and marketing ROI from your own figures.',
+    accentHex: '#00E5FF',
+    glowHex: 'rgba(0, 229, 255, 0.5)',
     accentColor: 'cyan',
     iconName: 'BarChart3',
-    image: '/src/assets/images/category_analytics_growth_1796876378616.jpg',
-    imageAlt: 'Laptop and tablet showing social media growth charts and monthly content analytics',
+    orbVariant: 'analytics',
+    image: '/src/assets/images/cat_analytics_bars_1797752397214.jpg',
+    imageAlt: 'Translucent neon cyan and blue 3D bar chart columns with upward growth line',
   },
   {
-    id: 'content-planning-tools',
-    slug: 'content-planning-tools',
-    name: 'Content Planning Tools',
-    shortLabel: 'PLANNING',
+    id: 'scheduling-planning-tools',
+    slug: 'scheduling-planning-tools',
+    name: 'Scheduling & Planning Tools',
+    shortLabel: 'Scheduling',
     description:
-      'Map out monthly and weekly publishing schedules, convert posting slots across 10 international time zones, and export calendar files.',
-    accentColor: 'purple',
+      'Organize content calendars, build draft queues with ICS reminders, convert times across 10 countries, and manage campaigns.',
+    accentHex: '#FF6B00',
+    glowHex: 'rgba(255, 107, 0, 0.5)',
+    accentColor: 'pink',
     iconName: 'Calendar',
-    image: '/src/assets/images/category_analytics_growth_1796876378616.jpg',
-    imageAlt: 'Content calendar and growth planner workspace on modern tablet and laptop',
+    orbVariant: 'scheduling',
+    imageAlt: 'Neon orange 3D calendar grid and clock scheduling emblem',
   },
   {
-    id: 'social-media-marketing-tools',
-    slug: 'social-media-marketing-tools',
-    name: 'Social Media Marketing Tools',
-    shortLabel: 'MARKETING',
+    id: 'social-media-seo-tools',
+    slug: 'social-media-seo-tools',
+    name: 'Social Media SEO Tools',
+    shortLabel: 'Social SEO',
     description:
-      'Build multi-platform marketing campaigns, allocate budgets, generate clean social sharing links, and coordinate deliverables in one workspace.',
+      'Optimize YouTube titles, descriptions, 500-char tags, Pinterest Pin SEO copy, and structured hashtag sets for clearer discoverability.',
+    accentHex: '#168BFF',
+    glowHex: 'rgba(22, 139, 255, 0.5)',
+    accentColor: 'cyan',
+    iconName: 'Search',
+    orbVariant: 'seo',
+    imageAlt: 'Electric blue 3D magnifying glass and search analytics rings',
+  },
+  {
+    id: 'profile-bio-tools',
+    slug: 'profile-bio-tools',
+    name: 'Profile & Bio Tools',
+    shortLabel: 'Profile & Bio',
+    description:
+      'Write bios, LinkedIn headlines, channel names, rule-checked Instagram/TikTok usernames, and clean profile links.',
+    accentHex: '#FF4522',
+    glowHex: 'rgba(255, 69, 34, 0.5)',
+    accentColor: 'pink',
+    iconName: 'UserCircle2',
+    orbVariant: 'profile',
+    imageAlt: 'Red-orange glowing 3D creator profile card and avatar silhouette',
+  },
+  {
+    id: 'influencer-marketing-tools',
+    slug: 'influencer-marketing-tools',
+    name: 'Influencer & Marketing Tools',
+    shortLabel: 'Influencer Marketing',
+    description:
+      'Estimate sponsorship rates, calculate campaign ROI and ROAS, organize deliverables, and create clean shareable UTM links.',
+    accentHex: '#F5B400',
+    glowHex: 'rgba(245, 180, 0, 0.45)',
     accentColor: 'pink',
     iconName: 'Megaphone',
+    orbVariant: 'marketing',
+    imageAlt: 'Golden 3D megaphone and creator collaboration growth emblem',
+  },
+  {
+    id: 'social-media-productivity-tools',
+    slug: 'social-media-productivity-tools',
+    name: 'Social Media Productivity Tools',
+    shortLabel: 'Productivity',
+    description:
+      'Speed up daily workflows with live character counters, post formatters, pre-publish checklists, link builders, and calendars.',
+    accentHex: '#00E6A8',
+    glowHex: 'rgba(0, 230, 168, 0.46)',
+    accentColor: 'cyan',
+    iconName: 'CheckSquare',
+    orbVariant: 'productivity',
+    imageAlt: 'Cyan-green glowing 3D productivity checklist and timer emblem',
   },
 ];
+
+/**
+ * Legacy category slug redirects so old bookmarks/links continue resolving seamlessly.
+ */
+export const LEGACY_CATEGORY_REDIRECTS: Record<string, string> = {
+  'youtube-tools': '/category/youtube-creator-tools',
+  'social-media-content-tools': '/category/social-media-content-creation',
+  'hashtag-caption-tools': '/category/caption-hashtag-tools',
+  'content-planning-tools': '/category/scheduling-planning-tools',
+  'social-media-marketing-tools': '/category/influencer-marketing-tools',
+  'linkedin-tools': '/tools?platform=LinkedIn',
+  'pinterest-tools': '/tools?platform=Pinterest',
+};
 
 export function getCategoryBySlug(slug: string): CategoryDefinition | undefined {
   return CATEGORIES.find((c) => c.slug === slug);

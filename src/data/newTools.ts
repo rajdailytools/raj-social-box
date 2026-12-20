@@ -674,4 +674,222 @@ export const NEW_TOOLS: ToolDefinition[] = [
     relatedToolSlugs: ['social-media-content-calendar', 'social-media-post-scheduler', 'social-media-campaign-planner', 'social-media-link-generator'],
     relatedArticleSlugs: [],
   },
+  {
+    id: 'influencer-rate-estimator',
+    slug: 'influencer-rate-estimator',
+    name: 'Influencer Rate Estimator',
+    shortTitle: 'Rate Estimator',
+    description:
+      'Estimate sponsorship rate ranges from average views, engagement rate, CPM assumptions, and deliverables in 10 currencies.',
+    metaTitle: 'Influencer Rate Estimator – Sponsorship CPM Calculator | RajSocialBox',
+    metaDescription:
+      'Calculate transparent influencer sponsorship fee ranges using your average views, engagement rate, CPM range, and deliverable count.',
+    primaryCategory: 'influencer-marketing-tools',
+    categories: ['influencer-marketing-tools', 'social-media-analytics'],
+    badgeLabel: 'MARKETING',
+    accentColor: 'pink',
+    iconName: 'DollarSign',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['Instagram', 'YouTube', 'TikTok', 'Facebook', 'LinkedIn'],
+    filterCategories: ['Social Media Analytics', 'Campaign Planning Tools'],
+    toolType: 'Calculators',
+    contentTypes: ['Campaigns', 'Reels', 'Videos', 'Posts'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: ['influencer rate', 'sponsorship calculator', 'cpm estimator', 'creator pricing', 'brand deal'],
+    howToSteps: [
+      'Select the sponsored deliverable platform.',
+      'Enter your average views per post and manual engagement rate percentage.',
+      'Set realistic Low and High CPM assumptions in USD and select deliverable count.',
+      'Switch display currency across 10 countries and copy the formatted rate sheet.',
+    ],
+    examples: [
+      {
+        title: 'Sponsored Instagram Reel',
+        inputSummary: 'Views: 18,000 · Engagement: 4.2% · CPM: $15–$35 · Qty: 1',
+        outputSummary: 'Transparent midpoint & range calculated directly from CPM × engagement modifier.',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'Honest Pricing Math Without Fake Market Guarantees',
+        paragraphs: [
+          'Sponsorship pricing varies widely by niche, usage rights, exclusivity, and buyer geography. This estimator applies transparent CPM arithmetic to your entered assumptions so creators and marketers can anchor negotiations clearly.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are these guaranteed brand deal rates?',
+        answer: 'No. Rates are mathematical estimates based solely on your entered CPM and view counts.',
+      },
+    ],
+    relatedToolSlugs: ['social-media-roi-calculator', 'social-media-campaign-planner', 'instagram-engagement-rate-calculator', 'youtube-revenue-estimator'],
+    relatedArticleSlugs: [],
+  },
+  {
+    id: 'social-media-roi-calculator',
+    slug: 'social-media-roi-calculator',
+    name: 'Social Media Marketing ROI Calculator',
+    shortTitle: 'ROI Calculator',
+    description:
+      'Calculate campaign ROI %, ROAS, net profit, CPC, CPA, and conversion rate from your actual spend and revenue figures.',
+    metaTitle: 'Social Media Marketing ROI Calculator – ROAS, CPC & CPA | RajSocialBox',
+    metaDescription:
+      'Measure social media marketing ROI, return on ad spend (ROAS), net profit, cost per click, and cost per acquisition transparently.',
+    primaryCategory: 'influencer-marketing-tools',
+    categories: ['influencer-marketing-tools', 'social-media-analytics'],
+    badgeLabel: 'ANALYTICS',
+    accentColor: 'cyan',
+    iconName: 'TrendingUp',
+    featured: false,
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['Instagram', 'Facebook', 'YouTube', 'TikTok', 'LinkedIn', 'Pinterest', 'X / Twitter'],
+    filterCategories: ['Social Media Analytics', 'Campaign Planning Tools'],
+    toolType: 'Calculators',
+    contentTypes: ['Campaigns'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: ['roi calculator', 'roas', 'social media roi', 'cpc', 'cpa', 'marketing analytics'],
+    howToSteps: [
+      'Choose your reporting currency.',
+      'Enter ad spend, production/creator cost, and attributed campaign revenue.',
+      'Add total link clicks and conversions to unlock CPC, CPA, and conversion rate.',
+      'Copy the summarized ROI breakdown for client or team reports.',
+    ],
+    examples: [
+      {
+        title: 'Paid Social Launch',
+        inputSummary: 'Ad Spend: $500 · Production: $250 · Revenue: $2,100',
+        outputSummary: 'Total Cost: $750 · Net Profit: $1,350 · ROI: 180.0% · ROAS: 4.20×.',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'ROI vs. ROAS Explained',
+        paragraphs: [
+          'ROAS divides attributed revenue by ad spend alone, whereas ROI factors in production and creator fees to reveal true net campaign profitability.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does this connect to Meta or Google Ads?',
+        answer: 'No. Enter your verified spend and revenue manually for private local calculation.',
+      },
+    ],
+    relatedToolSlugs: ['influencer-rate-estimator', 'social-media-campaign-planner', 'social-media-growth-calculator', 'social-media-link-generator'],
+    relatedArticleSlugs: [],
+  },
+  {
+    id: 'video-aspect-ratio-calculator',
+    slug: 'video-aspect-ratio-calculator',
+    name: 'Video Aspect Ratio & Size Calculator',
+    shortTitle: 'Video Aspect Calc',
+    description:
+      'Reduce pixel dimensions into exact aspect ratios, preview framing, and estimate video file sizes from duration and bitrate.',
+    metaTitle: 'Video Aspect Ratio & File Size Calculator – 9:16, 16:9, 4:5 | RajSocialBox',
+    metaDescription:
+      'Calculate exact video aspect ratios (9:16, 16:9, 1:1, 4:5) and estimate MP4 file sizes from duration, video bitrate, and audio bitrate.',
+    primaryCategory: 'video-creator-tools',
+    categories: ['video-creator-tools', 'social-media-design-tools', 'reels-shorts-tools'],
+    badgeLabel: 'VIDEO',
+    accentColor: 'cyan',
+    iconName: 'Video',
+    featured: false,
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['YouTube', 'Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'Pinterest'],
+    filterCategories: ['Image and Design Utilities', 'YouTube SEO Tools'],
+    toolType: 'Calculators',
+    contentTypes: ['Videos', 'Reels', 'Shorts'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: ['aspect ratio calculator', 'video file size', 'bitrate calculator', '9:16', '16:9', 'reels specs'],
+    howToSteps: [
+      'Click a preset or type your custom pixel width and height.',
+      'Enter video duration in seconds plus approximate video (Mbps) and audio (kbps) bitrates.',
+      'Inspect the live ratio preview, simplified ratio, and estimated MiB/GB file size.',
+    ],
+    examples: [
+      {
+        title: '45-Second Vertical Reel',
+        inputSummary: '1080×1920 · 45s · 8 Mbps video · 192 kbps audio',
+        outputSummary: 'Aspect Ratio: 9:16 · Total Bitrate: 8.19 Mbps · Est. File Size: ~46.1 MB.',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'How Bitrate Determines Export Size',
+        paragraphs: [
+          'Estimated file size equals total megabits per second multiplied by duration in seconds, divided by 8 to convert bits to bytes. Actual MP4 sizes vary slightly depending on variable bitrate compression.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is this accurate for VBR exports?',
+        answer: 'It provides a close mathematical baseline for average bitrate (ABR/CBR) planning.',
+      },
+    ],
+    relatedToolSlugs: ['social-media-image-resizer', 'youtube-thumbnail-size-checker', 'youtube-watch-time-calculator', 'instagram-reel-idea-generator'],
+    relatedArticleSlugs: [],
+  },
+  {
+    id: 'social-media-content-checklist',
+    slug: 'social-media-content-checklist',
+    name: 'Social Media Content Checklist',
+    shortTitle: 'Content Checklist',
+    description:
+      'Interactive browser-saved pre-publish checklist for Reels, Shorts, YouTube videos, posts, and campaigns with Markdown export.',
+    metaTitle: 'Social Media Content Checklist – Pre-Publish QA Tool | RajSocialBox',
+    metaDescription:
+      'Verify hooks, aspect ratios, captions, hashtags, links, and timezones before publishing with an interactive local checklist.',
+    primaryCategory: 'social-media-productivity-tools',
+    categories: ['social-media-productivity-tools', 'scheduling-planning-tools', 'reels-shorts-tools'],
+    badgeLabel: 'PRODUCTIVITY',
+    accentColor: 'cyan',
+    iconName: 'CheckSquare',
+    featured: false,
+    popular: false,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['Instagram', 'YouTube', 'Facebook', 'TikTok', 'LinkedIn', 'Pinterest', 'X / Twitter'],
+    filterCategories: ['Content Calendar Tools', 'Campaign Planning Tools'],
+    toolType: 'Planners',
+    contentTypes: ['Posts', 'Reels', 'Shorts', 'Videos', 'Campaigns'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: ['content checklist', 'pre-publish checklist', 'social media qa', 'creator workflow', 'task planner'],
+    howToSteps: [
+      'Check off standard quality checks before publishing your post or video.',
+      'Add custom tasks tailored to your brand or client workflow.',
+      'Copy the completed list as clean Markdown for team notes or briefs.',
+    ],
+    examples: [
+      {
+        title: 'Pre-Upload Reel QA',
+        inputSummary: 'Check hook, 9:16 framing, captions, hashtags, timezone, and links',
+        outputSummary: 'Progress bar tracks completion locally inside localStorage.',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'Catching Publishing Mistakes Early',
+        paragraphs: [
+          'A consistent 30-second pre-publish review prevents broken links, cropped text, typos in opening hooks, and timezone mistakes across international campaigns.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are my checklist items saved between visits?',
+        answer: 'Yes. Tasks save privately in your browser’s localStorage until you reset or clear them.',
+      },
+    ],
+    relatedToolSlugs: ['social-media-content-calendar', 'social-media-post-scheduler', 'social-media-character-counter', 'social-media-posting-time-planner'],
+    relatedArticleSlugs: [],
+  },
 ];

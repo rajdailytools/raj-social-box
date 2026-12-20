@@ -66,7 +66,9 @@ export interface ToolDefinition {
     | 'Pin'
     | 'Globe'
     | 'PlaySquare'
-    | 'Calculator';
+    | 'Calculator'
+    | 'Video'
+    | 'CheckSquare';
   featured: boolean;
   popular: boolean;
   recentlyAdded: boolean;
@@ -1406,7 +1408,158 @@ const ENRICHED_EXISTING_TOOLS: ToolDefinition[] = RAW_EXISTING_TOOLS.map((tool) 
   };
 });
 
-export const ALL_TOOLS: ToolDefinition[] = [...ENRICHED_EXISTING_TOOLS, ...NEW_TOOLS];
+/**
+ * Canonical mapping of every published tool slug to the 15 main categories
+ * so zero category pages are empty and shared tools appear consistently.
+ */
+const TOOL_15_CATEGORIES: Record<string, { primary: string; categories: string[] }> = {
+  'social-media-bio-generator': {
+    primary: 'profile-bio-tools',
+    categories: ['profile-bio-tools', 'instagram-tools', 'social-media-content-creation'],
+  },
+  'instagram-caption-generator': {
+    primary: 'caption-hashtag-tools',
+    categories: ['caption-hashtag-tools', 'instagram-tools', 'social-media-content-creation'],
+  },
+  'hashtag-generator': {
+    primary: 'caption-hashtag-tools',
+    categories: ['caption-hashtag-tools', 'instagram-tools', 'tiktok-tools', 'social-media-seo-tools'],
+  },
+  'instagram-username-generator': {
+    primary: 'profile-bio-tools',
+    categories: ['profile-bio-tools', 'instagram-tools'],
+  },
+  'social-media-post-idea-generator': {
+    primary: 'social-media-content-creation',
+    categories: ['social-media-content-creation', 'reels-shorts-tools', 'scheduling-planning-tools'],
+  },
+  'social-media-content-calendar': {
+    primary: 'scheduling-planning-tools',
+    categories: ['scheduling-planning-tools', 'social-media-content-creation', 'social-media-productivity-tools'],
+  },
+  'social-media-post-scheduler': {
+    primary: 'scheduling-planning-tools',
+    categories: ['scheduling-planning-tools', 'social-media-productivity-tools'],
+  },
+  'social-media-image-resizer': {
+    primary: 'social-media-design-tools',
+    categories: ['social-media-design-tools', 'instagram-tools', 'facebook-tools'],
+  },
+  'social-media-character-counter': {
+    primary: 'social-media-productivity-tools',
+    categories: ['social-media-productivity-tools', 'caption-hashtag-tools', 'profile-bio-tools', 'facebook-tools'],
+  },
+  'instagram-engagement-rate-calculator': {
+    primary: 'social-media-analytics',
+    categories: ['social-media-analytics', 'instagram-tools', 'influencer-marketing-tools'],
+  },
+  'social-media-growth-calculator': {
+    primary: 'social-media-analytics',
+    categories: ['social-media-analytics', 'influencer-marketing-tools'],
+  },
+  'youtube-title-generator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'social-media-seo-tools', 'video-creator-tools'],
+  },
+  'youtube-description-generator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'social-media-seo-tools', 'video-creator-tools'],
+  },
+  'youtube-tag-generator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'social-media-seo-tools'],
+  },
+  'youtube-thumbnail-size-checker': {
+    primary: 'social-media-design-tools',
+    categories: ['social-media-design-tools', 'youtube-creator-tools', 'video-creator-tools'],
+  },
+  'facebook-post-formatter': {
+    primary: 'facebook-tools',
+    categories: ['facebook-tools', 'social-media-productivity-tools'],
+  },
+  'social-media-link-generator': {
+    primary: 'social-media-productivity-tools',
+    categories: ['social-media-productivity-tools', 'profile-bio-tools', 'facebook-tools', 'influencer-marketing-tools'],
+  },
+  'social-media-campaign-planner': {
+    primary: 'influencer-marketing-tools',
+    categories: ['influencer-marketing-tools', 'scheduling-planning-tools', 'social-media-content-creation'],
+  },
+  'youtube-channel-name-generator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'profile-bio-tools'],
+  },
+  'youtube-watch-time-calculator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'video-creator-tools', 'social-media-analytics'],
+  },
+  'youtube-revenue-estimator': {
+    primary: 'youtube-creator-tools',
+    categories: ['youtube-creator-tools', 'social-media-analytics', 'influencer-marketing-tools'],
+  },
+  'instagram-reel-idea-generator': {
+    primary: 'reels-shorts-tools',
+    categories: ['reels-shorts-tools', 'instagram-tools', 'social-media-content-creation', 'video-creator-tools'],
+  },
+  'facebook-engagement-calculator': {
+    primary: 'facebook-tools',
+    categories: ['facebook-tools', 'social-media-analytics'],
+  },
+  'tiktok-caption-generator': {
+    primary: 'tiktok-tools',
+    categories: ['tiktok-tools', 'caption-hashtag-tools', 'reels-shorts-tools'],
+  },
+  'tiktok-username-generator': {
+    primary: 'tiktok-tools',
+    categories: ['tiktok-tools', 'profile-bio-tools'],
+  },
+  'tiktok-engagement-calculator': {
+    primary: 'tiktok-tools',
+    categories: ['tiktok-tools', 'social-media-analytics'],
+  },
+  'linkedin-headline-generator': {
+    primary: 'profile-bio-tools',
+    categories: ['profile-bio-tools', 'social-media-content-creation'],
+  },
+  'linkedin-post-generator': {
+    primary: 'caption-hashtag-tools',
+    categories: ['caption-hashtag-tools', 'social-media-content-creation'],
+  },
+  'pinterest-pin-generator': {
+    primary: 'social-media-seo-tools',
+    categories: ['social-media-seo-tools', 'social-media-content-creation'],
+  },
+  'social-media-posting-time-planner': {
+    primary: 'scheduling-planning-tools',
+    categories: ['scheduling-planning-tools', 'social-media-productivity-tools'],
+  },
+  'influencer-rate-estimator': {
+    primary: 'influencer-marketing-tools',
+    categories: ['influencer-marketing-tools', 'social-media-analytics'],
+  },
+  'social-media-roi-calculator': {
+    primary: 'influencer-marketing-tools',
+    categories: ['influencer-marketing-tools', 'social-media-analytics'],
+  },
+  'video-aspect-ratio-calculator': {
+    primary: 'video-creator-tools',
+    categories: ['video-creator-tools', 'social-media-design-tools', 'reels-shorts-tools'],
+  },
+  'social-media-content-checklist': {
+    primary: 'social-media-productivity-tools',
+    categories: ['social-media-productivity-tools', 'scheduling-planning-tools', 'reels-shorts-tools'],
+  },
+};
+
+export const ALL_TOOLS: ToolDefinition[] = [...ENRICHED_EXISTING_TOOLS, ...NEW_TOOLS].map((tool) => {
+  const mapped = TOOL_15_CATEGORIES[tool.slug];
+  if (!mapped) return tool;
+  return {
+    ...tool,
+    primaryCategory: mapped.primary,
+    categories: mapped.categories,
+  };
+});
 
 /**
  * Only published tools are exposed publicly across listings, search, and sitemap.
@@ -1419,6 +1572,7 @@ export interface ToolFilterParams {
   query?: string;
   country?: CountrySlug | 'all';
   platform?: SocialPlatform | 'all';
+  categorySlug?: string | 'all';
   filterCategory?: ToolFilterCategory | 'all';
   toolType?: ToolType | 'all';
   contentType?: ContentType | 'all';
@@ -1440,6 +1594,9 @@ export function searchAndFilterTools(params: ToolFilterParams): ToolDefinition[]
     }
     if (params.platform && params.platform !== 'all') {
       if (!tool.platforms?.includes(params.platform)) return false;
+    }
+    if (params.categorySlug && params.categorySlug !== 'all') {
+      if (!tool.categories.includes(params.categorySlug)) return false;
     }
     if (params.filterCategory && params.filterCategory !== 'all') {
       if (!tool.filterCategories?.includes(params.filterCategory)) return false;

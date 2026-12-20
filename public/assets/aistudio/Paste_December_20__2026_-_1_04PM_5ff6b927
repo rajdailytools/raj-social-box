@@ -1,0 +1,1236 @@
+RAJSOCIALBOX.ONLINE – COMPLETE PREMIUM INTERNATIONAL SOCIAL MEDIA TOOLS WEBSITE UPGRADE
+
+GOOGLE AI STUDIO – MASTER DEVELOPMENT PROMPT
+
+Act as a senior full-stack developer, premium UI/UX designer, social media tools platform architect, animation specialist, technical SEO expert and performance engineer.
+
+Your task is to upgrade the EXISTING website:
+
+Website: https://rajsocialbox.online
+
+Website Name: RajSocialBox
+
+Parent Brand: RajToolBox Network
+
+Owner / Founder: Raj Singh Sengar
+
+Tagline: Create. Connect. Grow.
+
+Website Type: International Social Media and Creator Tools Platform.
+
+IMPORTANT: This website is already built. Do not create a completely new project from scratch. First inspect the existing project, source code, components, routes, tools, design system and functionality. Upgrade the existing website while preserving all working features.
+
+Use the latest supplied RajSocialBox design reference image as the primary visual direction.
+
+The new design must have:
+
+- Premium Midnight Black background.
+- Electric Red and Orange gradients.
+- Neon Cyan and Blue lighting.
+- 3D reflective social media category circles.
+- Animated social media hero illustration.
+- Glowing category borders.
+- Smooth automatic category slider.
+- Moving background light waves.
+- Premium glassmorphism cards.
+- Reflective neon surfaces.
+- Attractive animated buttons.
+- Modern mobile-first layout.
+
+Do not deliver just a screenshot or static mockup. Build a fully working website.
+
+1. WEBSITE PURPOSE
+
+RajSocialBox is an international all-in-one social media creator toolbox.
+
+It should help:
+
+- Instagram creators.
+- YouTube creators.
+- Facebook page owners.
+- TikTok creators.
+- Influencers.
+- Social media managers.
+- Digital marketers.
+- Content creators.
+- Small businesses.
+- Agencies.
+- Social media beginners.
+
+The platform should provide genuinely functional tools for creating, organizing, optimizing and analyzing social media content.
+
+IMPORTANT:
+
+RajSocialBox.online is a TOOLS-ONLY website.
+
+Do not add a blog, news portal, article publishing system or tutorial publishing section.
+
+Detailed guides and tutorials belong to RajSocialBox.info.
+
+2. FINAL COLOUR THEME – MIDNIGHT NEON
+
+Use this exact new colour palette.
+
+Primary background:
+
+- Midnight Black: #05070D
+- Deep Navy: #071426
+- Dark Surface: #0B1220
+- Card Surface: #111827
+
+Main accent colours:
+
+- Electric Red: #FF1744
+- Neon Red: #EF233C
+- Performance Orange: #FF6B00
+- Neon Cyan: #00E5FF
+- Electric Blue: #168BFF
+- White: #FFFFFF
+- Muted Silver: #AAB4C5
+
+Colour usage:
+
+- Main background: Midnight Black with subtle navy gradients.
+- Header: Black-to-deep-navy gradient.
+- Hero: Black, electric red and cyan gradient.
+- Primary buttons: Electric Red to Orange gradient.
+- Secondary buttons: Neon Cyan.
+- Category cards: Dark glass with different neon accent colours.
+- Search: White or dark glass surface.
+- Active navigation: Red and cyan glow.
+- Section headings: White with red/cyan highlights.
+
+Avoid using purple-pink as the dominant theme.
+
+The complete website must visually feel like a premium futuristic social media technology platform.
+
+3. PREMIUM BACKGROUND DESIGN
+
+Create a unique animated background.
+
+This is a major visual priority.
+
+Background must include:
+
+- Deep midnight black base.
+- Subtle navy radial gradients.
+- Animated red light waves.
+- Moving cyan energy lines.
+- Soft orange glow near selected sections.
+- Floating light particles.
+- Subtle diagonal neon streaks.
+- Blurred light orbs.
+- Moving gradient reflections.
+- Very subtle grid pattern.
+
+Create a sense of depth and premium technology.
+
+Use CSS gradients, pseudo-elements, transforms and opacity animations.
+
+Do not make the background excessively bright or distracting.
+
+Keep all text readable.
+
+On mobile, reduce background animation complexity for smooth performance.
+
+4. PREMIUM LOGO AND HEADER
+
+Create a professional RajSocialBox logo.
+
+Logo concept:
+
+- Social media play symbol.
+- Connected creator network visual.
+- RajSocialBox wordmark.
+- White text with electric red accent.
+
+Header layout:
+
+1. Hamburger menu.
+2. RajSocialBox logo.
+3. Search icon.
+4. Saved tools icon.
+5. Light/dark mode toggle.
+
+Design:
+
+- Rounded glass header.
+- Midnight black surface.
+- Thin cyan border.
+- Red neon highlights.
+- Soft outer glow.
+- Smooth icon transitions.
+- Sticky positioning where appropriate.
+
+Hamburger menu must open a fully functional navigation drawer.
+
+5. HERO SECTION
+
+Create a large, premium futuristic hero banner.
+
+Main heading:
+
+"Free Online Social Media Tools & Calculators"
+
+Supporting description:
+
+"All-in-One Toolkit for Creators, Influencers & Businesses."
+
+CTA:
+
+"Explore Social Tools →"
+
+Secondary CTA:
+
+"Browse Categories"
+
+Hero image concept:
+
+- Large futuristic smartphone.
+- Floating social media app-style icons.
+- Content creator dashboard.
+- Social engagement charts.
+- Video creation symbols.
+- Floating content cards.
+- Neon energy ring surrounding the smartphone.
+
+Use a premium 3D-style illustration.
+
+Use red, cyan, orange and blue lighting.
+
+Hero animations:
+
+- Slow floating smartphone.
+- Moving light ring around smartphone.
+- Subtle floating social icons.
+- Animated chart bars.
+- Background light waves.
+- Moving reflection across hero card.
+- CTA button glow.
+- Smooth entrance animations.
+
+Do not make the hero illustration block the heading or CTA.
+
+6. QUICK ACCESS SHORTCUTS
+
+Below the hero section, create four attractive shortcuts:
+
+1. Content Tools
+2. Hashtag Tools
+3. Caption Tools
+4. Analytics Tools
+
+Each shortcut must have:
+
+- Unique 3D icon.
+- Neon border.
+- Glass card.
+- Category label.
+- Hover glow.
+- Smooth click animation.
+- Working navigation to its relevant tool collection.
+
+Use four equal responsive cards.
+
+7. GLOBAL SEARCH SYSTEM
+
+Add a prominent global search bar on the homepage.
+
+Placeholder:
+
+"Search social tools, calculators or categories..."
+
+Search must cover:
+
+- All published tools.
+- All 15 categories.
+- Tool names.
+- Descriptions.
+- Keywords.
+- Supported platforms.
+- Country availability.
+
+Required functionality:
+
+- Instant search.
+- Autocomplete.
+- Search suggestions.
+- Clear button.
+- Search icon.
+- Advanced filter button.
+- Keyboard navigation.
+- Search result count.
+- No-results state.
+- Mobile-friendly search.
+
+Search must work without selecting a country.
+
+Do not display fake or unfinished tools.
+
+8. EXACTLY 15 MAIN CATEGORIES
+
+Create the following 15 main categories.
+
+Keep their names and order unchanged.
+
+Each category must have a unique circular 3D image.
+
+CATEGORY 1 – Social Media Content Creation
+
+Suggested tools:
+
+- Social Media Post Idea Generator.
+- Content Idea Generator.
+- Social Media Content Calendar.
+- Post Outline Generator.
+- Social Media Campaign Idea Generator.
+- Content Repurposing Planner.
+- Social Media Content Brief Generator.
+
+Category image: Glowing smartphone with content cards, creative symbols and a digital creator desk.
+
+CATEGORY 2 – Caption & Hashtag Tools
+
+Suggested tools:
+
+- Instagram Caption Generator.
+- Social Media Caption Generator.
+- Hashtag Generator.
+- Hashtag Counter.
+- Caption Character Counter.
+- Hashtag Combination Generator.
+- Caption Hook Generator.
+
+Category image: Neon hashtag symbol, glowing speech bubble and creative text cards.
+
+CATEGORY 3 – Instagram Tools
+
+Suggested tools:
+
+- Instagram Bio Generator.
+- Instagram Username Generator.
+- Instagram Caption Generator.
+- Instagram Engagement Rate Calculator.
+- Instagram Post Size Checker.
+- Instagram Story Size Checker.
+- Instagram Content Planner.
+
+Category image: Premium camera-inspired social icon, glowing smartphone and photo cards.
+
+CATEGORY 4 – Facebook Tools
+
+Suggested tools:
+
+- Facebook Post Formatter.
+- Facebook Page Content Planner.
+- Facebook Caption Generator.
+- Facebook Post Character Counter.
+- Facebook Cover Size Checker.
+- Facebook Engagement Calculator.
+- Facebook Campaign Planner.
+
+Category image: Blue social communication symbol with a glowing creator dashboard.
+
+CATEGORY 5 – YouTube Creator Tools
+
+Suggested tools:
+
+- YouTube Title Generator.
+- YouTube Description Generator.
+- YouTube Tag Generator.
+- YouTube Thumbnail Size Checker.
+- YouTube Video Idea Generator.
+- YouTube Channel Description Generator.
+- YouTube Hashtag Generator.
+- YouTube Shorts Title Generator.
+
+Category image: Premium video play button, creator studio and glowing video screen.
+
+CATEGORY 6 – TikTok Tools
+
+Suggested tools:
+
+- TikTok Video Idea Generator.
+- TikTok Caption Generator.
+- TikTok Hashtag Generator.
+- TikTok Bio Generator.
+- TikTok Username Generator.
+- TikTok Video Description Generator.
+- TikTok Content Planner.
+
+Category image: Neon short-video creator icon and smartphone.
+
+CATEGORY 7 – Reels & Shorts Tools
+
+Suggested tools:
+
+- Reel Idea Generator.
+- YouTube Shorts Idea Generator.
+- Video Hook Generator.
+- Short Video Script Generator.
+- Reel Caption Generator.
+- Video Duration Calculator.
+- Short Video Content Planner.
+
+Category image: 3D vertical video screen, clapperboard and play symbol.
+
+CATEGORY 8 – Social Media Design Tools
+
+Suggested tools:
+
+- Social Media Image Resizer.
+- Instagram Post Size Checker.
+- Instagram Story Size Checker.
+- YouTube Thumbnail Size Checker.
+- Facebook Cover Size Checker.
+- Social Media Image Aspect Ratio Calculator.
+- Social Media Colour Palette Generator.
+
+Category image: Floating design cards, image frames, neon colour palette and creative canvas.
+
+CATEGORY 9 – Video Creator Tools
+
+Suggested tools:
+
+- Video Aspect Ratio Calculator.
+- Video Duration Calculator.
+- Video File Size Estimator.
+- Video Subtitle Formatter.
+- Video Title Generator.
+- Video Script Planner.
+- Video Content Checklist.
+
+Category image: 3D video editing timeline, camera and neon play button.
+
+CATEGORY 10 – Social Media Analytics
+
+Suggested tools:
+
+- Instagram Engagement Rate Calculator.
+- Social Media Engagement Calculator.
+- Social Media Growth Calculator.
+- Follower Growth Calculator.
+- Engagement Comparison Calculator.
+- Social Media Performance Tracker.
+- Campaign Performance Calculator.
+
+Category image: Futuristic analytics dashboard, glowing bar charts and growth indicators.
+
+CATEGORY 11 – Scheduling & Planning Tools
+
+Suggested tools:
+
+- Social Media Content Calendar.
+- Social Media Posting Planner.
+- Weekly Content Planner.
+- Monthly Content Planner.
+- Campaign Calendar.
+- Social Media Schedule Organizer.
+- Content Frequency Calculator.
+
+Category image: Neon calendar, clock and scheduling dashboard.
+
+CATEGORY 12 – Social Media SEO Tools
+
+Suggested tools:
+
+- Social Media Keyword Generator.
+- YouTube Tag Generator.
+- Hashtag Generator.
+- YouTube Title Generator.
+- Video Description Generator.
+- Keyword Density Checker.
+- Social Media Title Analyzer.
+
+Category image: Magnifying glass, search analytics and glowing keyword symbols.
+
+CATEGORY 13 – Profile & Bio Tools
+
+Suggested tools:
+
+- Instagram Bio Generator.
+- Facebook Bio Generator.
+- YouTube Channel Description Generator.
+- TikTok Bio Generator.
+- Username Generator.
+- Social Media Bio Character Counter.
+- Social Media Link Generator.
+
+Category image: Glowing creator profile card and avatar symbol.
+
+CATEGORY 14 – Influencer & Marketing Tools
+
+Suggested tools:
+
+- Influencer Rate Estimator.
+- Campaign Budget Calculator.
+- Influencer Engagement Calculator.
+- Social Media Marketing ROI Calculator.
+- Campaign Planner.
+- Brand Collaboration Planner.
+- Marketing Performance Calculator.
+
+Category image: Creator collaboration, megaphone, marketing dashboard and growth chart.
+
+CATEGORY 15 – Social Media Productivity Tools
+
+Suggested tools:
+
+- Social Media Character Counter.
+- Text Case Converter.
+- Caption Formatter.
+- Link Generator.
+- Content Checklist.
+- Social Media Task Planner.
+- Social Media Campaign Tracker.
+
+Category image: Futuristic productivity dashboard, task cards and digital clock.
+
+IMPORTANT:
+
+These are suggested tool ideas.
+
+Inspect the existing website before implementing them.
+
+Preserve existing working tools.
+
+Do not duplicate existing tools unnecessarily.
+
+Use shared tool records where one tool belongs to multiple categories.
+
+Implement only genuinely functional features.
+
+Do not create empty tool pages or pretend unfinished tools work.
+
+9. CATEGORY CIRCULAR IMAGE DESIGN
+
+This is one of the most important requirements.
+
+Display all 15 categories using large, premium circular image cards.
+
+Each card must include:
+
+- Unique 3D social media image.
+- Neon circular border.
+- Glowing outer ring.
+- Dark glass background.
+- Category name.
+- Actual published tool count.
+- Subtle reflection.
+- Soft shadow.
+- Hover scale.
+- Active category glow.
+
+Use different accent colours for the category circles:
+
+1. Content Creation – Electric Red.
+2. Caption & Hashtags – Neon Cyan.
+3. Instagram – Orange.
+4. Facebook – Electric Blue.
+5. YouTube – Red.
+6. TikTok – Cyan.
+7. Reels & Shorts – Orange.
+8. Design Tools – Violet-blue accent, used sparingly.
+9. Video Creator – Electric Red.
+10. Analytics – Neon Cyan.
+11. Scheduling – Orange.
+12. Social SEO – Electric Blue.
+13. Profile & Bio – Red-orange.
+14. Influencer Marketing – Gold.
+15. Productivity – Cyan-green.
+
+Keep the complete design consistent with the midnight neon theme.
+
+Each category must use its own relevant image, not the same repeated stock image.
+
+10. AUTOMATIC CATEGORY SLIDING ANIMATION
+
+Create a premium automatically moving circular category carousel.
+
+The movement should resemble the provided RajSocialBox reference design.
+
+Requirements:
+
+- Smooth continuous horizontal movement.
+- Display approximately three category circles on mobile.
+- Show more categories on larger screens.
+- Slow automatic movement.
+- Approximately 35–50 seconds for a complete cycle, depending on screen size.
+- No sudden jumps.
+- No empty gaps.
+- Infinite looping.
+- Active category glow.
+- Slight scale-up for selected card.
+- Animated neon ring.
+- Moving light reflection.
+- Left and right navigation arrows.
+- Carousel pagination dots.
+- Touch swipe.
+- Mouse drag support.
+- Pause on hover.
+- Pause during user interaction.
+- Resume smoothly.
+- Respect reduced-motion settings.
+
+The carousel must be responsive.
+
+Do not make it too fast.
+
+Do not let duplicated visual carousel elements create duplicate keyboard-focusable links.
+
+11. CATEGORY SELECTION AND PAGES
+
+When a visitor clicks a category, open its dedicated category page.
+
+Use these routes:
+
+/category/social-media-content-creation/
+/category/caption-hashtag-tools/
+/category/instagram-tools/
+/category/facebook-tools/
+/category/youtube-creator-tools/
+/category/tiktok-tools/
+/category/reels-shorts-tools/
+/category/social-media-design-tools/
+/category/video-creator-tools/
+/category/social-media-analytics/
+/category/scheduling-planning-tools/
+/category/social-media-seo-tools/
+/category/profile-bio-tools/
+/category/influencer-marketing-tools/
+/category/social-media-productivity-tools/
+
+Each page must contain:
+
+1. Breadcrumb.
+2. Category-specific hero.
+3. Category name.
+4. Description.
+5. Relevant 3D image.
+6. Category search bar.
+7. Advanced filters.
+8. Working tool cards.
+9. Actual published tool count.
+10. Related categories.
+
+Only show tools belonging to that category.
+
+12. INTERNATIONAL COUNTRY SYSTEM
+
+Create exactly 10 country options.
+
+1. 🇮🇳 India
+2. 🇺🇸 USA
+3. 🇬🇧 United Kingdom
+4. 🇨🇦 Canada
+5. 🇦🇺 Australia
+6. 🇩🇪 Germany
+7. 🇫🇷 France
+8. 🇦🇪 UAE
+9. 🇸🇬 Singapore
+10. 🇯🇵 Japan
+
+Country routes:
+
+/country/india/
+/country/usa/
+/country/uk/
+/country/canada/
+/country/australia/
+/country/germany/
+/country/france/
+/country/uae/
+/country/singapore/
+/country/japan/
+
+Display country cards using:
+
+- Circular flag.
+- Country name.
+- Neon border.
+- Premium dark glass.
+- Social creator illustration.
+- Hover animation.
+
+13. COUNTRY PAGE EXPERIENCE
+
+When a visitor selects a country, open its dedicated country page.
+
+Each country page must include:
+
+1. Country flag and title.
+2. Country-specific hero banner.
+3. Country introduction.
+4. Country-specific search.
+5. Advanced filter button.
+6. All 15 circular categories.
+7. Relevant published tools.
+8. Popular tools.
+9. Featured tools.
+10. Breadcrumb navigation.
+
+When a visitor selects a category inside a country, display matching tools for that category and country.
+
+Preserve the selected country while navigating.
+
+Country selection must remain optional.
+
+Do not force automatic location redirection.
+
+Do not invent country-specific social media platform availability, advertising rules or platform features.
+
+Use verified platform availability and genuine country-relevant information only.
+
+14. SEARCH SYSTEM – THREE LEVELS
+
+Implement three separate but connected search experiences.
+
+A. Homepage global search:
+
+Search across all published tools, categories, supported platforms and countries.
+
+B. Country page search:
+
+Search only tools available for the selected country.
+
+C. Category page search:
+
+Search only tools belonging to the selected category.
+
+All searches must support:
+
+- Instant results.
+- Autocomplete.
+- Suggestions.
+- Clear button.
+- Search result count.
+- Keyboard navigation.
+- Empty state.
+- Mobile usability.
+
+15. ADVANCED FILTER SYSTEM
+
+Add a working advanced filter interface.
+
+Filters:
+
+- Country.
+- Social media platform.
+- Category.
+- Tool type.
+- Creator tools.
+- Analytics tools.
+- Design tools.
+- Popular tools.
+- Recently added tools.
+
+Allow multiple filters simultaneously.
+
+Add:
+
+- Active filter chips.
+- Clear all.
+- Result count.
+- No-results state.
+- Mobile filter drawer.
+- Desktop filter panel.
+- Sorting by relevance, alphabetical order and recently added.
+
+Only display valid matching tools.
+
+16. HOMEPAGE FULL SECTION ORDER
+
+Follow this exact homepage section order:
+
+1. Premium animated header.
+2. Hero banner.
+3. Four quick-access shortcuts.
+4. Global search bar and filter button.
+5. Popular Social Categories heading.
+6. Automatic circular category carousel.
+7. Featured Social Media Tools.
+8. International Countries section.
+9. Instagram and Facebook tools.
+10. YouTube and TikTok tools.
+11. Reels and Shorts tools.
+12. Social Media Analytics.
+13. Influencer and Marketing Tools.
+14. Recently Added Tools.
+15. Why Choose RajSocialBox.
+16. Footer.
+
+Use balanced spacing and premium card layouts.
+
+17. SOCIAL MEDIA PLATFORM SHOWCASE
+
+Create a separate attractive section featuring supported social platforms.
+
+Include platform-specific tool discovery for:
+
+- Instagram.
+- YouTube.
+- Facebook.
+- TikTok.
+- Pinterest.
+- LinkedIn.
+- X.
+- Snapchat.
+
+Use recognizable platform identities without making false claims of official partnership.
+
+Each platform card must open its relevant collection of working tools.
+
+18. TOOLS PAGE
+
+Create a dedicated Tools page.
+
+Show all published functional tools.
+
+Each card must include:
+
+- Tool icon.
+- Tool name.
+- Short description.
+- Category.
+- Supported social platform.
+- Country availability where applicable.
+- Open Tool action.
+
+Add search, combined filters, sorting and pagination or efficient loading.
+
+19. TOOL DETAIL PAGE
+
+Each tool must have a functional detail page.
+
+Include:
+
+- Breadcrumb.
+- Tool name.
+- Description.
+- Input interface.
+- Generate, calculate or process button.
+- Actual result.
+- Copy button.
+- Reset button.
+- Download option where genuinely supported.
+- Usage instructions.
+- Explanation.
+- Limitations.
+- FAQs.
+- Related tools.
+
+Preserve the existing RajToolBox detail-page conventions wherever available.
+
+20. FUNCTIONALITY AND API RULES
+
+All tools must genuinely work.
+
+Examples:
+
+- Caption generators should generate useful output from user input or clearly disclosed local templates.
+- Hashtag tools should produce relevant suggestions, not claim live trending data.
+- Engagement calculators should calculate from user-entered metrics.
+- Content planners should let users create and organize entries.
+- Image resizers should process images locally where practical.
+- Character counters must update instantly.
+- Thumbnail size checkers must use actual configured specifications and explain limitations.
+- Marketing ROI calculators should use user-entered values.
+
+IMPORTANT:
+
+Do not fabricate:
+
+- Live follower counts.
+- Live views.
+- Live engagement statistics.
+- Trending hashtags.
+- Social media search volume.
+- Platform analytics.
+- Posting performance.
+- Audience demographics.
+
+Live data requires a genuine authorized integration.
+
+Auto-publishing and scheduling to social platforms require supported official APIs, permissions and authentication.
+
+Do not pretend that a planner locally saving a schedule has published content to a social network.
+
+Never expose API secrets in frontend code.
+
+21. SAVED TOOLS
+
+Implement a working saved tools system.
+
+Users should be able to:
+
+- Save a tool.
+- Remove a saved tool.
+- View saved tools.
+- Open saved tools.
+- See a clear empty state.
+
+Use local storage for basic saved preferences.
+
+Do not require mandatory login.
+
+22. BOTTOM NAVIGATION
+
+Create a premium fixed mobile bottom navigation bar.
+
+Use exactly five options:
+
+1. Home
+2. Tools
+3. Categories
+4. Countries
+5. Saved
+
+Design:
+
+- Midnight black glass surface.
+- Thin neon cyan border.
+- Red active glow.
+- White icons.
+- Smooth icon transitions.
+- Rounded container.
+- Clear labels.
+- Mobile safe-area support.
+
+Every option must navigate to a real working page.
+
+Desktop should use the existing desktop navigation system.
+
+23. LIGHT MODE AND DARK MODE
+
+Provide two working themes.
+
+Dark mode:
+
+- Midnight black.
+- Deep navy.
+- Electric red.
+- Neon cyan.
+- Orange highlights.
+
+Light mode:
+
+- Clean white.
+- Soft cool-grey surfaces.
+- Very light blue background.
+- Red and cyan highlights.
+- Soft shadows.
+
+Persist theme selection.
+
+Ensure sufficient text contrast.
+
+24. ADVANCED ANIMATION AND REFLECTION EFFECTS
+
+Make the design visually impressive without compromising usability.
+
+Implement:
+
+- Animated red and cyan background waves.
+- Moving diagonal neon light streaks.
+- Floating particles.
+- 3D hero smartphone animation.
+- Glowing social media icons.
+- Moving energy ring around the hero image.
+- Reflective category circles.
+- Pulsating neon borders.
+- Moving light reflections across cards.
+- Automatic category carousel.
+- Smooth hover transitions.
+- Button glow effects.
+- Staggered card entrance animations.
+- Smooth page transitions.
+- Active navigation animation.
+- Subtle parallax effects.
+
+Reflection effects should move slowly across selected surfaces.
+
+Use CSS transforms, gradients and opacity for efficient animation.
+
+Respect prefers-reduced-motion.
+
+Avoid unnecessary heavy animation libraries.
+
+25. RESPONSIVE DESIGN
+
+Support:
+
+- Android mobile.
+- iPhone.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Mobile:
+
+- Compact premium header.
+- Large readable hero.
+- Touch-friendly category circles.
+- Smooth horizontal carousel.
+- Search without overflow.
+- Responsive tool cards.
+- Fixed bottom navigation.
+
+Desktop:
+
+- Spacious hero.
+- Multi-column layout.
+- Larger category showcase.
+- Proper navigation.
+- Balanced card sizing.
+
+No horizontal overflow.
+
+26. RAJTOOLBOX NETWORK DESIGN RULES
+
+RajSocialBox is part of RajToolBox Network.
+
+Owner / Founder must always appear as:
+
+Raj Singh Sengar
+
+Maintain the established RajToolBox master UI/UX consistency.
+
+Preserve:
+
+- Layout quality.
+- Header structure.
+- Navigation.
+- Page hierarchy.
+- Tool detail structure.
+- Cards.
+- Footer.
+- Responsive behavior.
+
+Only update the niche-specific branding, imagery, content and colour palette.
+
+Do not independently redesign unrelated shared structures.
+
+27. SEO AND TECHNICAL SEO
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter cards.
+- Semantic HTML.
+- Correct heading hierarchy.
+- Descriptive image alt text.
+- Breadcrumb structured data.
+- WebApplication structured data for genuine tools.
+- Internal linking between related tools and categories.
+
+Each tool, country and category page must have unique SEO metadata.
+
+Do not create empty or duplicate indexable pages.
+
+28. AUTOMATIC SITEMAP.XML
+
+Create a working sitemap:
+
+https://rajsocialbox.online/sitemap.xml
+
+Generate it automatically during production build.
+
+Include:
+
+- Homepage.
+- Published category pages.
+- Valid country pages.
+- Published functional tool pages.
+
+Exclude:
+
+- Draft tools.
+- Empty pages.
+- Duplicate URLs.
+- Test routes.
+- Private routes.
+- Search result URLs.
+- Invalid routes.
+
+Use canonical HTTPS URLs.
+
+Ensure sitemap.xml serves actual valid XML, not the SPA homepage.
+
+29. ROBOTS.TXT
+
+Create:
+
+https://rajsocialbox.online/robots.txt
+
+Allow public search engine crawling.
+
+Do not block required CSS, JavaScript, images or other assets.
+
+Include:
+
+Sitemap: https://rajsocialbox.online/sitemap.xml
+
+30. VERCEL DIRECT URL AND REFRESH COMPATIBILITY
+
+MANDATORY REQUIREMENT.
+
+All valid internal React routes must work when opened directly or refreshed.
+
+Inspect:
+
+- Existing Vite configuration.
+- React Router.
+- vercel.json.
+- Public files.
+- Build output.
+- Static assets.
+- API routes.
+
+Configure correct Vercel SPA fallback to index.html for valid client-side routes.
+
+Do not break:
+
+- APIs.
+- Static assets.
+- sitemap.xml.
+- robots.txt.
+- True 404 handling.
+
+Test direct opening and refresh of:
+
+- Homepage.
+- All 15 category pages.
+- All 10 country pages.
+- Country category navigation.
+- Individual tool pages.
+- Tools page.
+- Saved tools page.
+- Invalid routes.
+
+Also test browser back and forward.
+
+31. PERFORMANCE AND ACCESSIBILITY
+
+Requirements:
+
+- Optimized images.
+- Lazy loading.
+- Efficient rendering.
+- Smooth animations on lower-end devices.
+- No unnecessary packages.
+- Semantic buttons and forms.
+- Keyboard navigation.
+- Accessible contrast.
+- Proper loading states.
+- Error handling.
+- No broken links.
+- No frontend API secrets.
+
+Do not compromise performance for visual effects.
+
+32. FINAL TESTING CHECKLIST
+
+Before declaring the project complete, test:
+
+1. Homepage.
+2. Header and hamburger menu.
+3. Hero animation.
+4. Quick-access shortcuts.
+5. Global search.
+6. All 15 categories.
+7. All category images.
+8. Automatic category slider.
+9. Manual category selection.
+10. All category pages.
+11. All 10 country pages.
+12. Country-specific categories.
+13. Country search.
+14. Category search.
+15. Advanced filters.
+16. Platform showcase.
+17. Tool cards.
+18. Individual tool functionality.
+19. Saved tools.
+20. Light and dark mode.
+21. Mobile responsiveness.
+22. Desktop responsiveness.
+23. Image loading.
+24. Animation performance.
+25. SEO metadata.
+26. Sitemap.
+27. Robots.txt.
+28. Vercel direct URL access.
+29. Vercel refresh compatibility.
+30. npm run build.
+
+Fix actual errors before reporting completion.
+
+33. FINAL IMPLEMENTATION REPORT
+
+Provide an honest completion report showing:
+
+- Existing features preserved.
+- New branding and colour theme.
+- Background animation.
+- Hero section.
+- Logo.
+- 15 category implementation.
+- Category image status.
+- Automatic carousel status.
+- Reflection and glow effects.
+- 10 country pages.
+- Country/category navigation.
+- Global search.
+- Country search.
+- Category search.
+- Advanced filters.
+- Platform showcase.
+- Functional tools.
+- Saved tools.
+- Mobile and desktop testing.
+- SEO.
+- Sitemap and robots.
+- Vercel routing and refresh.
+- Production build status.
+- Remaining issues.
+
+FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+Upgrade the existing RajSocialBox.online project.
+
+Do not delete existing working tools.
+
+Use the supplied latest RajSocialBox design image as the primary visual reference.
+
+The final website must have:
+
+- Midnight Black premium background.
+- Electric Red, Neon Cyan and Orange colour theme.
+- 3D smartphone hero.
+- Animated social media illustrations.
+- Moving light waves.
+- Reflective glass cards.
+- 15 main categories.
+- 15 unique circular category images.
+- Automatic smooth category carousel.
+- 10 country options and pages.
+- Homepage global search.
+- Country-specific search.
+- Category-specific search.
+- Advanced combined filters.
+- Social platform showcase.
+- Functional creator tools.
+- Saved tools.
+- Premium bottom navigation.
+- Light and dark modes.
+- SEO and automatic sitemap.
+- Vercel direct URL and refresh compatibility.
+
+Do not deliver a static mockup.
+
+Do not claim features work unless they have actually been implemented and tested.
+
+Preserve the existing project architecture and complete the implementation carefully.

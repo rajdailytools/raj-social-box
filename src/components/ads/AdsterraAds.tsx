@@ -234,11 +234,11 @@ export const AdsterraBanner: React.FC<AdsterraBannerProps> = ({
       data-adsterra-unit={config.id}
       className={`w-full max-w-full overflow-hidden flex flex-col items-center justify-center ${className}`}
     >
-      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-purple-300/50 mb-1.5 select-none">
+      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-[#AAB4C5]/60 mb-1.5 select-none">
         {label}
       </span>
       <div
-        className={`${BANNER_BOX_CLASSES[config.id]} overflow-hidden rounded-xl border border-purple-100/80 dark:border-purple-800/40 bg-white/70 dark:bg-[#20143B]/60 flex items-center justify-center`}
+        className={`${BANNER_BOX_CLASSES[config.id]} overflow-hidden rounded-xl border border-slate-200/80 dark:border-[#1E2E4A]/70 bg-white/75 dark:bg-[#0B1220]/70 flex items-center justify-center`}
       >
         {shouldLoad && (
           <iframe
@@ -333,9 +333,9 @@ export const AdsterraNativeBanner: React.FC<AdsterraNativeBannerProps> = ({
       data-adsterra-unit="native"
       className={`w-full max-w-full overflow-hidden ${className}`}
     >
-      <div className="bg-white/75 dark:bg-[#20143B]/65 rounded-[20px] border border-purple-100/90 dark:border-purple-800/50 p-4 sm:p-5">
+      <div className="bg-white/75 dark:bg-[#0B1220]/70 rounded-[20px] border border-slate-200/80 dark:border-[#1E2E4A]/70 p-4 sm:p-5">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-purple-300/55 select-none">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-[#AAB4C5]/65 select-none">
             {label}
           </span>
         </div>

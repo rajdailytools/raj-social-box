@@ -27,17 +27,24 @@ const TrustWrapper: React.FC<{
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-8">
       <header className="space-y-3">
-        <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500 dark:text-purple-300/75 flex items-center gap-2">
-          <Link to="/" className="hover:text-[#6D28D9]">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="text-xs font-medium text-slate-500 dark:text-[#AAB4C5] flex items-center gap-2"
+        >
+          <Link to="/" className="hover:text-[#FF1744] dark:hover:text-[#00E5FF]">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-[#24143D] dark:text-white font-semibold">{title}</span>
+          <span className="text-[#0F172A] dark:text-white font-semibold">{title}</span>
         </nav>
-        <p className="text-xs font-extrabold uppercase tracking-widest text-[#EC4899]">{eyebrow}</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#24143D] dark:text-white tracking-tight">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#FF1744] dark:text-[#00E5FF]">
+          {eyebrow}
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
           {title}
         </h1>
       </header>
-      <div className="bg-white dark:bg-[#20143B] rounded-[24px] border border-purple-100 dark:border-purple-800/60 p-6 sm:p-9 space-y-6 shadow-xs text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-purple-200/85">
+      <div className="rsb-glass rounded-[24px] p-6 sm:p-9 space-y-6 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
         {children}
       </div>
     </div>
@@ -52,7 +59,7 @@ export const AboutPage: React.FC = () => (
     path="/about"
     eyebrow="RajToolBox Network"
   >
-    <p className="text-base font-medium text-[#24143D] dark:text-white">
+    <p className="text-base font-medium text-[#0F172A] dark:text-white">
       <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain.replace('https://', '')}) is a
       dedicated social media utility platform built to help content creators, marketers, influencers,
       and small businesses create better content and grow smarter—without paywalls, login barriers, or
@@ -60,7 +67,7 @@ export const AboutPage: React.FC = () => (
     </p>
 
     <div className="space-y-2">
-      <h2 className="text-xl font-bold text-[#24143D] dark:text-white">Founder &amp; Network</h2>
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Founder &amp; Network</h2>
       <p>
         RajSocialBox was founded and is maintained by <strong>{SITE_CONFIG.founder}</strong> as part of
         the <strong>{SITE_CONFIG.network}</strong>. Just like our flagship RajToolBox utility suite,
@@ -70,11 +77,11 @@ export const AboutPage: React.FC = () => (
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-xl font-bold text-[#24143D] dark:text-white">Our Product Philosophy</h2>
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Our Product Philosophy</h2>
       <ul className="list-disc pl-5 space-y-2">
         <li>
           <strong>100% Browser-Local Privacy:</strong> Image resizing, thumbnail inspection, character
-          counting, and calendar storage run locally on your device.
+          counting, checklists, and calendar storage run locally on your device.
         </li>
         <li>
           <strong>Honest, Transparent Workflows:</strong> We never scrape private user profiles, bypass
@@ -87,8 +94,8 @@ export const AboutPage: React.FC = () => (
       </ul>
     </div>
 
-    <div className="pt-4 border-t border-purple-100 dark:border-purple-800/50 flex items-center gap-3 text-xs text-slate-500 dark:text-purple-300">
-      <ShieldCheck className="w-5 h-5 text-[#6D28D9] dark:text-[#06B6D4] shrink-0" />
+    <div className="pt-4 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 flex items-center gap-3 text-xs text-slate-500 dark:text-[#AAB4C5]">
+      <ShieldCheck className="w-5 h-5 text-[#00E5FF] shrink-0" />
       <span>
         Owned &amp; Operated by {SITE_CONFIG.founder} · {SITE_CONFIG.network}
       </span>
@@ -128,30 +135,30 @@ export const ContactPage: React.FC = () => {
         {SITE_CONFIG.network} team directly.
       </p>
 
-      <div className="bg-[#FAF5FF] dark:bg-[#160D2B] rounded-2xl border border-purple-100 dark:border-purple-800/60 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-slate-50 dark:bg-[#05070D]/80 rounded-2xl border border-slate-200 dark:border-[#1E2E4A] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Mail className="w-5 h-5 text-[#EC4899] shrink-0" />
+          <Mail className="w-5 h-5 text-[#FF6B00] shrink-0" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-purple-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#AAB4C5]">
               Direct Support Email
             </p>
             <a
               href={`mailto:${SITE_CONFIG.networkEmail}`}
-              className="text-sm font-bold text-[#6D28D9] dark:text-[#06B6D4] hover:underline"
+              className="text-sm font-bold text-[#168BFF] dark:text-[#00E5FF] hover:underline"
             >
               {SITE_CONFIG.networkEmail}
             </a>
           </div>
         </div>
-        <span className="text-xs text-slate-500 dark:text-purple-300/75">
+        <span className="text-xs text-slate-500 dark:text-[#AAB4C5]">
           Typical response: 1–2 business days
         </span>
       </div>
 
       {submitted ? (
-        <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-6 space-y-2 text-emerald-900 dark:text-emerald-200">
+        <div className="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-6 space-y-2 text-emerald-900 dark:text-emerald-200">
           <p className="font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
             <span>Message Prepared Successfully</span>
           </p>
           <p className="text-sm">
@@ -162,7 +169,7 @@ export const ContactPage: React.FC = () => {
           <div className="pt-2 flex flex-wrap gap-3">
             <a
               href={`mailto:${SITE_CONFIG.networkEmail}?subject=${encodeURIComponent(`[RajSocialBox] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
-              className="brand-gradient-bg text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
+              className="brand-gradient-bg rsb-btn-glow text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
             >
               <Mail className="w-4 h-4" />
               <span>Open in Email App</span>
@@ -175,7 +182,7 @@ export const ContactPage: React.FC = () => {
                 setEmail('');
                 setMessage('');
               }}
-              className="px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700 text-xs font-semibold cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-emerald-500/40 text-xs font-semibold cursor-pointer"
             >
               Send Another Inquiry
             </button>
@@ -185,7 +192,10 @@ export const ContactPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ct-name" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-purple-200 mb-1.5">
+              <label
+                htmlFor="ct-name"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
+              >
                 Your Name *
               </label>
               <input
@@ -194,11 +204,14 @@ export const ContactPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-purple-200 dark:border-purple-800 px-3.5 py-2.5 text-sm text-[#24143D] dark:text-white"
+                className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="ct-email" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-purple-200 mb-1.5">
+              <label
+                htmlFor="ct-email"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
+              >
                 Email Address *
               </label>
               <input
@@ -207,20 +220,23 @@ export const ContactPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-purple-200 dark:border-purple-800 px-3.5 py-2.5 text-sm text-[#24143D] dark:text-white"
+                className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="ct-subject" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-purple-200 mb-1.5">
+            <label
+              htmlFor="ct-subject"
+              className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
+            >
               Topic
             </label>
             <select
               id="ct-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-purple-200 dark:border-purple-800 px-3.5 py-2.5 text-sm text-[#24143D] dark:text-white"
+              className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
             >
               <option>Tool Suggestion or Feedback</option>
               <option>Report a Bug or Spec Update</option>
@@ -230,7 +246,10 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="ct-msg" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-purple-200 mb-1.5">
+            <label
+              htmlFor="ct-msg"
+              className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
+            >
               Message *
             </label>
             <textarea
@@ -239,15 +258,19 @@ export const ContactPage: React.FC = () => {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share details of your question or suggestion..."
-              className="w-full rounded-xl bg-[#FAF5FF] dark:bg-[#160D2B] border border-purple-200 dark:border-purple-800 p-3.5 text-sm text-[#24143D] dark:text-white"
+              className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] p-3.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
             />
           </div>
 
-          {error && <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">{error}</p>}
+          {error && (
+            <p role="alert" className="text-xs font-semibold text-red-500">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
-            className="brand-gradient-bg text-white text-sm font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 cursor-pointer"
+            className="brand-gradient-bg rsb-btn-glow text-white text-sm font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>Prepare Message</span>
@@ -266,7 +289,7 @@ export const PrivacyPolicyPage: React.FC = () => (
     path="/privacy-policy"
     eyebrow="Legal & Privacy"
   >
-    <p className="text-xs font-mono text-slate-500 dark:text-purple-300">
+    <p className="text-xs font-mono text-slate-500 dark:text-[#AAB4C5]">
       Effective Date: December 9, 2026 · Domain: {SITE_CONFIG.domain}/
     </p>
     <p>
@@ -275,26 +298,31 @@ export const PrivacyPolicyPage: React.FC = () => (
     </p>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">1. Client-Side Tool Processing</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        1. Client-Side Tool Processing
+      </h2>
       <p>
-        All {TOOLS.length} tools on RajSocialBox—including the Social Media Image Resizer, YouTube Thumbnail Size
-        Checker, Bio/Caption Generators, and Analytics Calculators—execute locally inside your browser.
-        Images you upload for resizing or validation are never transmitted to or stored on our servers.
+        All {TOOLS.length} tools on RajSocialBox—including the Social Media Image Resizer, YouTube
+        Thumbnail Size Checker, Video Aspect Ratio Calculator, Bio/Caption Generators, and Analytics
+        Calculators—execute locally inside your browser. Images you upload for resizing or validation
+        are never transmitted to or stored on our servers.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">2. Local Browser Storage</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">2. Local Browser Storage</h2>
       <p>
-        Planning utilities (Content Calendar, Post Scheduler, Campaign Planner), bookmarked tools, your
-        optional Remember My Country preference, and your Light/Dark theme preference are saved exclusively in
-        your browser’s <code>localStorage</code>. You may clear this data at any time through your browser
-        settings or each tool’s Reset control.
+        Planning utilities (Content Calendar, Post Scheduler, Campaign Planner, Content Checklist),
+        saved tools, your optional Remember My Country preference, and your Light/Dark theme preference
+        are saved exclusively in your browser’s <code>localStorage</code>. You may clear this data at
+        any time through your browser settings or each tool’s Reset control.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">3. No Social Account Credentials</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        3. No Social Account Credentials
+      </h2>
       <p>
         RajSocialBox never requests your Instagram, Facebook, YouTube, X, LinkedIn, or TikTok passwords
         and never scrapes private user account data.
@@ -302,10 +330,15 @@ export const PrivacyPolicyPage: React.FC = () => (
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">4. Contact Regarding Privacy</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        4. Contact Regarding Privacy
+      </h2>
       <p>
         If you have questions about this Privacy Policy, contact {SITE_CONFIG.founder} at{' '}
-        <a href={`mailto:${SITE_CONFIG.networkEmail}`} className="text-[#6D28D9] dark:text-[#06B6D4] underline">
+        <a
+          href={`mailto:${SITE_CONFIG.networkEmail}`}
+          className="text-[#168BFF] dark:text-[#00E5FF] underline"
+        >
           {SITE_CONFIG.networkEmail}
         </a>
         .
@@ -318,20 +351,20 @@ export const TermsPage: React.FC = () => (
   <TrustWrapper
     title="Terms and Conditions"
     seoTitle="Terms and Conditions – RajSocialBox"
-    description="Terms of use governing access to RajSocialBox online social media tools and educational guides."
+    description="Terms of use governing access to RajSocialBox online social media tools and utilities."
     path="/terms-and-conditions"
     eyebrow="Legal Terms"
   >
-    <p className="text-xs font-mono text-slate-500 dark:text-purple-300">
+    <p className="text-xs font-mono text-slate-500 dark:text-[#AAB4C5]">
       Effective Date: December 9, 2026 · Owner: {SITE_CONFIG.founder} ({SITE_CONFIG.network})
     </p>
     <p>
-      By accessing and using <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain}/), you agree
-      to these Terms and Conditions.
+      By accessing and using <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain}/), you
+      agree to these Terms and Conditions.
     </p>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">1. Permitted Use</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">1. Permitted Use</h2>
       <p>
         RajSocialBox provides free browser-based social media tools and utilities for lawful content
         creation, planning, formatting, and marketing analysis. You remain solely responsible for any
@@ -341,20 +374,20 @@ export const TermsPage: React.FC = () => (
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">2. Intellectual Property</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">2. Intellectual Property</h2>
       <p>
-        You retain full ownership of all captions, bios, calendars, campaign plans, and images you create
-        or resize using our tools. The RajSocialBox brand identity, interface code, and original guides
-        belong to {SITE_CONFIG.founder} / {SITE_CONFIG.network}.
+        You retain full ownership of all captions, bios, calendars, campaign plans, and images you
+        create or resize using our tools. The RajSocialBox brand identity and interface code belong to{' '}
+        {SITE_CONFIG.founder} / {SITE_CONFIG.network}.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">3. Service Availability</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">3. Service Availability</h2>
       <p>
-        All tools are provided &ldquo;as is&rdquo; without warranties of uninterrupted availability. Because
-        planners save locally in your browser, please export periodic CSV, JSON, or Markdown backups for
-        important campaign work.
+        All tools are provided &ldquo;as is&rdquo; without warranties of uninterrupted availability.
+        Because planners save locally in your browser, please export periodic CSV, JSON, or Markdown
+        backups for important campaign work.
       </p>
     </div>
   </TrustWrapper>
@@ -369,29 +402,36 @@ export const DisclaimerPage: React.FC = () => (
     eyebrow="Transparency & Disclosures"
   >
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">1. No Official Platform Affiliation</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        1. No Official Platform Affiliation
+      </h2>
       <p>
         <strong>{SITE_CONFIG.brandName}</strong> is an independent web utility platform owned by{' '}
         <strong>{SITE_CONFIG.founder}</strong> under the <strong>{SITE_CONFIG.network}</strong>. It is{' '}
         <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to
-        Instagram, Meta Platforms Inc., Facebook, YouTube, Google LLC, X Corp., LinkedIn, TikTok, or
-        Pinterest. All product names, logos, and trademarks are the property of their respective owners.
+        Instagram, Meta Platforms Inc., Facebook, YouTube, Google LLC, X Corp., LinkedIn, TikTok,
+        Snapchat, or Pinterest. All product names, logos, and trademarks are the property of their
+        respective owners.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">2. Platform Specifications &amp; Suggestions</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        2. Platform Specifications &amp; Suggestions
+      </h2>
       <p>
         Character limits, image dimensions, and thumbnail rules referenced across our tools reflect
         published guidelines at the time of writing and may be updated by third-party networks at any
         time. Generated captions, bios, usernames, hashtags, and YouTube tags are editorial suggestions
         intended to assist human creators—they do not represent live scraped search volumes, guaranteed
-        username availability, or guaranteed social growth outcomes.
+        username availability, guaranteed sponsorship fees, or guaranteed social growth outcomes.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-lg font-bold text-[#24143D] dark:text-white">3. No Automated Posting or Scraping</h2>
+      <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+        3. No Automated Posting or Scraping
+      </h2>
       <p>
         Our scheduling and analytics calculators operate strictly as honest manual-input planning and
         calculation tools inside your browser. They do not bypass platform restrictions, scrape private

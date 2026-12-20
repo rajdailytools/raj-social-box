@@ -19,29 +19,29 @@ export const CountrySection: React.FC = () => {
   return (
     <section
       id="countries"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-[#E9DDF5] dark:border-purple-900/40"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-widest text-[#0891B2] dark:text-[#06B6D4] mb-1.5 inline-flex items-center gap-1.5">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-[#0088AA] dark:text-[#00E5FF] mb-1.5 inline-flex items-center gap-1.5">
             <Globe className="w-3.5 h-3.5" />
             <span>International Creator Network</span>
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#24133F] dark:text-white tracking-tight">
-            Explore Social Media Tools by Country
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+            Explore Tools by <span className="cyan-gradient-text">Country</span>
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base text-[#78678F] dark:text-purple-200/80 max-w-2xl">
-            Choose your country to discover relevant social media tools and creator utilities.
+          <p className="mt-1.5 text-sm sm:text-base text-[#4B5B73] dark:text-[#AAB4C5] max-w-2xl">
+            Select any of our 10 supported regions for localized currency display, date formatting, and timezone conversion.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#20143B] border border-[#E9DDF5] dark:border-purple-800/70 text-[#24133F] dark:text-purple-100 cursor-pointer select-none">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl rsb-glass text-[#0F172A] dark:text-white cursor-pointer select-none">
             <input
               type="checkbox"
               checked={rememberCountry}
               onChange={(e) => setRememberCountry(e.target.checked)}
-              className="accent-[#6D28D9] w-3.5 h-3.5 rounded cursor-pointer"
+              className="accent-[#FF1744] w-3.5 h-3.5 rounded cursor-pointer"
             />
             <span className="font-semibold">Remember My Country</span>
           </label>
@@ -50,15 +50,15 @@ export const CountrySection: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedCountry('all')}
-              className="px-3 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-[#E9DDF5] dark:border-purple-800/70 font-bold text-[#6D28D9] dark:text-[#06B6D4] hover:border-[#6D28D9] cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-xl rsb-glass font-bold text-[#0088AA] dark:text-[#00E5FF] hover:border-[#00E5FF] cursor-pointer transition-colors"
             >
-              All Countries
+              Show All Countries
             </button>
           )}
         </div>
       </div>
 
-      {/* 10 visible country cards: 2 columns on mobile, 5 columns on wide desktop */}
+      {/* 10 visible country cards: circular flag medallions with neon rings */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4">
         {COUNTRIES.map((country) => {
           const isSelected = selectedCountry === country.slug;
@@ -67,35 +67,44 @@ export const CountrySection: React.FC = () => {
               key={country.slug}
               to={`/country/${country.slug}`}
               onClick={() => handlePickCountry(country.slug)}
-              className={`group relative rounded-[20px] border p-4 transition-all duration-200 flex flex-col justify-between min-h-[118px] ${
+              className={`group rsb-glass rounded-2xl p-4 transition-all duration-200 flex flex-col items-center text-center ${
                 isSelected
-                  ? 'bg-purple-50/90 dark:bg-purple-950/50 border-[#6D28D9] dark:border-[#06B6D4] shadow-[0_8px_24px_rgba(109,40,217,0.14)]'
-                  : 'bg-white dark:bg-[#20143B] border-[#E9DDF5] dark:border-purple-800/50 shadow-[0_2px_10px_rgba(109,40,217,0.04)] hover:border-[#9333EA] hover:shadow-[0_10px_24px_rgba(109,40,217,0.10)] hover:-translate-y-0.5'
+                  ? 'border-[#FF1744] dark:border-[#FF1744] shadow-[0_0_24px_rgba(255,23,68,0.28)]'
+                  : 'hover:border-[#00E5FF] hover:-translate-y-0.5'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <span className="text-3xl leading-none" role="img" aria-label={`${country.name} flag`}>
-                  {country.flag}
-                </span>
+              <div
+                className="relative w-14 h-14 rounded-full p-[2px] mb-3 transition-transform duration-200 group-hover:scale-105"
+                style={{
+                  background: isSelected
+                    ? 'linear-gradient(135deg, #FF1744, #FF6B00)'
+                    : 'linear-gradient(135deg, #00E5FF, #168BFF)',
+                  boxShadow: isSelected
+                    ? '0 0 18px rgba(255,23,68,0.45)'
+                    : '0 0 14px rgba(0,229,255,0.28)',
+                }}
+              >
+                <div className="w-full h-full rounded-full bg-white dark:bg-[#071426] flex items-center justify-center text-2xl">
+                  <span role="img" aria-label={`${country.name} flag`}>
+                    {country.flag}
+                  </span>
+                </div>
                 {isSelected && (
                   <CheckCircle2
-                    className="w-4 h-4 text-[#6D28D9] dark:text-[#06B6D4] shrink-0"
+                    className="w-4 h-4 text-[#FF1744] bg-white dark:bg-[#05070D] rounded-full absolute -bottom-0.5 -right-0.5"
                     aria-label="Selected country"
                   />
                 )}
               </div>
 
-              <div className="mt-3">
-                <h3 className="text-sm font-bold text-[#24133F] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#EC4899] transition-colors leading-tight">
-                  {country.name}
-                </h3>
-                <p className="mt-1 text-[11px] font-mono text-[#78678F] dark:text-purple-300/75 truncate">
-                  {country.currencyCode} · {country.timeZoneLabel.split(' ')[0]}
-                </p>
-              </div>
-
-              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#6D28D9] dark:text-[#06B6D4]">
-                <span>{isSelected ? 'Selected' : 'View tools'}</span>
+              <h3 className="text-sm font-bold text-[#0F172A] dark:text-white group-hover:text-[#FF1744] dark:group-hover:text-[#00E5FF] transition-colors leading-tight">
+                {country.shortName}
+              </h3>
+              <p className="mt-1 text-[11px] font-mono text-[#4B5B73] dark:text-[#AAB4C5]">
+                {country.currencyCode} · {country.timeZoneLabel.split(' ')[0]}
+              </p>
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF1744] dark:text-[#FF6B00]">
+                <span>{isSelected ? 'Selected' : 'Explore'}</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </Link>

@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { MidnightBackground } from './MidnightBackground';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { MobileBottomNav } from './MobileBottomNav';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname, hash } = useLocation();
@@ -18,10 +20,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF5FF] dark:bg-[#160D2B] text-[#24133F] dark:text-[#F5F0FF] transition-colors">
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
+    <div className="relative min-h-screen flex flex-col bg-[#F4F7FC] dark:bg-[#05070D] text-[#0F172A] dark:text-white transition-colors">
+      <MidnightBackground />
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1 pb-24 md:pb-0">{children}</main>
+        <Footer />
+      </div>
+      <MobileBottomNav />
     </div>
   );
 };

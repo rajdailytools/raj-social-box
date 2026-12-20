@@ -53,6 +53,7 @@ const staticPages = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/tools', priority: '0.9', changefreq: 'weekly' },
   { path: '/categories', priority: '0.8', changefreq: 'weekly' },
+  { path: '/countries', priority: '0.8', changefreq: 'weekly' },
   { path: '/about', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.5', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },

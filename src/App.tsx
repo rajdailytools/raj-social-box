@@ -1,13 +1,16 @@
 import React from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { Layout } from './components/Layout';
+import { LEGACY_CATEGORY_REDIRECTS } from './data/categories';
 import { TOOLS } from './data/tools';
 import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
+import { CountriesPage } from './pages/CountriesPage';
 import { CountryDetailPage } from './pages/CountryDetailPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import {
   AboutPage,
@@ -30,10 +33,23 @@ export default function App() {
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/category/:slug" element={<CategoryDetailPage />} />
 
-            {/* 10 International Country Routes */}
+            {/* Legacy Category Slug Redirects (zero broken bookmarks) */}
+            {Object.entries(LEGACY_CATEGORY_REDIRECTS).map(([oldSlug, target]) => (
+              <Route
+                key={`legacy-${oldSlug}`}
+                path={`/category/${oldSlug}`}
+                element={<Navigate to={target} replace />}
+              />
+            ))}
+
+            {/* Countries Hub & 10 International Country Routes */}
+            <Route path="/countries" element={<CountriesPage />} />
             <Route path="/country/:slug" element={<CountryDetailPage />} />
 
-            {/* All Published Direct Tool Routes */}
+            {/* Personal Saved Tools Route */}
+            <Route path="/saved" element={<SavedToolsPage />} />
+
+            {/* All 34 Published Direct Tool Routes */}
             {TOOLS.map((tool) => (
               <Route
                 key={tool.slug}

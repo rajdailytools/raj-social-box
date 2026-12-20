@@ -25,13 +25,13 @@ const REMEMBER_COUNTRY_KEY = 'rsb-remember-country';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window === 'undefined') return 'light';
+    if (typeof window === 'undefined') return 'dark';
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'dark' || saved === 'light') return saved;
-      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      if (saved === 'light' || saved === 'dark') return saved;
+      return 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 

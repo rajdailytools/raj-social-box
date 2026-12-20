@@ -21,20 +21,20 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (failed) {
     return (
       <div
-        className={`${aspectClass} w-full bg-gradient-to-br from-[#6D28D9]/15 via-[#EC4899]/10 to-[#06B6D4]/15 dark:from-[#6D28D9]/30 dark:via-[#EC4899]/20 dark:to-[#06B6D4]/20 flex flex-col items-center justify-center p-6 text-center`}
+        className={`${aspectClass} w-full bg-gradient-to-br from-[#FF1744]/15 via-[#0B1220]/40 to-[#00E5FF]/15 dark:from-[#FF1744]/25 dark:via-[#071426] dark:to-[#00E5FF]/20 flex flex-col items-center justify-center p-6 text-center`}
         role="img"
         aria-label={alt}
       >
         <div className="w-12 h-12 rounded-2xl brand-gradient-bg text-white inline-flex items-center justify-center mb-3 shadow-md">
           <Sparkles className="w-6 h-6" />
         </div>
-        <p className="text-sm font-semibold text-[#24143D] dark:text-white">{fallbackTitle}</p>
+        <p className="text-sm font-semibold text-[#0F172A] dark:text-white">{fallbackTitle}</p>
       </div>
     );
   }
 
   return (
-    <div className={`${aspectClass} w-full overflow-hidden bg-purple-100/50 dark:bg-purple-950/40`}>
+    <div className={`${aspectClass} w-full overflow-hidden bg-slate-200/60 dark:bg-[#0B1220]`}>
       <img
         src={src}
         alt={alt}
