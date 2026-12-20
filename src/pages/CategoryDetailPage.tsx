@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CATEGORIES, getCategoryBySlug } from '../data/categories';
+import { getCategoryBySlug } from '../data/categories';
 import { getToolsByCategory } from '../data/tools';
 import { CategoryOrbVisual } from '../components/CategoryOrbVisual';
+import { CategoryCardGrid } from '../components/CategoryCardGrid';
 import { ToolExplorer } from '../components/ToolExplorer';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
@@ -51,7 +52,7 @@ export const CategoryDetailPage: React.FC = () => {
           </nav>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 max-w-3xl">
-            <CategoryOrbVisual category={category} size="lg" active />
+            <CategoryOrbVisual category={category} size="lg" active float />
             <div>
               <p
                 className="text-xs font-extrabold tracking-widest uppercase mb-1"
@@ -80,25 +81,18 @@ export const CategoryDetailPage: React.FC = () => {
         {/* Native Banner below category tool listing */}
         <AdsterraNativeBanner key={`${category.slug}-native`} />
 
-        {/* Related Categories using Circular 3D Orbs */}
+        {/* Related Categories using matching Circular Category Card Grid */}
         <section className="pt-10 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 space-y-5">
-          <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white">
-            Explore Other Categories
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-4">
-            {CATEGORIES.filter((c) => c.slug !== category.slug).map((c) => (
-              <Link
-                key={c.slug}
-                to={`/category/${c.slug}`}
-                className="group flex flex-col items-center text-center gap-2 p-2 rounded-2xl hover:bg-white/60 dark:hover:bg-[#0B1220]/70 transition-colors"
-              >
-                <CategoryOrbVisual category={c} size="sm" />
-                <span className="text-xs font-bold text-[#0F172A] dark:text-white group-hover:text-[#FF1744] dark:group-hover:text-[#00E5FF] leading-tight line-clamp-2">
-                  {c.shortLabel}
-                </span>
-              </Link>
-            ))}
+          <div className="space-y-1.5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white">
+              Explore Related Categories
+            </h2>
+            <div
+              aria-hidden="true"
+              className="h-1 w-20 rounded-full bg-gradient-to-r from-[#FF1744] via-[#FF6B00] to-[#00E5FF]"
+            />
           </div>
+          <CategoryCardGrid excludeSlug={category.slug} compact />
         </section>
       </div>
     </>

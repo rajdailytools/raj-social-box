@@ -198,6 +198,7 @@
   animation: rsb-streak-move 21s linear infinite reverse;
 }
 
+.rsb-float,
 .rsb-float-slow {
   animation: rsb-float 6.5s ease-in-out infinite;
 }
@@ -206,14 +207,25 @@
   animation: rsb-float-alt 5.2s ease-in-out infinite;
 }
 
+.rsb-orb-float {
+  animation: rsb-orb-bob 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 .rsb-ring-spin {
   animation: rsb-spin-slow 18s linear infinite;
+}
+
+.rsb-ring-reflect {
+  animation: rsb-spin-slow 10s linear infinite;
+  will-change: transform;
 }
 
 .rsb-ring-pulse {
   animation: rsb-ring-glow 4s ease-in-out infinite;
 }
 
+.rsb-bar-dance,
 .rsb-bar-1 {
   animation: rsb-bar-dance 2.2s ease-in-out infinite;
   transform-origin: bottom;
@@ -229,6 +241,15 @@
 .rsb-bar-4 {
   animation: rsb-bar-dance 2.2s ease-in-out infinite 1.05s;
   transform-origin: bottom;
+}
+
+@keyframes rsb-orb-bob {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
 }
 
 .rsb-particle {

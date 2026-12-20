@@ -107,7 +107,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'cyan',
     iconName: 'Share2',
     orbVariant: 'facebook',
-    imageAlt: 'Blue 3D social communication emblem with glowing creator dashboard nodes',
+    image: '/src/assets/images/cat_facebook_hub_1797753934411.jpg',
+    imageAlt: 'Electric blue 3D translucent glass social cube with glowing chat bubble and network nodes',
   },
   {
     id: 'youtube-creator-tools',
@@ -136,7 +137,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'cyan',
     iconName: 'Film',
     orbVariant: 'tiktok',
-    imageAlt: 'Neon cyan 3D short-video creator soundwave icon inside a reflective circle',
+    image: '/src/assets/images/cat_tiktok_pulse_1797753923329.jpg',
+    imageAlt: 'Neon cyan and electric red 3D dark glass sound note with equalizer bars',
   },
   {
     id: 'reels-shorts-tools',
@@ -150,7 +152,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'pink',
     iconName: 'PlaySquare',
     orbVariant: 'reels',
-    imageAlt: '3D glowing orange vertical video screen and play symbol',
+    image: '/src/assets/images/cat_reels_vertical_1797753927631.jpg',
+    imageAlt: 'Glowing orange and red 3D vertical video smartphone screen with clapper stripes and play icon',
   },
   {
     id: 'social-media-design-tools',
@@ -160,11 +163,12 @@ export const CATEGORIES: CategoryDefinition[] = [
     description:
       'Resize images locally via HTML5 Canvas, verify YouTube thumbnail dimensions, and calculate exact video or graphic aspect ratios.',
     accentHex: '#5B7CFA',
-    glowHex: 'rgba(91, 124, 250, 0.46)',
+    glowHex: 'rgba(91, 124, 250, 0.48)',
     accentColor: 'purple',
     iconName: 'Palette',
     orbVariant: 'design',
-    imageAlt: 'Floating 3D design frames and neon color swatches on dark glass',
+    image: '/src/assets/images/cat_design_studio_1797753926727.jpg',
+    imageAlt: 'Translucent 3D design swatches in blue, cyan, and orange with a glowing stylus pen',
   },
   {
     id: 'video-creator-tools',
@@ -178,7 +182,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'pink',
     iconName: 'Video',
     orbVariant: 'video',
-    imageAlt: '3D neon red video camera lens and timeline emblem on midnight black',
+    image: '/src/assets/images/cat_video_camera_1797753930401.jpg',
+    imageAlt: 'Cinema camera lens with glowing crimson aperture ring and cyan video timeline bar',
   },
   {
     id: 'social-media-analytics',
@@ -207,7 +212,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'pink',
     iconName: 'Calendar',
     orbVariant: 'scheduling',
-    imageAlt: 'Neon orange 3D calendar grid and clock scheduling emblem',
+    image: '/src/assets/images/cat_scheduling_calendar_1797753929831.jpg',
+    imageAlt: '3D dark glass calendar grid with glowing orange header and neon cyan clock ring',
   },
   {
     id: 'social-media-seo-tools',

@@ -18,7 +18,7 @@ import { CATEGORIES, SITE_CONFIG } from '../data/categories';
 import { TOOLS, getToolsByCategory, searchAndFilterTools } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
-import { CategoryCarousel } from '../components/CategoryCarousel';
+import { CategoryCardGrid } from '../components/CategoryCardGrid';
 import { CountrySection } from '../components/CountrySection';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useAppContext } from '../context/AppContext';
@@ -412,30 +412,34 @@ export const HomePage: React.FC = () => {
         <AdsterraBanner unit="320x50" viewport="mobile" />
       </div>
 
-      {/* 4. POPULAR SOCIAL CATEGORIES — AUTOMATIC INFINITE CIRCULAR CAROUSEL (ALL 15) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
-        <div className="flex items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#FF1744] dark:text-[#00E5FF] mb-1">
-              All {CATEGORIES.length} Creator Workflows
-            </p>
+      {/* 5 & 6. POPULAR SOCIAL MEDIA CATEGORIES — STABLE 2-COLUMN MOBILE CIRCULAR CARD GRID (ALL 15) */}
+      <section
+        id="categories"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 border-t border-slate-200/70 dark:border-[#1E2E4A]/70"
+      >
+        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-              Popular Social Categories
+              Popular Social Media Categories
             </h2>
+            <div
+              aria-hidden="true"
+              className="h-1 w-20 sm:w-24 rounded-full bg-gradient-to-r from-[#FF1744] via-[#FF6B00] to-[#00E5FF]"
+            />
           </div>
           <Link
             to="/categories"
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-[#FF1744] dark:text-[#FF6B00] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF1744] dark:text-[#FF6B00] hover:text-[#00E5FF] transition-colors whitespace-nowrap shrink-0 pb-1"
           >
             <span>View All</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <CategoryCarousel />
+        <CategoryCardGrid />
       </section>
 
-      {/* 5. FEATURED SOCIAL MEDIA TOOLS */}
+      {/* 7. FEATURED SOCIAL MEDIA TOOLS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -461,7 +465,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. SOCIAL MEDIA PLATFORM SHOWCASE (8 PLATFORMS) */}
+      {/* 8. INTERNATIONAL 10-COUNTRY SYSTEM */}
+      <CountrySection />
+
+      {/* 9. PLATFORM-WISE TOOLS SHOWCASE (8 PLATFORMS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -499,9 +506,6 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
-
-      {/* 7. INTERNATIONAL 10-COUNTRY SYSTEM */}
-      <CountrySection />
 
       {/* 8. INSTAGRAM & FACEBOOK TOOLS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">

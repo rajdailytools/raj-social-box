@@ -8,7 +8,7 @@ import {
 } from '../data/countries';
 import { getCategoryBySlug } from '../data/categories';
 import { useAppContext } from '../context/AppContext';
-import { CategoryCarousel } from '../components/CategoryCarousel';
+import { CategoryCardGrid } from '../components/CategoryCardGrid';
 import { ToolExplorer } from '../components/ToolExplorer';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
@@ -173,12 +173,18 @@ export const CountryDetailPage: React.FC = () => {
           </p>
         </header>
 
-        {/* All 15 Circular Categories Carousel Scoped to this Country */}
+        {/* All 15 Circular Category Cards Scoped to this Country */}
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white">
-              Filter {country.shortName} Tools by Category
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="space-y-1.5">
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white">
+                Filter {country.shortName} Tools by Category
+              </h2>
+              <div
+                aria-hidden="true"
+                className="h-1 w-20 rounded-full bg-gradient-to-r from-[#FF1744] via-[#FF6B00] to-[#00E5FF]"
+              />
+            </div>
             {selectedCatObj && (
               <button
                 type="button"
@@ -189,7 +195,11 @@ export const CountryDetailPage: React.FC = () => {
               </button>
             )}
           </div>
-          <CategoryCarousel countrySlug={country.slug} activeCategorySlug={activeCategory} />
+          <CategoryCardGrid
+            countrySlug={country.slug}
+            activeCategorySlug={activeCategory}
+            compact
+          />
         </section>
 
         {/* Mobile-only 320x50 Banner */}
