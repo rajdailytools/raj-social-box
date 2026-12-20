@@ -43,22 +43,22 @@ export const MobileBottomNav: React.FC = () => {
             <Link
               key={item.to}
               to={item.to}
-              className={`relative flex flex-col items-center justify-center h-full min-h-[44px] rounded-xl transition-all ${
+              className={`relative flex flex-col items-center justify-center h-full min-h-[44px] rounded-xl transition-all duration-200 active:scale-95 ${
                 item.active
-                  ? 'text-[#FF1744] dark:text-white'
+                  ? 'text-[#FF1744] dark:text-white bg-[#FF1744]/8 dark:bg-white/[0.06]'
                   : 'text-[#4B5B73] dark:text-[#AAB4C5] hover:text-[#00E5FF]'
               }`}
             >
               {item.active && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 w-8 h-1 rounded-full bg-gradient-to-r from-[#FF1744] to-[#FF6B00] shadow-[0_0_12px_rgba(255,23,68,0.85)]"
+                  className="absolute top-1.5 w-8 h-1 rounded-full bg-gradient-to-r from-[#FF1744] via-[#FF6B00] to-[#00E5FF] shadow-[0_0_12px_rgba(255,23,68,0.85)] transition-all duration-300"
                 />
               )}
-              <span className="relative">
+              <span className="relative transition-transform duration-200">
                 <Icon className="w-5 h-5" strokeWidth={item.active ? 2.4 : 2} aria-hidden="true" />
                 {typeof item.count === 'number' && item.count > 0 && (
-                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1744] text-white text-[9px] font-bold inline-flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1744] text-white text-[9px] font-bold inline-flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(255,23,68,0.6)]">
                     {item.count > 99 ? '99+' : item.count}
                   </span>
                 )}

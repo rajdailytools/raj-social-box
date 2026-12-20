@@ -227,7 +227,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'cyan',
     iconName: 'Search',
     orbVariant: 'seo',
-    imageAlt: 'Electric blue 3D magnifying glass and search analytics rings',
+    image: '/src/assets/images/cat_seo_search_1797754761494.jpg',
+    imageAlt: 'Electric blue and cyan 3D magnifying glass with rising analytics sparkline',
   },
   {
     id: 'profile-bio-tools',
@@ -241,7 +242,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'pink',
     iconName: 'UserCircle2',
     orbVariant: 'profile',
-    imageAlt: 'Red-orange glowing 3D creator profile card and avatar silhouette',
+    image: '/src/assets/images/cat_profile_bio_1797754761001.jpg',
+    imageAlt: 'Glowing orange-red 3D dark glass creator profile medallion with cyan sparkle',
   },
   {
     id: 'influencer-marketing-tools',
@@ -255,7 +257,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'pink',
     iconName: 'Megaphone',
     orbVariant: 'marketing',
-    imageAlt: 'Golden 3D megaphone and creator collaboration growth emblem',
+    image: '/src/assets/images/cat_influencer_megaphone_1797754761203.jpg',
+    imageAlt: 'Golden and orange 3D megaphone with glowing neon cyan soundwave arcs',
   },
   {
     id: 'social-media-productivity-tools',
@@ -269,7 +272,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     accentColor: 'cyan',
     iconName: 'CheckSquare',
     orbVariant: 'productivity',
-    imageAlt: 'Cyan-green glowing 3D productivity checklist and timer emblem',
+    image: '/src/assets/images/cat_productivity_check_1797754760459.jpg',
+    imageAlt: 'Dark glass 3D productivity checklist clipboard with glowing emerald-cyan checkmarks',
   },
 ];
 

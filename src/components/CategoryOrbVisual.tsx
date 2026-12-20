@@ -201,7 +201,10 @@ export const CategoryOrbVisual: React.FC<CategoryOrbVisualProps> = ({
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const useImg = Boolean(category.image) && !imgFailed;
-  const imgZoomClass = category.slug === 'reels-shorts-tools' ? 'scale-[1.18] group-hover:scale-[1.24]' : 'scale-[1.06] group-hover:scale-[1.14]';
+  const imgZoomClass =
+    category.slug === 'reels-shorts-tools' || category.slug === 'social-media-productivity-tools'
+      ? 'scale-[1.2] group-hover:scale-[1.26]'
+      : 'scale-[1.06] group-hover:scale-[1.14]';
 
   return (
     <div

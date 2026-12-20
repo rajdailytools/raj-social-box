@@ -18,7 +18,7 @@ import { CATEGORIES, SITE_CONFIG } from '../data/categories';
 import { TOOLS, getToolsByCategory, searchAndFilterTools } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
-import { CategoryCardGrid } from '../components/CategoryCardGrid';
+import { CategoryCarousel } from '../components/CategoryCarousel';
 import { CountrySection } from '../components/CountrySection';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useAppContext } from '../context/AppContext';
@@ -123,6 +123,7 @@ export const HomePage: React.FC = () => {
   const reelsTools = useMemo(() => getToolsByCategory('reels-shorts-tools').slice(0, 6), []);
   const analyticsTools = useMemo(() => getToolsByCategory('social-media-analytics').slice(0, 6), []);
   const marketingTools = useMemo(() => getToolsByCategory('influencer-marketing-tools').slice(0, 6), []);
+  const popularTools = useMemo(() => TOOLS.filter((t) => t.popular).slice(0, 6), []);
   const recentTools = useMemo(() => TOOLS.filter((t) => t.recentlyAdded).slice(0, 6), []);
 
   const heroMatches = useMemo(() => {
@@ -412,12 +413,12 @@ export const HomePage: React.FC = () => {
         <AdsterraBanner unit="320x50" viewport="mobile" />
       </div>
 
-      {/* 5 & 6. POPULAR SOCIAL MEDIA CATEGORIES — STABLE 2-COLUMN MOBILE CIRCULAR CARD GRID (ALL 15) */}
+      {/* 6. POPULAR SOCIAL MEDIA CATEGORIES — SLOW AUTO-SLIDING HORIZONTAL CAROUSEL (ALL 15) */}
       <section
         id="categories"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 border-t border-slate-200/70 dark:border-[#1E2E4A]/70"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 overflow-x-clip"
       >
-        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex items-end justify-between gap-4 mb-4 sm:mb-6">
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
               Popular Social Media Categories
@@ -436,7 +437,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <CategoryCardGrid />
+        <CategoryCarousel />
       </section>
 
       {/* 7. FEATURED SOCIAL MEDIA TOOLS */}
@@ -637,7 +638,33 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 13. RECENTLY ADDED TOOLS */}
+      {/* 10. POPULAR CREATOR TOOLS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#FF6B00] mb-1.5">
+              Most Used by Creators
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+              Popular Creator Tools
+            </h2>
+          </div>
+          <Link
+            to="/tools"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF1744] dark:text-[#00E5FF] hover:underline whitespace-nowrap"
+          >
+            <span>Browse all {TOOLS.length} tools</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {popularTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      </section>
+
+      {/* 11. RECENTLY ADDED TOOLS */}
       {recentTools.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
