@@ -33,14 +33,17 @@ export interface CategoryDefinition {
 export const SITE_CONFIG = {
   brandName: 'RajSocialBox',
   domain: 'https://rajsocialbox.online',
-  guidesDomain: 'https://rajsocialbox.info',
-  tagline: 'Create. Connect. Grow.',
+  parentWebsite: 'https://www.rajtoolbox.com/',
+  tagline: 'Create Better. Manage Smarter. Grow Digitally.',
+  positioning: 'Social Media Tools & Digital Productivity Platform',
   description:
-    'All-in-One Toolkit for Creators, Influencers & Businesses. Free browser-based social media tools and calculators.',
+    'Free online social media tools, creator productivity utilities, digital marketing calculators, and practical guides—part of the RajToolBox Network.',
   founder: 'Raj Singh Sengar',
+  founderEducation: 'B.Sc. Physics',
+  founderPhoto: '/assets/aistudio/1798105788942_f4e31304.jpg',
   network: 'RajToolBox Network',
-  email: 'contact@rajsocialbox.online',
-  networkEmail: 'rajtoolboxofficial@gmail.com',
+  email: 'rajdailytools@gmail.com',
+  networkEmail: 'rajdailytools@gmail.com',
   heroImage: '/src/assets/images/hero_midnight_smartphone_1797752394420.jpg',
   heroImageAlt:
     'Futuristic 3D smartphone with glowing red and cyan neon energy rings, floating social media icons, and rising engagement bar chart',
@@ -206,7 +209,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     name: 'Scheduling & Planning Tools',
     shortLabel: 'Scheduling',
     description:
-      'Organize content calendars, build draft queues with ICS reminders, convert times across 10 countries, and manage campaigns.',
+      'Organize content calendars, build draft queues with ICS reminders, convert times across global time zones, and manage campaigns.',
     accentHex: '#FF6B00',
     glowHex: 'rgba(255, 107, 0, 0.5)',
     accentColor: 'pink',

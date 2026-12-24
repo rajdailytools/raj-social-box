@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Globe, LayoutGrid, Search, Wrench, X } from 'lucide-react';
+import { ArrowRight, BookOpen, LayoutGrid, Search, User, Wrench, X } from 'lucide-react';
 import { ToolIcon } from './ToolIcon';
 import { searchAndFilterTools, TOOLS } from '../data/tools';
 import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { GUIDES } from '../data/guides';
 import { useAppContext } from '../context/AppContext';
 
 const SEARCH_SUGGESTIONS = [
@@ -15,23 +15,22 @@ const SEARCH_SUGGESTIONS = [
   'Influencer Rate',
   'ROI',
   'TikTok',
-  'Aspect Ratio',
+  'Founder',
 ];
 
 export const GlobalSearchModal: React.FC = () => {
-  const { searchOpen, setSearchOpen, selectedCountryData } = useAppContext();
+  const { searchOpen, setSearchOpen } = useAppContext();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
   const matchingTools = useMemo(() => {
     const q = query.trim();
-    if (!q) return TOOLS.slice(0, 8);
+    if (!q) return TOOLS.slice(0, 6);
     return searchAndFilterTools({
       query: q,
-      country: selectedCountryData?.slug || 'all',
       sortBy: 'relevant',
-    }).slice(0, 10);
-  }, [query, selectedCountryData]);
+    }).slice(0, 8);
+  }, [query]);
 
   const matchingCategories = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -44,15 +43,27 @@ export const GlobalSearchModal: React.FC = () => {
     ).slice(0, 4);
   }, [query]);
 
-  const matchingCountries = useMemo(() => {
+  const matchingGuides = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return COUNTRIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.shortName.toLowerCase().includes(q) ||
-        c.currencyCode.toLowerCase().includes(q)
+    return GUIDES.filter(
+      (g) =>
+        g.title.toLowerCase().includes(q) ||
+        g.guideCategory.toLowerCase().includes(q) ||
+        g.excerpt.toLowerCase().includes(q)
     ).slice(0, 4);
+  }, [query]);
+
+  const matchFounderOrNetwork = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return false;
+    return (
+      'raj singh sengar'.includes(q) ||
+      q.includes('founder') ||
+      q.includes('physics') ||
+      q.includes('rajtoolbox') ||
+      q.includes('network')
+    );
   }, [query]);
 
   if (!searchOpen) return null;
@@ -91,8 +102,8 @@ export const GlobalSearchModal: React.FC = () => {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search social tools, calculators or categories..."
-            aria-label="Search social tools, calculators or categories"
+            placeholder="Search social tools, guides, or categories..."
+            aria-label="Search social tools, guides, or categories"
             className="w-full bg-transparent text-sm sm:text-base text-[#0F172A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#AAB4C5]/70 focus:outline-none"
           />
           {query && (
@@ -132,6 +143,30 @@ export const GlobalSearchModal: React.FC = () => {
         </div>
 
         <div className="max-h-[62vh] overflow-y-auto p-4 space-y-5">
+          {matchFounderOrNetwork && (
+            <div>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-2 px-2">
+                <User className="w-3.5 h-3.5" />
+                <span>Founder &amp; Network</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => handleSelectResult('/about-founder')}
+                className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-left cursor-pointer"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                    Raj Singh Sengar – Founder of RajToolBox Network
+                  </p>
+                  <p className="text-[11px] text-[#4B5B73] dark:text-[#AAB4C5]">
+                    B.Sc. Physics · 26 Specialized Digital Platforms
+                  </p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              </button>
+            </div>
+          )}
+
           {matchingCategories.length > 0 && (
             <div>
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF1744] dark:text-[#FF6B00] mb-2 px-2">
@@ -156,24 +191,29 @@ export const GlobalSearchModal: React.FC = () => {
             </div>
           )}
 
-          {matchingCountries.length > 0 && (
+          {matchingGuides.length > 0 && (
             <div>
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0088AA] dark:text-[#00E5FF] mb-2 px-2">
-                <Globe className="w-3.5 h-3.5" />
-                <span>Country Pages ({matchingCountries.length})</span>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#168BFF] dark:text-[#00E5FF] mb-2 px-2">
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Creator Guides ({matchingGuides.length})</span>
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {matchingCountries.map((country) => (
+              <div className="space-y-1">
+                {matchingGuides.map((guide) => (
                   <button
-                    key={country.slug}
+                    key={guide.slug}
                     type="button"
-                    onClick={() => handleSelectResult(`/country/${country.slug}`)}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-left cursor-pointer"
+                    onClick={() => handleSelectResult(`/guides/${guide.slug}`)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-left cursor-pointer"
                   >
-                    <span className="text-sm font-semibold text-[#0F172A] dark:text-white">
-                      {country.flag} {country.name}
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-[#00E5FF]" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#0F172A] dark:text-white truncate">
+                        {guide.title}
+                      </p>
+                      <p className="text-[11px] text-[#4B5B73] dark:text-[#AAB4C5] truncate">
+                        {guide.guideCategory} · {guide.readTime}
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#00E5FF] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -186,11 +226,6 @@ export const GlobalSearchModal: React.FC = () => {
                 <Wrench className="w-3.5 h-3.5" />
                 <span>Published Tools ({matchingTools.length})</span>
               </span>
-              {selectedCountryData && (
-                <span className="text-[11px] font-medium normal-case text-[#4B5B73] dark:text-[#AAB4C5]">
-                  {selectedCountryData.flag} {selectedCountryData.shortName}
-                </span>
-              )}
             </div>
 
             {matchingTools.length === 0 ? (

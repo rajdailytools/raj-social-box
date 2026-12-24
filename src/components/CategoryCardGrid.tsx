@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CATEGORIES } from '../data/categories';
 import { getToolsByCategory } from '../data/tools';
-import type { CountrySlug } from '../data/countries';
 import { CategoryOrbVisual } from './CategoryOrbVisual';
 
 interface CategoryCardGridProps {
-  countrySlug?: CountrySlug | null;
   activeCategorySlug?: string;
   excludeSlug?: string;
   compact?: boolean;
@@ -20,7 +18,6 @@ interface CategoryCardGridProps {
  * - Desktop: 4 columns (xl:grid-cols-4)
  */
 export const CategoryCardGrid: React.FC<CategoryCardGridProps> = ({
-  countrySlug = null,
   activeCategorySlug,
   excludeSlug,
   compact = false,
@@ -29,8 +26,7 @@ export const CategoryCardGrid: React.FC<CategoryCardGridProps> = ({
     ? CATEGORIES.filter((c) => c.slug !== excludeSlug)
     : CATEGORIES;
 
-  const getUrl = (slug: string) =>
-    countrySlug ? `/country/${countrySlug}?category=${slug}` : `/category/${slug}`;
+  const getUrl = (slug: string) => `/category/${slug}`;
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 items-stretch">

@@ -18,11 +18,14 @@ function extractSlugs(filePath, keyName) {
   return Array.from(slugs);
 }
 
-const countries = extractSlugs(path.join(rootDir, 'src/data/countries.ts'), 'slug').filter((s) =>
-  ['india', 'usa', 'uk', 'canada', 'australia', 'germany', 'france', 'uae', 'singapore', 'japan'].includes(s)
-);
-
 const categories = extractSlugs(path.join(rootDir, 'src/data/categories.ts'), 'slug');
+
+const guideSlugs = Array.from(
+  new Set([
+    ...extractSlugs(path.join(rootDir, 'src/data/articlesPart1.ts'), 'slug'),
+    ...extractSlugs(path.join(rootDir, 'src/data/articlesPart2.ts'), 'slug'),
+  ])
+);
 
 // Parse tools and exclude any tool explicitly marked status: 'draft'
 function extractPublishedToolSlugs(filePath) {
@@ -53,8 +56,9 @@ const staticPages = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/tools', priority: '0.9', changefreq: 'weekly' },
   { path: '/categories', priority: '0.8', changefreq: 'weekly' },
-  { path: '/countries', priority: '0.8', changefreq: 'weekly' },
-  { path: '/about', priority: '0.5', changefreq: 'monthly' },
+  { path: '/guides', priority: '0.8', changefreq: 'weekly' },
+  { path: '/about', priority: '0.7', changefreq: 'monthly' },
+  { path: '/about-founder', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.5', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
@@ -63,9 +67,9 @@ const staticPages = [
 
 const entries = [
   ...staticPages,
-  ...countries.map((slug) => ({ path: `/country/${slug}`, priority: '0.8', changefreq: 'weekly' })),
   ...categories.map((slug) => ({ path: `/category/${slug}`, priority: '0.8', changefreq: 'weekly' })),
   ...toolSlugs.map((slug) => ({ path: `/${slug}`, priority: '0.9', changefreq: 'monthly' })),
+  ...guideSlugs.map((slug) => ({ path: `/guides/${slug}`, priority: '0.7', changefreq: 'monthly' })),
 ];
 
 // Deduplicate strictly
@@ -101,5 +105,5 @@ if (fs.existsSync(distDir)) {
 }
 
 console.log(
-  `Generated sitemap.xml with ${uniqueEntries.length} unique URLs (${countries.length} countries, ${categories.length} categories, ${toolSlugs.length} published tools, ${staticPages.length} core pages).`
+  `Generated sitemap.xml with ${uniqueEntries.length} unique URLs (${categories.length} categories, ${toolSlugs.length} published tools, ${guideSlugs.length} guides, ${staticPages.length} core pages).`
 );

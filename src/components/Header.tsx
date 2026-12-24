@@ -1,24 +1,39 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ExternalLink, Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { GlobalSearchModal } from './GlobalSearchModal';
 import { useAppContext } from '../context/AppContext';
 import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { PARENT_NETWORK } from '../data/network';
 
 export const Header: React.FC = () => {
-  const { theme, toggleTheme, setSearchOpen, bookmarks, selectedCountryData } = useAppContext();
+  const { theme, toggleTheme, setSearchOpen, bookmarks } = useAppContext();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
   const navItems = [
+    { label: 'Home', to: '/' },
     { label: 'Tools', to: '/tools' },
     { label: 'Categories', to: '/categories' },
-    { label: 'Countries', to: '/countries' },
-    { label: 'Saved', to: '/saved' },
+    { label: 'Guides', to: '/guides' },
     { label: 'About', to: '/about' },
+    { label: 'Saved Tools', to: '/saved' },
   ];
+
+  const isActivePath = (to: string) => {
+    if (to === '/') return location.pathname === '/';
+    if (to === '/categories') {
+      return location.pathname === '/categories' || location.pathname.startsWith('/category/');
+    }
+    if (to === '/guides') {
+      return location.pathname === '/guides' || location.pathname.startsWith('/guides/');
+    }
+    if (to === '/about') {
+      return location.pathname === '/about' || location.pathname === '/about-founder';
+    }
+    return location.pathname === to;
+  };
 
   return (
     <>
@@ -47,18 +62,13 @@ export const Header: React.FC = () => {
               </Link>
             </div>
 
-            {/* Center Zone: Clean Desktop Navigation Links */}
+            {/* Center Zone: Desktop Navigation Links */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#4B5B73] dark:text-[#AAB4C5]"
+              className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-semibold text-[#4B5B73] dark:text-[#AAB4C5]"
             >
               {navItems.map((item) => {
-                const active =
-                  item.to === '/countries'
-                    ? location.pathname === '/countries' || location.pathname.startsWith('/country/')
-                    : item.to === '/categories'
-                      ? location.pathname === '/categories' || location.pathname.startsWith('/category/')
-                      : location.pathname === item.to;
+                const active = isActivePath(item.to);
                 return (
                   <Link
                     key={item.to}
@@ -81,21 +91,10 @@ export const Header: React.FC = () => {
 
             {/* Right Zone: Search | Saved (Heart) | Light/Dark Mode Toggle */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-              {selectedCountryData && (
-                <Link
-                  to={`/country/${selectedCountryData.slug}`}
-                  title={`Selected country: ${selectedCountryData.name}`}
-                  className="hidden xl:inline-flex items-center gap-1 px-2.5 h-9 rounded-xl border border-slate-200 dark:border-[#00E5FF]/25 bg-slate-50 dark:bg-[#0B1220] text-xs font-bold text-[#0F172A] dark:text-white hover:border-[#00E5FF] transition-colors whitespace-nowrap"
-                >
-                  <span aria-hidden="true">{selectedCountryData.flag}</span>
-                  <span>{selectedCountryData.code}</span>
-                </Link>
-              )}
-
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                aria-label="Search social tools"
+                aria-label="Search social tools and guides"
                 title="Search (Ctrl+K)"
                 className="w-10 h-10 rounded-xl inline-flex items-center justify-center text-[#0F172A] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 hover:text-[#00E5FF] transition-colors cursor-pointer"
               >
@@ -132,7 +131,7 @@ export const Header: React.FC = () => {
         </header>
       </div>
 
-      {/* Functional Navigation Drawer (accessible on mobile & desktop via hamburger) */}
+      {/* Navigation Drawer */}
       {drawerOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex"
@@ -162,11 +161,12 @@ export const Header: React.FC = () => {
             <nav className="flex flex-col space-y-1" aria-label="Drawer Navigation">
               {[
                 { label: 'Home', to: '/' },
-                { label: 'All Social Tools', to: '/tools' },
-                { label: '15 Categories', to: '/categories' },
-                { label: '10 Countries', to: '/countries' },
+                { label: 'Tools', to: '/tools' },
+                { label: 'Categories', to: '/categories' },
+                { label: 'Guides', to: '/guides' },
+                { label: 'About', to: '/about' },
                 { label: `Saved Tools (${bookmarks.length})`, to: '/saved' },
-                { label: 'About RajSocialBox', to: '/about' },
+                { label: 'About the Founder', to: '/about-founder' },
                 { label: 'Contact', to: '/contact' },
               ].map((item) => (
                 <Link
@@ -207,22 +207,19 @@ export const Header: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 dark:border-white/10">
-              <p className="px-2 mb-2.5 text-xs font-extrabold uppercase tracking-widest text-[#FF1744] dark:text-[#FF6B00]">
-                10 Countries
+            <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-2">
+              <p className="px-2 text-xs font-extrabold uppercase tracking-widest text-[#FF1744] dark:text-[#FF6B00]">
+                {PARENT_NETWORK.name}
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {COUNTRIES.map((c) => (
-                  <Link
-                    key={c.slug}
-                    to={`/country/${c.slug}`}
-                    onClick={() => setDrawerOpen(false)}
-                    className="px-2.5 py-2 rounded-lg text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-slate-50 dark:bg-[#0B1220] hover:border-[#00E5FF] truncate"
-                  >
-                    {c.flag} {c.shortName}
-                  </Link>
-                ))}
-              </div>
+              <a
+                href={PARENT_NETWORK.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1220] border border-slate-200 dark:border-[#00E5FF]/25 text-xs font-bold text-[#0F172A] dark:text-white hover:border-[#00E5FF] transition-colors"
+              >
+                <span>Visit RajToolBox.com (26 Platforms)</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
+              </a>
             </div>
           </aside>
         </div>

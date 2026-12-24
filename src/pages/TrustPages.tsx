@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Mail, ShieldCheck, Send } from 'lucide-react';
-import { SITE_CONFIG } from '../data/categories';
+import { ArrowRight, Check, Copy, ExternalLink, Info, Mail, Send, ShieldCheck } from 'lucide-react';
+import { CATEGORIES, SITE_CONFIG } from '../data/categories';
+import { FOUNDER_INFO, PARENT_NETWORK } from '../data/network';
+import { GUIDES } from '../data/guides';
 import { TOOLS } from '../data/tools';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 
@@ -54,50 +56,129 @@ const TrustWrapper: React.FC<{
 export const AboutPage: React.FC = () => (
   <TrustWrapper
     title="About RajSocialBox"
-    seoTitle="About Us – RajSocialBox by Raj Singh Sengar | RajToolBox Network"
-    description="Learn about RajSocialBox, our mission to provide free, honest, browser-based social media tools for creators and businesses, and founder Raj Singh Sengar."
+    seoTitle="About RajSocialBox – Social Media Tools & Digital Productivity Platform"
+    description="Learn about RajSocialBox, our free browser-based social media tools and creator guides, our relationship with RajToolBox Network, and founder Raj Singh Sengar."
     path="/about"
-    eyebrow="RajToolBox Network"
+    eyebrow={PARENT_NETWORK.name}
   >
-    <p className="text-base font-medium text-[#0F172A] dark:text-white">
-      <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain.replace('https://', '')}) is a
-      dedicated social media utility platform built to help content creators, marketers, influencers,
-      and small businesses create better content and grow smarter—without paywalls, login barriers, or
-      fabricated metrics.
-    </p>
-
     <div className="space-y-2">
-      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Founder &amp; Network</h2>
-      <p>
-        RajSocialBox was founded and is maintained by <strong>{SITE_CONFIG.founder}</strong> as part of
-        the <strong>{SITE_CONFIG.network}</strong>. Just like our flagship RajToolBox utility suite,
-        every tool on RajSocialBox prioritizes speed, clarity, responsive mobile usability, and
-        respect for user privacy.
+      <p className="text-xs font-extrabold uppercase tracking-widest text-[#0088AA] dark:text-[#00E5FF]">
+        {SITE_CONFIG.positioning}
+      </p>
+      <p className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
+        {SITE_CONFIG.tagline}
+      </p>
+      <p className="pt-1">
+        <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain.replace('https://', '')}) is an
+        international social media tools, creator productivity, and digital marketing utilities
+        platform offering <strong>{TOOLS.length} free browser-based tools</strong> across{' '}
+        <strong>{CATEGORIES.length} categories</strong> plus <strong>{GUIDES.length} practical
+        creator guides</strong>.
       </p>
     </div>
 
     <div className="space-y-2">
-      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Our Product Philosophy</h2>
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Who RajSocialBox Serves</h2>
+      <p>
+        Designed for independent content creators, social media managers, influencers, students,
+        marketers, and small businesses who need fast, reliable utilities without paywalls, account
+        logins, or bloated dashboards.
+      </p>
+    </div>
+
+    <div className="space-y-2">
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">
+        Utilities, Productivity &amp; Marketing Features
+      </h2>
       <ul className="list-disc pl-5 space-y-2">
         <li>
           <strong>100% Browser-Local Privacy:</strong> Image resizing, thumbnail inspection, character
-          counting, checklists, and calendar storage run locally on your device.
+          counting, checklists, saved tools, and calendar storage run locally on your device.
         </li>
         <li>
-          <strong>Honest, Transparent Workflows:</strong> We never scrape private user profiles, bypass
-          platform rules, automate spam engagement, or show made-up search volumes.
+          <strong>Transparent Formulas &amp; Workflows:</strong> Engagement rate calculators, RPM
+          revenue ranges, watch-time planners, influencer rate estimators, and ROI calculators rely
+          on honest user inputs—never scraped profiles or fabricated metrics.
         </li>
         <li>
-          <strong>Practical, Tools-Only Utility:</strong> Every tool includes real inputs, clear validation,
-          examples, and platform specifications—keeping RajSocialBox.online fast and focused.
+          <strong>Actionable Educational Guides:</strong> Step-by-step tutorials paired directly with
+          matching tools help creators build stronger captions, hashtags, bios, SEO metadata, and
+          publishing routines.
         </li>
       </ul>
     </div>
 
-    <div className="pt-4 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 flex items-center gap-3 text-xs text-slate-500 dark:text-[#AAB4C5]">
-      <ShieldCheck className="w-5 h-5 text-[#00E5FF] shrink-0" />
+    <div className="space-y-2">
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">
+        Part of the RajToolBox Network
+      </h2>
+      <p>
+        RajSocialBox is one of <strong>26 specialized digital platforms</strong> inside the{' '}
+        <a
+          href={PARENT_NETWORK.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#168BFF] dark:text-[#00E5FF] hover:underline inline-flex items-center gap-1"
+        >
+          <span>{PARENT_NETWORK.name}</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>{' '}
+        ({PARENT_NETWORK.domainLabel})—an ecosystem focused on practical online tools across
+        development, careers, education, business, video, marketing, and everyday digital life.
+      </p>
+    </div>
+
+    {/* Founder Introduction Card */}
+    <div className="rounded-2xl bg-slate-50 dark:bg-[#05070D]/80 border border-slate-200 dark:border-[#00E5FF]/25 p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+      <img
+        src={FOUNDER_INFO.photo}
+        alt={FOUNDER_INFO.photoAlt}
+        className="w-20 h-24 rounded-xl object-cover object-top border border-[#00E5FF]/40 shrink-0"
+      />
+      <div className="space-y-2 text-center sm:text-left">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-[#FF1744] dark:text-[#FF6B00]">
+          Founder &amp; Creator
+        </p>
+        <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+          {FOUNDER_INFO.name}
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#AAB4C5]">
+          {FOUNDER_INFO.shortBio}
+        </p>
+        <Link
+          to="/about-founder"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#168BFF] dark:text-[#00E5FF] hover:underline pt-1"
+        >
+          <span>Read About the Founder</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    </div>
+
+    <div className="space-y-2">
+      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">Official Contact</h2>
+      <p>
+        Questions, tool ideas, or feedback? Contact us directly at{' '}
+        <a
+          href={`mailto:${FOUNDER_INFO.email}`}
+          className="font-semibold text-[#168BFF] dark:text-[#00E5FF] hover:underline"
+        >
+          {FOUNDER_INFO.email}
+        </a>{' '}
+        or visit our{' '}
+        <Link to="/contact" className="font-semibold text-[#FF1744] dark:text-[#FF6B00] hover:underline">
+          Contact Page
+        </Link>
+        .
+      </p>
+    </div>
+
+    <div className="pt-4 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 flex items-start gap-3 text-xs text-slate-500 dark:text-[#AAB4C5]">
+      <ShieldCheck className="w-5 h-5 text-[#00E5FF] shrink-0 mt-0.5" />
       <span>
-        Owned &amp; Operated by {SITE_CONFIG.founder} · {SITE_CONFIG.network}
+        <strong>Independent Platform Notice:</strong> RajSocialBox is not affiliated with, endorsed
+        by, or officially connected to Meta, Instagram, Facebook, YouTube, Google, TikTok, LinkedIn,
+        X, Pinterest, or Snapchat. All trademarks belong to their respective owners.
       </span>
     </div>
   </TrustWrapper>
@@ -109,30 +190,53 @@ export const ContactPage: React.FC = () => {
   const [subject, setSubject] = useState('Tool Suggestion or Feedback');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !message.trim()) {
-      setError('Please enter your name, a valid email address, and your message.');
+    if (
+      !name.trim() ||
+      !email.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      !subject.trim() ||
+      !message.trim()
+    ) {
+      setError('Please complete your full name, a valid email address, subject, and message.');
       return;
     }
     setError('');
-    setSubmitted(true);
+    setDraftReady(true);
+  };
+
+  const mailtoHref = `mailto:${FOUNDER_INFO.email}?subject=${encodeURIComponent(
+    `[RajSocialBox] ${subject.trim()}`
+  )}&body=${encodeURIComponent(`From: ${name.trim()} (${email.trim()})\n\n${message.trim()}`)}`;
+
+  const handleCopyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        `To: ${FOUNDER_INFO.email}\nSubject: [RajSocialBox] ${subject.trim()}\nFrom: ${name.trim()} (${email.trim()})\n\n${message.trim()}`
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // ignore clipboard restrictions
+    }
   };
 
   return (
     <TrustWrapper
-      title="Contact Us"
-      seoTitle="Contact Us – RajSocialBox Support & Feedback"
-      description="Reach out to RajSocialBox founder Raj Singh Sengar for tool suggestions, bug reports, or partnership inquiries."
+      title="Get in Touch"
+      seoTitle="Contact Us – Get in Touch | RajSocialBox"
+      description="Contact RajSocialBox and founder Raj Singh Sengar for tool suggestions, bug reports, guide feedback, or general inquiries via rajdailytools@gmail.com."
       path="/contact"
-      eyebrow="Get in Touch"
+      eyebrow="Contact RajSocialBox"
     >
       <p>
-        Have a suggestion for a new social media tool, spotted an updated platform character limit, or
-        need help using a utility? Reach out to <strong>{SITE_CONFIG.founder}</strong> and the{' '}
-        {SITE_CONFIG.network} team directly.
+        Have a suggestion for a new social media tool, spotted an updated platform specification, or
+        want to share feedback with <strong>{FOUNDER_INFO.name}</strong>? Reach out directly using
+        our official contact email below.
       </p>
 
       <div className="bg-slate-50 dark:bg-[#05070D]/80 rounded-2xl border border-slate-200 dark:border-[#1E2E4A] p-4 flex flex-wrap items-center justify-between gap-3">
@@ -140,35 +244,38 @@ export const ContactPage: React.FC = () => {
           <Mail className="w-5 h-5 text-[#FF6B00] shrink-0" />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#AAB4C5]">
-              Direct Support Email
+              Official Contact Email
             </p>
             <a
-              href={`mailto:${SITE_CONFIG.networkEmail}`}
+              href={`mailto:${FOUNDER_INFO.email}`}
               className="text-sm font-bold text-[#168BFF] dark:text-[#00E5FF] hover:underline"
             >
-              {SITE_CONFIG.networkEmail}
+              {FOUNDER_INFO.email}
             </a>
           </div>
         </div>
-        <span className="text-xs text-slate-500 dark:text-[#AAB4C5]">
-          Typical response: 1–2 business days
-        </span>
+        <Link
+          to="/about-founder"
+          className="text-xs font-bold text-[#FF1744] dark:text-[#FF6B00] hover:underline"
+        >
+          About the Founder →
+        </Link>
       </div>
 
-      {submitted ? (
-        <div className="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-6 space-y-2 text-emerald-900 dark:text-emerald-200">
-          <p className="font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-            <span>Message Prepared Successfully</span>
+      {draftReady ? (
+        <div className="bg-cyan-500/10 border border-[#00E5FF]/40 rounded-2xl p-6 space-y-3 text-[#0F172A] dark:text-slate-100">
+          <p className="font-bold flex items-center gap-2 text-[#0088AA] dark:text-[#00E5FF]">
+            <Info className="w-5 h-5 shrink-0" />
+            <span>Email Draft Ready — Not Yet Sent</span>
           </p>
-          <p className="text-sm">
-            Thank you, {name}. Your inquiry regarding &ldquo;{subject}&rdquo; has been validated. To
-            send directly from your email client, click the button below or email{' '}
-            <strong>{SITE_CONFIG.networkEmail}</strong>.
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            This static site does not send messages automatically from a server. Your details are
+            validated and ready—click below to open them in your email app addressed to{' '}
+            <strong>{FOUNDER_INFO.email}</strong>, or copy the text to send manually.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <a
-              href={`mailto:${SITE_CONFIG.networkEmail}?subject=${encodeURIComponent(`[RajSocialBox] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
+              href={mailtoHref}
               className="brand-gradient-bg rsb-btn-glow text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
             >
               <Mail className="w-4 h-4" />
@@ -176,15 +283,18 @@ export const ContactPage: React.FC = () => {
             </a>
             <button
               type="button"
-              onClick={() => {
-                setSubmitted(false);
-                setName('');
-                setEmail('');
-                setMessage('');
-              }}
-              className="px-4 py-2.5 rounded-xl border border-emerald-500/40 text-xs font-semibold cursor-pointer"
+              onClick={handleCopyDraft}
+              className="rsb-glass text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer hover:border-[#00E5FF]"
             >
-              Send Another Inquiry
+              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              <span>{copied ? 'Copied Draft' : 'Copy Email Draft'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDraftReady(false)}
+              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/20 text-xs font-semibold cursor-pointer"
+            >
+              Edit Message
             </button>
           </div>
         </div>
@@ -196,14 +306,14 @@ export const ContactPage: React.FC = () => {
                 htmlFor="ct-name"
                 className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
               >
-                Your Name *
+                Full Name *
               </label>
               <input
                 id="ct-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Alex Morgan"
+                placeholder="Your full name"
                 className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
               />
             </div>
@@ -230,19 +340,16 @@ export const ContactPage: React.FC = () => {
               htmlFor="ct-subject"
               className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#AAB4C5] mb-1.5"
             >
-              Topic
+              Subject *
             </label>
-            <select
+            <input
               id="ct-subject"
+              type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
+              placeholder="Topic of your message"
               className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
-            >
-              <option>Tool Suggestion or Feedback</option>
-              <option>Report a Bug or Spec Update</option>
-              <option>Content / Editorial Inquiry</option>
-              <option>General Question</option>
-            </select>
+            />
           </div>
 
           <div>
@@ -257,7 +364,7 @@ export const ContactPage: React.FC = () => {
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Share details of your question or suggestion..."
+              placeholder="Share details of your question, bug report, or tool suggestion..."
               className="w-full rounded-xl bg-white dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] p-3.5 text-sm text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
             />
           </div>
@@ -268,12 +375,17 @@ export const ContactPage: React.FC = () => {
             </p>
           )}
 
+          <p className="text-xs text-slate-500 dark:text-[#AAB4C5]">
+            Submitting validates your details and prepares an email draft for your mail client—no
+            messages are stored or sent on a server from this form.
+          </p>
+
           <button
             type="submit"
             className="brand-gradient-bg rsb-btn-glow text-white text-sm font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
-            <span>Prepare Message</span>
+            <span>Prepare Email Draft</span>
           </button>
         </form>
       )}
@@ -285,16 +397,28 @@ export const PrivacyPolicyPage: React.FC = () => (
   <TrustWrapper
     title="Privacy Policy"
     seoTitle="Privacy Policy – RajSocialBox"
-    description="Read how RajSocialBox protects your privacy with 100% client-side browser processing and local storage controls."
+    description="Read how RajSocialBox protects your privacy with client-side browser processing and local storage controls."
     path="/privacy-policy"
     eyebrow="Legal & Privacy"
   >
     <p className="text-xs font-mono text-slate-500 dark:text-[#AAB4C5]">
-      Effective Date: December 9, 2026 · Domain: {SITE_CONFIG.domain}/
+      Effective Date: December 24, 2026 · Domain: {SITE_CONFIG.domain}/
     </p>
     <p>
-      At <strong>{SITE_CONFIG.brandName}</strong> (founded by {SITE_CONFIG.founder}, part of the{' '}
-      {SITE_CONFIG.network}), protecting visitor privacy is foundational to how every tool is engineered.
+      At <strong>{SITE_CONFIG.brandName}</strong> (founded by{' '}
+      <Link to="/about-founder" className="underline hover:text-[#00E5FF]">
+        {FOUNDER_INFO.name}
+      </Link>
+      , part of the{' '}
+      <a
+        href={PARENT_NETWORK.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline hover:text-[#00E5FF]"
+      >
+        {PARENT_NETWORK.name}
+      </a>
+      ), protecting visitor privacy is foundational to how every tool is engineered.
     </p>
 
     <div className="space-y-2">
@@ -313,9 +437,9 @@ export const PrivacyPolicyPage: React.FC = () => (
       <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">2. Local Browser Storage</h2>
       <p>
         Planning utilities (Content Calendar, Post Scheduler, Campaign Planner, Content Checklist),
-        saved tools, your optional Remember My Country preference, and your Light/Dark theme preference
-        are saved exclusively in your browser’s <code>localStorage</code>. You may clear this data at
-        any time through your browser settings or each tool’s Reset control.
+        saved tools, and your Light/Dark theme preference are saved exclusively in your browser’s{' '}
+        <code>localStorage</code>. You may clear this data at any time through your browser settings
+        or each tool’s Reset control.
       </p>
     </div>
 
@@ -324,8 +448,8 @@ export const PrivacyPolicyPage: React.FC = () => (
         3. No Social Account Credentials
       </h2>
       <p>
-        RajSocialBox never requests your Instagram, Facebook, YouTube, X, LinkedIn, or TikTok passwords
-        and never scrapes private user account data.
+        RajSocialBox never requests your Instagram, Facebook, YouTube, X, LinkedIn, or TikTok
+        passwords and never scrapes private user account data.
       </p>
     </div>
 
@@ -334,12 +458,12 @@ export const PrivacyPolicyPage: React.FC = () => (
         4. Contact Regarding Privacy
       </h2>
       <p>
-        If you have questions about this Privacy Policy, contact {SITE_CONFIG.founder} at{' '}
+        If you have questions about this Privacy Policy, contact {FOUNDER_INFO.name} at{' '}
         <a
-          href={`mailto:${SITE_CONFIG.networkEmail}`}
+          href={`mailto:${FOUNDER_INFO.email}`}
           className="text-[#168BFF] dark:text-[#00E5FF] underline"
         >
-          {SITE_CONFIG.networkEmail}
+          {FOUNDER_INFO.email}
         </a>
         .
       </p>
@@ -349,14 +473,14 @@ export const PrivacyPolicyPage: React.FC = () => (
 
 export const TermsPage: React.FC = () => (
   <TrustWrapper
-    title="Terms and Conditions"
-    seoTitle="Terms and Conditions – RajSocialBox"
-    description="Terms of use governing access to RajSocialBox online social media tools and utilities."
+    title="Terms & Conditions"
+    seoTitle="Terms & Conditions – RajSocialBox"
+    description="Terms of use governing access to RajSocialBox online social media tools, guides, and utilities."
     path="/terms-and-conditions"
     eyebrow="Legal Terms"
   >
     <p className="text-xs font-mono text-slate-500 dark:text-[#AAB4C5]">
-      Effective Date: December 9, 2026 · Owner: {SITE_CONFIG.founder} ({SITE_CONFIG.network})
+      Effective Date: December 24, 2026 · Owner: {FOUNDER_INFO.name} ({PARENT_NETWORK.name})
     </p>
     <p>
       By accessing and using <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain}/), you
@@ -366,10 +490,10 @@ export const TermsPage: React.FC = () => (
     <div className="space-y-2">
       <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">1. Permitted Use</h2>
       <p>
-        RajSocialBox provides free browser-based social media tools and utilities for lawful content
-        creation, planning, formatting, and marketing analysis. You remain solely responsible for any
-        content you publish to third-party social networks and for complying with each platform’s own
-        terms of service.
+        RajSocialBox provides free browser-based social media tools, utilities, and educational guides
+        for lawful content creation, planning, formatting, and marketing analysis. You remain solely
+        responsible for any content you publish to third-party social networks and for complying with
+        each platform’s own terms of service.
       </p>
     </div>
 
@@ -378,7 +502,7 @@ export const TermsPage: React.FC = () => (
       <p>
         You retain full ownership of all captions, bios, calendars, campaign plans, and images you
         create or resize using our tools. The RajSocialBox brand identity and interface code belong to{' '}
-        {SITE_CONFIG.founder} / {SITE_CONFIG.network}.
+        {FOUNDER_INFO.name} / {PARENT_NETWORK.name}.
       </p>
     </div>
 
@@ -397,7 +521,7 @@ export const DisclaimerPage: React.FC = () => (
   <TrustWrapper
     title="Disclaimer"
     seoTitle="Disclaimer – Independent Creator Utility Notice | RajSocialBox"
-    description="Important non-affiliation and accuracy disclaimer for RajSocialBox social media tools and platform specifications."
+    description="Important non-affiliation and accuracy disclaimer for RajSocialBox social media tools, guides, and platform specifications."
     path="/disclaimer"
     eyebrow="Transparency & Disclosures"
   >
@@ -407,7 +531,7 @@ export const DisclaimerPage: React.FC = () => (
       </h2>
       <p>
         <strong>{SITE_CONFIG.brandName}</strong> is an independent web utility platform owned by{' '}
-        <strong>{SITE_CONFIG.founder}</strong> under the <strong>{SITE_CONFIG.network}</strong>. It is{' '}
+        <strong>{FOUNDER_INFO.name}</strong> under the <strong>{PARENT_NETWORK.name}</strong>. It is{' '}
         <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to
         Instagram, Meta Platforms Inc., Facebook, YouTube, Google LLC, X Corp., LinkedIn, TikTok,
         Snapchat, or Pinterest. All product names, logos, and trademarks are the property of their
@@ -420,11 +544,12 @@ export const DisclaimerPage: React.FC = () => (
         2. Platform Specifications &amp; Suggestions
       </h2>
       <p>
-        Character limits, image dimensions, and thumbnail rules referenced across our tools reflect
-        published guidelines at the time of writing and may be updated by third-party networks at any
-        time. Generated captions, bios, usernames, hashtags, and YouTube tags are editorial suggestions
-        intended to assist human creators—they do not represent live scraped search volumes, guaranteed
-        username availability, guaranteed sponsorship fees, or guaranteed social growth outcomes.
+        Character limits, image dimensions, and thumbnail rules referenced across our tools and guides
+        reflect published guidelines at the time of writing and may be updated by third-party networks
+        at any time. Generated captions, bios, usernames, hashtags, and YouTube tags are editorial
+        suggestions intended to assist human creators—they do not represent live scraped search
+        volumes, guaranteed username availability, guaranteed sponsorship fees, or guaranteed social
+        growth outcomes.
       </p>
     </div>
 
@@ -434,8 +559,8 @@ export const DisclaimerPage: React.FC = () => (
       </h2>
       <p>
         Our scheduling and analytics calculators operate strictly as honest manual-input planning and
-        calculation tools inside your browser. They do not bypass platform restrictions, scrape private
-        data, or automatically publish posts without official API authorization.
+        calculation tools inside your browser. They do not bypass platform restrictions, scrape
+        private data, or automatically publish posts without official API authorization.
       </p>
     </div>
   </TrustWrapper>

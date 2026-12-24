@@ -19,9 +19,8 @@ import { TOOLS, getToolsByCategory, searchAndFilterTools } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { CategoryCarousel } from '../components/CategoryCarousel';
-import { CountrySection } from '../components/CountrySection';
+import { NetworkDirectory } from '../components/NetworkDirectory';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { useAppContext } from '../context/AppContext';
 import {
   SeoHead,
   buildFaqSchema,
@@ -75,7 +74,7 @@ const PLATFORM_SHOWCASE = [
 const HOME_FAQS = [
   {
     question: `Are all ${TOOLS.length} social media tools on RajSocialBox completely free to use?`,
-    answer: `Yes. Every tool on RajSocialBox—from caption, bio, and hashtag generators to the browser image resizer, video aspect ratio calculator, influencer rate estimator, ROI calculator, and 10-country posting time planner—is 100% free with no mandatory sign-up.`,
+    answer: `Yes. Every tool on RajSocialBox—from caption, bio, and hashtag generators to the browser image resizer, video aspect ratio calculator, influencer rate estimator, ROI calculator, and posting time planner—is 100% free with no mandatory sign-up.`,
   },
   {
     question: 'Do I need to connect my Instagram, YouTube, TikTok, or Facebook account?',
@@ -83,14 +82,14 @@ const HOME_FAQS = [
       'No. RajSocialBox runs entirely inside your web browser. We never ask for social media login credentials, never scrape private profiles, and never auto-post without your authorization.',
   },
   {
-    question: 'How does the 10-country system work?',
+    question: 'What is the RajToolBox Network?',
     answer:
-      'All core social media tools work worldwide. Selecting India, USA, UK, Canada, Australia, Germany, France, UAE, Singapore, or Japan applies localized number formatting, time zones, and approximate currency display where relevant.',
+      'RajToolBox Network (rajtoolbox.com) is an ecosystem of 26 specialized online tool platforms founded by Raj Singh Sengar (B.Sc. Physics). RajSocialBox is the dedicated social media tools and digital productivity platform within the network.',
   },
   {
     question: 'Where are my saved tools, images, calendars, and preferences stored?',
     answer:
-      'Image resizing and YouTube thumbnail checks happen locally via HTML5 Canvas so files never leave your device. Saved tools, content calendars, checklists, and your optional Remember My Country preference are stored privately in localStorage.',
+      'Image resizing and YouTube thumbnail checks happen locally via HTML5 Canvas so files never leave your device. Saved tools, content calendars, and checklists are stored privately in localStorage.',
   },
   {
     question: 'Is RajSocialBox officially affiliated with Instagram, YouTube, TikTok, or other networks?',
@@ -102,7 +101,6 @@ const HOME_FAQS = [
 export const HomePage: React.FC = () => {
   const [heroQuery, setHeroQuery] = useState('');
   const [heroImgError, setHeroImgError] = useState(false);
-  const { selectedCountryData } = useAppContext();
   const navigate = useNavigate();
 
   const featuredTools = useMemo(() => TOOLS.filter((t) => t.featured).slice(0, 6), []);
@@ -131,10 +129,9 @@ export const HomePage: React.FC = () => {
     if (!q) return [];
     return searchAndFilterTools({
       query: q,
-      country: selectedCountryData?.slug || 'all',
       sortBy: 'relevant',
     }).slice(0, 5);
-  }, [heroQuery, selectedCountryData]);
+  }, [heroQuery]);
 
   const categoryMatches = useMemo(() => {
     const q = heroQuery.trim().toLowerCase();
@@ -159,7 +156,7 @@ export const HomePage: React.FC = () => {
     <>
       <SeoHead
         title="RajSocialBox – Free Online Social Media Tools & Calculators"
-        description={`All-in-One Toolkit for Creators, Influencers & Businesses. ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories and 10 countries.`}
+        description={`${SITE_CONFIG.tagline} Explore ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories plus practical guides—part of the RajToolBox Network.`}
         canonicalPath="/"
         schemas={[
           buildOrganizationSchema(),
@@ -175,9 +172,7 @@ export const HomePage: React.FC = () => {
             {/* Left Copy & CTAs */}
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
               <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#00E5FF]">
-                {selectedCountryData
-                  ? `${selectedCountryData.flag} ${selectedCountryData.name.toUpperCase()} · CREATE · GROW · ANALYZE`
-                  : 'CREATE · GROW · ANALYZE · OPTIMIZE'}
+                CREATE BETTER · MANAGE SMARTER · GROW DIGITALLY
               </p>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.06] [text-wrap:balance]">
@@ -187,8 +182,8 @@ export const HomePage: React.FC = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-[#AAB4C5] leading-relaxed max-w-xl mx-auto lg:mx-0">
-                All-in-One Toolkit for Creators, Influencers &amp; Businesses. Run {TOOLS.length}{' '}
-                fast utilities across {CATEGORIES.length} categories—100% in your browser.
+                {SITE_CONFIG.positioning}. Run {TOOLS.length} fast utilities across{' '}
+                {CATEGORIES.length} categories—100% in your browser.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
@@ -466,10 +461,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. INTERNATIONAL 10-COUNTRY SYSTEM */}
-      <CountrySection />
-
-      {/* 9. PLATFORM-WISE TOOLS SHOWCASE (8 PLATFORMS) */}
+      {/* 8. PLATFORM-WISE TOOLS SHOWCASE (8 PLATFORMS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -692,7 +684,10 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* 14. WHY CHOOSE RAJSOCIALBOX */}
+      {/* 12. EXPLORE THE RAJTOOLBOX NETWORK (ALL 26 WEBSITES) */}
+      <NetworkDirectory />
+
+      {/* 13. WHY CHOOSE RAJSOCIALBOX */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#00E5FF] mb-1.5">
@@ -727,7 +722,7 @@ export const HomePage: React.FC = () => {
               icon: ShieldCheck,
               color: '#168BFF',
               title: 'RajToolBox Network',
-              text: `Founded by ${SITE_CONFIG.founder} with a focused tools-only experience across 10 countries.`,
+              text: `Founded by ${SITE_CONFIG.founder} (${SITE_CONFIG.founderEducation}) — one of 26 specialized platforms.`,
             },
           ].map((item) => (
             <div key={item.title} className="rsb-glass rounded-[20px] p-6 space-y-3">

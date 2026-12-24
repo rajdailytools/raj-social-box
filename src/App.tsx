@@ -9,8 +9,9 @@ import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryDetailPage } from './pages/CountryDetailPage';
+import { GuidesDirectoryPage } from './pages/GuidesDirectoryPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import {
@@ -44,9 +45,9 @@ export default function App() {
                 />
               ))}
 
-              {/* Countries Hub & 10 International Country Routes */}
-              <Route path="/countries" element={<CountriesPage />} />
-              <Route path="/country/:slug" element={<CountryDetailPage />} />
+              {/* Guides Hub & Individual Guide Routes */}
+              <Route path="/guides" element={<GuidesDirectoryPage />} />
+              <Route path="/guides/:slug" element={<GuideDetailPage />} />
 
               {/* Personal Saved Tools Route */}
               <Route path="/saved" element={<SavedToolsPage />} />
@@ -60,14 +61,15 @@ export default function App() {
                 />
               ))}
 
-              {/* 5 Trust & Legal Pages */}
+              {/* Founder, About, Contact & Legal Pages */}
+              <Route path="/about-founder" element={<AboutFounderPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="/terms-and-conditions" element={<TermsPage />} />
               <Route path="/disclaimer" element={<DisclaimerPage />} />
 
-              {/* 404 Catch-All (tools-only: no blog/article routes) */}
+              {/* 404 Catch-All */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Layout>

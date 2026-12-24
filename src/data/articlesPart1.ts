@@ -39,7 +39,7 @@ export const ARTICLES_PART_1: ArticleDefinition[] = [
       {
         h2: 'Browser-Based Utilities vs. Account-Connected Platforms',
         paragraphs: [
-          'Account-connected SaaS suites request OAuth permissions to auto-publish or pull private insights via official APIs, usually behind monthly subscriptions. Browser-based utilities—like the 18 tools on RajSocialBox—run directly on your device with zero logins, making them faster and more private for daily drafting, resizing, and math checks.',
+          'Account-connected SaaS suites request OAuth permissions to auto-publish or pull private insights via official APIs, usually behind monthly subscriptions. Browser-based utilities—like the 34 tools on RajSocialBox—run directly on your device with zero logins, making them faster and more private for daily drafting, resizing, and math checks.',
         ],
       },
     ],

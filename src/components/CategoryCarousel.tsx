@@ -4,16 +4,11 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { getToolsByCategory } from '../data/tools';
 import { CategoryOrbVisual } from './CategoryOrbVisual';
-import type { CountrySlug } from '../data/countries';
-
-interface CategoryCarouselProps {
-  countrySlug?: CountrySlug | null;
-}
 
 const CYCLE_DURATION_SECONDS = 40; // ~40s gentle full cycle across all 15 categories
 const IDLE_RESUME_MS = 3200;
 
-export const CategoryCarousel: React.FC<CategoryCarouselProps> = ({ countrySlug = null }) => {
+export const CategoryCarousel: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const firstSetRef = useRef<HTMLDivElement | null>(null);
@@ -34,8 +29,7 @@ export const CategoryCarousel: React.FC<CategoryCarouselProps> = ({ countrySlug 
   const exactScrollRef = useRef(0);
   const centerIdxRef = useRef(1);
 
-  const getUrl = (slug: string) =>
-    countrySlug ? `/country/${countrySlug}?category=${slug}` : `/category/${slug}`;
+  const getUrl = (slug: string) => `/category/${slug}`;
 
   const pauseTemporarily = useCallback(() => {
     setIsInteracting(true);

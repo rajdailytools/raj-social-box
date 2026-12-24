@@ -32,7 +32,7 @@ export const ToolsDirectoryPage: React.FC = () => {
     <>
       <SeoHead
         title={`All ${TOOLS.length} Free Social Media Tools – RajSocialBox Directory`}
-        description={`Search and filter all ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories, major social platforms, and 10 countries.`}
+        description={`Search and filter all ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories and major social platforms.`}
         canonicalPath="/tools"
         schemas={[
           buildBreadcrumbSchema([
@@ -63,8 +63,8 @@ export const ToolsDirectoryPage: React.FC = () => {
               All {TOOLS.length} Social Media Tools
             </h1>
             <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-[#AAB4C5]">
-              Filter by country, platform, category, workflow, tool type, or content type. All tools
-              run privately in your browser across {CATEGORIES.length} categories.
+              Filter by platform, category, workflow, tool type, or content type. All tools run
+              privately in your browser across {CATEGORIES.length} categories.
             </p>
           </div>
         </header>

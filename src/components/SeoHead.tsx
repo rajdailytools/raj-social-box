@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react';
 import { SITE_CONFIG } from '../data/categories';
+import { FOUNDER_INFO, PARENT_NETWORK } from '../data/network';
 
 interface SeoHeadProps {
   title: string;
   description: string;
   canonicalPath: string;
-  ogType?: 'website' | 'article';
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
   schemas?: Record<string, unknown>[];
   noindex?: boolean;
 }
@@ -24,6 +26,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   description,
   canonicalPath,
   ogType = 'website',
+  ogImage,
   schemas = [],
   noindex = false,
 }) => {
@@ -43,6 +46,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
     upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: description });
 
+    if (ogImage) {
+      const fullImg = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.domain}${ogImage}`;
+      upsertMeta('meta[property="og:image"]', { property: 'og:image', content: fullImg });
+      upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: fullImg });
+    }
+
     if (noindex) {
       upsertMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, follow' });
     } else {
@@ -58,7 +67,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     }
     canonical.href = canonicalUrl;
 
-    // Remove previously injected dynamic schemas
     document.head.querySelectorAll('script[data-rsb-schema="true"]').forEach((node) => node.remove());
 
     schemas.forEach((schema) => {
@@ -72,10 +80,60 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     return () => {
       document.head.querySelectorAll('script[data-rsb-schema="true"]').forEach((node) => node.remove());
     };
-  }, [title, description, canonicalPath, ogType, noindex, JSON.stringify(schemas)]);
+  }, [title, description, canonicalPath, ogType, ogImage, noindex, JSON.stringify(schemas)]);
 
   return null;
 };
+
+export function buildPersonSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_CONFIG.domain}/about-founder#person`,
+    name: FOUNDER_INFO.name,
+    jobTitle: FOUNDER_INFO.role,
+    description: FOUNDER_INFO.shortBio,
+    email: `mailto:${FOUNDER_INFO.email}`,
+    image: `${SITE_CONFIG.domain}${FOUNDER_INFO.photo}`,
+    url: `${SITE_CONFIG.domain}/about-founder`,
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'degree',
+      name: FOUNDER_INFO.education,
+    },
+    worksFor: {
+      '@type': 'Organization',
+      name: PARENT_NETWORK.name,
+      url: PARENT_NETWORK.url,
+    },
+    knowsAbout: [
+      'Website Development',
+      'Digital Utility Platforms',
+      'Social Media Tools',
+      'Search Engine Optimization',
+      'Creator Productivity',
+      'Physics',
+    ],
+  };
+}
+
+export function buildProfilePageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: `${FOUNDER_INFO.name} – ${FOUNDER_INFO.role} | ${FOUNDER_INFO.education}`,
+    url: `${SITE_CONFIG.domain}/about-founder`,
+    description: FOUNDER_INFO.shortBio,
+    mainEntity: {
+      '@id': `${SITE_CONFIG.domain}/about-founder#person`,
+    },
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_CONFIG.brandName,
+      url: `${SITE_CONFIG.domain}/`,
+    },
+  };
+}
 
 export function buildOrganizationSchema() {
   return {
@@ -83,13 +141,16 @@ export function buildOrganizationSchema() {
     '@type': 'Organization',
     name: SITE_CONFIG.brandName,
     url: `${SITE_CONFIG.domain}/`,
+    email: FOUNDER_INFO.email,
     founder: {
       '@type': 'Person',
-      name: SITE_CONFIG.founder,
+      name: FOUNDER_INFO.name,
+      url: `${SITE_CONFIG.domain}/about-founder`,
     },
     parentOrganization: {
       '@type': 'Organization',
-      name: SITE_CONFIG.network,
+      name: PARENT_NETWORK.name,
+      url: PARENT_NETWORK.url,
     },
     description: SITE_CONFIG.description,
   };
@@ -105,6 +166,12 @@ export function buildWebSiteSchema() {
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.brandName,
+      url: `${SITE_CONFIG.domain}/`,
+    },
+    creator: {
+      '@type': 'Person',
+      name: FOUNDER_INFO.name,
+      url: `${SITE_CONFIG.domain}/about-founder`,
     },
   };
 }
@@ -140,7 +207,8 @@ export function buildSoftwareAppSchema(name: string, description: string, path: 
     },
     creator: {
       '@type': 'Person',
-      name: SITE_CONFIG.founder,
+      name: FOUNDER_INFO.name,
+      url: `${SITE_CONFIG.domain}/about-founder`,
     },
   };
 }

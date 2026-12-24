@@ -17,7 +17,6 @@ import {
   TOOL_TYPES,
 } from '../data/toolTaxonomy';
 import { CATEGORIES, getCategoryBySlug } from '../data/categories';
-import { COUNTRIES, CountrySlug, getCountryBySlug } from '../data/countries';
 import { ToolCard } from './ToolCard';
 import { useAppContext } from '../context/AppContext';
 
@@ -26,7 +25,6 @@ interface ToolExplorerProps {
   initialCategory?: string;
   initialPlatform?: SocialPlatform | 'all';
   initialSavedOnly?: boolean;
-  fixedCountry?: CountrySlug | null;
   fixedCategory?: string | null;
   onQueryChange?: (q: string) => void;
   onCategoryChange?: (slug: string) => void;
@@ -48,17 +46,13 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
   initialCategory = 'all',
   initialPlatform = 'all',
   initialSavedOnly = false,
-  fixedCountry = null,
   fixedCategory = null,
   onQueryChange,
   onCategoryChange,
   onPlatformChange,
 }) => {
-  const { bookmarks, selectedCountry, setSelectedCountry } = useAppContext();
+  const { bookmarks } = useAppContext();
   const [query, setQuery] = useState(initialQuery);
-  const [countryFilter, setCountryFilter] = useState<CountrySlug | 'all'>(
-    fixedCountry || selectedCountry || 'all'
-  );
   const [platformFilter, setPlatformFilter] = useState<SocialPlatform | 'all'>(initialPlatform);
   const [categorySlugFilter, setCategorySlugFilter] = useState<string>(
     fixedCategory || initialCategory || 'all'
@@ -86,13 +80,11 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     setQuery(initialQuery);
   }, [initialQuery]);
 
-  const effectiveCountry = fixedCountry || countryFilter;
   const effectiveCategorySlug = fixedCategory || categorySlugFilter;
 
   const filteredTools = useMemo(() => {
     return searchAndFilterTools({
       query,
-      country: effectiveCountry,
       platform: platformFilter,
       categorySlug: effectiveCategorySlug,
       filterCategory: taxonomyFilter,
@@ -104,7 +96,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     });
   }, [
     query,
-    effectiveCountry,
     platformFilter,
     effectiveCategorySlug,
     taxonomyFilter,
@@ -120,13 +111,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     onQueryChange?.(val);
   };
 
-  const handleCountryChange = (val: CountrySlug | 'all') => {
-    setCountryFilter(val);
-    if (!fixedCountry) {
-      setSelectedCountry(val);
-    }
-  };
-
   const handleCategoryChange = (val: string) => {
     setCategorySlugFilter(val);
     onCategoryChange?.(val);
@@ -139,7 +123,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
 
   const clearAll = () => {
     handleQueryInput('');
-    if (!fixedCountry) setCountryFilter('all');
     handlePlatformChange('all');
     if (!fixedCategory) handleCategoryChange('all');
     setTaxonomyFilter('all');
@@ -154,13 +137,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     activeChips.push({
       label: `Search: "${query.trim()}"`,
       onRemove: () => handleQueryInput(''),
-    });
-  }
-  if (!fixedCountry && countryFilter !== 'all') {
-    const c = getCountryBySlug(countryFilter);
-    activeChips.push({
-      label: `${c?.flag || ''} ${c?.shortName || countryFilter}`.trim(),
-      onRemove: () => handleCountryChange('all'),
     });
   }
   if (platformFilter !== 'all') {
@@ -302,31 +278,7 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
-          {!fixedCountry && (
-            <div>
-              <label
-                htmlFor="flt-country"
-                className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#AAB4C5] mb-1"
-              >
-                Country
-              </label>
-              <select
-                id="flt-country"
-                value={countryFilter}
-                onChange={(e) => handleCountryChange(e.target.value as CountrySlug | 'all')}
-                className="w-full rounded-xl bg-slate-50 dark:bg-[#05070D] border border-slate-200 dark:border-[#1E2E4A] px-3 py-2 text-xs font-semibold text-[#0F172A] dark:text-white focus:border-[#00E5FF] focus:outline-none"
-              >
-                <option value="all">All Countries</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.flag} {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
+        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${fixedCategory ? 'xl:grid-cols-4' : 'xl:grid-cols-5'} gap-3`}>
           <div>
             <label
               htmlFor="flt-platform"

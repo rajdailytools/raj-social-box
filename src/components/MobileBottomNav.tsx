@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 
 export const MobileBottomNav: React.FC = () => {
@@ -17,10 +17,10 @@ export const MobileBottomNav: React.FC = () => {
       active: pathname === '/categories' || pathname.startsWith('/category/'),
     },
     {
-      label: 'Countries',
-      to: '/countries',
-      icon: Globe,
-      active: pathname === '/countries' || pathname.startsWith('/country/'),
+      label: 'Guides',
+      to: '/guides',
+      icon: BookOpen,
+      active: pathname === '/guides' || pathname.startsWith('/guides/'),
     },
     {
       label: 'Saved',
