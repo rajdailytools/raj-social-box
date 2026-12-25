@@ -62,6 +62,7 @@
     { "source": "/category/pinterest-tools", "destination": "/index.html" },
 
     { "source": "/instagram-video-downloader", "destination": "/index.html" },
+    { "source": "/instagram-name-username-generator", "destination": "/index.html" },
     { "source": "/social-media-bio-generator", "destination": "/index.html" },
     { "source": "/instagram-caption-generator", "destination": "/index.html" },
     { "source": "/hashtag-generator", "destination": "/index.html" },

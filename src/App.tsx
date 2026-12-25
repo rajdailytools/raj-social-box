@@ -15,6 +15,7 @@ import { AboutFounderPage } from './pages/AboutFounderPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { InstagramVideoDownloaderPage } from './pages/InstagramVideoDownloaderPage';
+import { InstagramNameUsernameGeneratorPage } from './pages/InstagramNameUsernameGeneratorPage';
 import {
   AboutPage,
   ContactPage,
@@ -56,8 +57,18 @@ export default function App() {
               {/* Dedicated Instagram Video Downloader Route */}
               <Route path="/instagram-video-downloader" element={<InstagramVideoDownloaderPage />} />
 
+              {/* Dedicated Instagram Name & Username Generator Route */}
+              <Route
+                path="/instagram-name-username-generator"
+                element={<InstagramNameUsernameGeneratorPage />}
+              />
+
               {/* All Published Direct Tool Routes */}
-              {TOOLS.filter((tool) => tool.slug !== 'instagram-video-downloader').map((tool) => (
+              {TOOLS.filter(
+                (tool) =>
+                  tool.slug !== 'instagram-video-downloader' &&
+                  tool.slug !== 'instagram-name-username-generator'
+              ).map((tool) => (
                 <Route
                   key={tool.slug}
                   path={`/${tool.slug}`}

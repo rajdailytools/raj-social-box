@@ -4,9 +4,14 @@ import { Check, Copy, Share2 } from 'lucide-react';
 interface ShareToolBarProps {
   canonicalUrl: string;
   shareTitle: string;
+  description?: string;
 }
 
-export const ShareToolBar: React.FC<ShareToolBarProps> = ({ canonicalUrl, shareTitle }) => {
+export const ShareToolBar: React.FC<ShareToolBarProps> = ({
+  canonicalUrl,
+  shareTitle,
+  description = 'Help creators and teammates find this free Instagram Video Downloader.',
+}) => {
   const [copied, setCopied] = useState(false);
 
   const encodedUrl = encodeURIComponent(canonicalUrl);
@@ -82,7 +87,7 @@ export const ShareToolBar: React.FC<ShareToolBarProps> = ({ canonicalUrl, shareT
           <div>
             <h2 className="text-base font-bold text-[#0F172A] dark:text-white">Share This Tool</h2>
             <p className="text-xs text-[#4B5B73] dark:text-[#AAB4C5]">
-              Help creators and teammates find this free Instagram Video Downloader.
+              {description}
             </p>
           </div>
         </div>

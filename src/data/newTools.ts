@@ -78,6 +78,82 @@ export const NEW_TOOLS: ToolDefinition[] = [
     ],
   },
   {
+    id: 'instagram-name-username-generator',
+    slug: 'instagram-name-username-generator',
+    name: 'Instagram Name & Username Generator',
+    shortTitle: 'IG Name & Handle',
+    description:
+      'Generate 25 distinct Instagram display names and 25 format-validated @usernames for personal, professional, business, creator, aesthetic, and gaming accounts.',
+    metaTitle: 'Instagram Name & Username Generator – Create 25 Unique Ideas Free',
+    metaDescription:
+      'Generate 25 Instagram names and 25 usernames instantly. Create stylish, aesthetic, professional and business Instagram name ideas with our free generator.',
+    primaryCategory: 'instagram-tools',
+    categories: ['instagram-tools', 'profile-bio-tools', 'social-media-content-tools'],
+    badgeLabel: 'INSTAGRAM',
+    accentColor: 'pink',
+    iconName: 'AtSign',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['Instagram'],
+    filterCategories: ['Username Tools', 'Bio Tools'],
+    toolType: 'Generators',
+    contentTypes: ['Profiles'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: [
+      'instagram name generator',
+      'instagram username generator',
+      'instagram username ideas',
+      'instagram name ideas',
+      'aesthetic instagram username',
+      'instagram name style for boy',
+      'instagram name style for girl',
+      'professional instagram username',
+      'business instagram username',
+    ],
+    howToSteps: [
+      'Choose English or Hindi and optionally enter your name and niche keyword.',
+      'Select account type, category, gender/audience style, tone, and format.',
+      'Configure optional special characters, manual emojis, or username rules.',
+      'Generate 25 display names and 25 format-validated @usernames, copy favourites, and verify live availability inside Instagram.',
+    ],
+    examples: [
+      {
+        title: 'Professional Creator Profile',
+        inputSummary: 'Name: Priya Sharma · Keyword: marketing · Tone: Professional',
+        outputSummary: 'Display: Priya Sharma | Digital Marketing · Username: @priyasharma.dm (illustrative example)',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'Generate Display Names & Valid @Handles Together',
+        paragraphs: [
+          'Separate Instagram Display Name styling from strict @username rules so every generated handle follows Instagram character, period, and 30-character limits.',
+          'Always verify real-time availability directly inside the Instagram app before finalizing branding.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are generated Instagram usernames guaranteed to be available?',
+        answer:
+          'No. Format validation checks Instagram length and symbol rules locally; confirm live availability directly inside Instagram.',
+      },
+    ],
+    relatedToolSlugs: [
+      'social-media-bio-generator',
+      'instagram-caption-generator',
+      'hashtag-generator',
+      'instagram-username-generator',
+      'instagram-video-downloader',
+    ],
+    relatedArticleSlugs: [
+      'how-to-create-an-effective-social-media-bio',
+      'how-to-write-better-instagram-captions',
+    ],
+  },
+  {
     id: 'youtube-channel-name-generator',
     slug: 'youtube-channel-name-generator',
     name: 'YouTube Channel Name Generator',
