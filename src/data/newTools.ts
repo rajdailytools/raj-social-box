@@ -3,6 +3,81 @@ import { ALL_COUNTRY_SLUGS } from './countries';
 
 export const NEW_TOOLS: ToolDefinition[] = [
   {
+    id: 'instagram-video-downloader',
+    slug: 'instagram-video-downloader',
+    name: 'Instagram Video Downloader',
+    shortTitle: 'IG Downloader',
+    description:
+      'Validate and download supported public Instagram Reels, Stories, Videos, Photos, and Carousel posts directly in your browser.',
+    metaTitle: 'Instagram Video Downloader – Download Reels, Stories & Photos in HD',
+    metaDescription:
+      'Download Instagram Reels, Stories, Videos and Photos online in HD. Preview supported media and save content easily with our free Instagram downloader.',
+    primaryCategory: 'instagram-tools',
+    categories: ['instagram-tools', 'reels-shorts-tools', 'video-creator-tools', 'social-media-productivity-tools'],
+    badgeLabel: 'INSTAGRAM',
+    accentColor: 'pink',
+    iconName: 'Instagram',
+    featured: true,
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
+    platforms: ['Instagram'],
+    filterCategories: ['Image and Design Utilities'],
+    toolType: 'Converters',
+    contentTypes: ['Reels', 'Stories', 'Videos', 'Posts'],
+    countries: ALL_COUNTRY_SLUGS,
+    keywords: [
+      'instagram video downloader',
+      'instagram reels downloader',
+      'instagram story downloader',
+      'instagram photo downloader',
+      'instagram carousel downloader',
+      'download instagram mp4',
+      'save instagram reels',
+    ],
+    howToSteps: [
+      'Copy the link of a public Instagram Reel, Story, Video, Photo, or Carousel post.',
+      'Select the matching media tab (Reels, Stories, Videos, Photos, or Carousel).',
+      'Paste the link using Paste Link or Ctrl+V and click Download.',
+      'Preview the returned media and save the available file directly to your device.',
+    ],
+    examples: [
+      {
+        title: 'Save a Public Reel Backup',
+        inputSummary: 'Tab: Reels · URL: https://www.instagram.com/reel/EXAMPLECODE/',
+        outputSummary: 'Validated Reel link ready for server-side media lookup, preview player, and MP4 download when provider API is configured.',
+      },
+    ],
+    seoSections: [
+      {
+        heading: 'Save Supported Public Instagram Media Responsibly',
+        paragraphs: [
+          'The Instagram Video Downloader validates public Reel, Story, Video, Photo, and Carousel URLs directly in your browser without requiring your Instagram login.',
+          'Always use this tool only for your own content or publicly accessible media you have permission to save.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do I need to log into my Instagram account?',
+        answer:
+          'No. RajSocialBox never asks for your Instagram password or private session tokens.',
+      },
+    ],
+    relatedToolSlugs: [
+      'instagram-caption-generator',
+      'instagram-username-generator',
+      'instagram-engagement-rate-calculator',
+      'instagram-reel-idea-generator',
+    ],
+    relatedArticleSlugs: [
+      'how-to-write-better-instagram-captions',
+      'how-to-generate-relevant-instagram-hashtags',
+      'how-to-improve-social-media-engagement',
+      'what-is-instagram-engagement-rate',
+    ],
+  },
+  {
     id: 'youtube-channel-name-generator',
     slug: 'youtube-channel-name-generator',
     name: 'YouTube Channel Name Generator',

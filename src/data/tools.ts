@@ -68,7 +68,9 @@ export interface ToolDefinition {
     | 'PlaySquare'
     | 'Calculator'
     | 'Video'
-    | 'CheckSquare';
+    | 'CheckSquare'
+    | 'Instagram'
+    | 'Download';
   featured: boolean;
   popular: boolean;
   recentlyAdded: boolean;
@@ -1413,6 +1415,10 @@ const ENRICHED_EXISTING_TOOLS: ToolDefinition[] = RAW_EXISTING_TOOLS.map((tool) 
  * so zero category pages are empty and shared tools appear consistently.
  */
 const TOOL_15_CATEGORIES: Record<string, { primary: string; categories: string[] }> = {
+  'instagram-video-downloader': {
+    primary: 'instagram-tools',
+    categories: ['instagram-tools', 'reels-shorts-tools', 'video-creator-tools', 'social-media-productivity-tools'],
+  },
   'social-media-bio-generator': {
     primary: 'profile-bio-tools',
     categories: ['profile-bio-tools', 'instagram-tools', 'social-media-content-creation'],
@@ -1551,7 +1557,7 @@ const TOOL_15_CATEGORIES: Record<string, { primary: string; categories: string[]
   },
 };
 
-export const ALL_TOOLS: ToolDefinition[] = [...ENRICHED_EXISTING_TOOLS, ...NEW_TOOLS].map((tool) => {
+const COMBINED_TOOLS = [...ENRICHED_EXISTING_TOOLS, ...NEW_TOOLS].map((tool) => {
   const mapped = TOOL_15_CATEGORIES[tool.slug];
   if (!mapped) return tool;
   return {
@@ -1560,6 +1566,12 @@ export const ALL_TOOLS: ToolDefinition[] = [...ENRICHED_EXISTING_TOOLS, ...NEW_T
     categories: mapped.categories,
   };
 });
+
+// Keep Instagram Video Downloader first in the Instagram Tools category & default ordering
+export const ALL_TOOLS: ToolDefinition[] = [
+  ...COMBINED_TOOLS.filter((t) => t.slug === 'instagram-video-downloader'),
+  ...COMBINED_TOOLS.filter((t) => t.slug !== 'instagram-video-downloader'),
+];
 
 /**
  * Only published tools are exposed publicly across listings, search, and sitemap.

@@ -1,0 +1,392 @@
+import { GUIDE_IMAGES, IgDownloaderTranslation } from './types';
+
+export const enTranslation: IgDownloaderTranslation = {
+  code: 'en',
+  languageLabel: 'English',
+  dir: 'ltr',
+  ui: {
+    languageSelectorLabel: 'Read this guide in your language',
+    languageSelectorHint: 'Switching languages updates the article, visual guides, examples, mistakes, FAQs, and disclaimer.',
+    featuresHeading: 'Why Use Our Instagram Video Downloader',
+    featuresSubheading: 'Built for clarity, transparency, and reliable browser workflows across mobile and desktop devices.',
+    visualGuidesHeading: 'How to Use – Step-by-Step Visual Guides',
+    visualGuidesSubheading: 'Follow the dedicated guide for Reels, Stories, Videos, Photos, or Carousel posts on Android, iPhone, and Desktop.',
+    androidLabel: 'Android',
+    iphoneLabel: 'iPhone (iOS)',
+    desktopLabel: 'Desktop Browser',
+    examplesHeading: 'Real-Life Examples: When Can You Use an Instagram Downloader?',
+    examplesSubheading: 'Practical, responsible workflows for creators, businesses, and authorized teams.',
+    workflowLabel: 'Recommended workflow',
+    permissionLabel: 'Permission reminder',
+    mistakesHeading: 'Common Mistakes and Solutions',
+    mistakesSubheading: 'Troubleshoot link validation, loading delays, expired Stories, and browser download issues quickly.',
+    causeLabel: 'Why it happens',
+    solutionLabel: 'How to fix it',
+    faqHeading: 'Frequently Asked Questions',
+    faqSubheading: 'All 20 questions are visible below. Search or expand any item for a direct answer.',
+    faqSearchPlaceholder: 'Search FAQs (e.g. Reels, Story, iPhone, MP4, private)...',
+    expandAll: 'Expand All',
+    collapseAll: 'Collapse All',
+    showingCount: 'Total FAQs',
+    noFaqMatch: 'No FAQ matched your search. Clear the filter to read all 20 questions.',
+    disclaimerHeading: 'Important Disclaimer & Responsible Use Notice',
+    heroImageAlt: 'Instagram Video Downloader illustration showing Reels, Stories, Videos, Photos, and Carousel saving workflow',
+    heroImageCaption: 'Save supported public Instagram Reels, Stories, Videos, Photos, and Carousel slides responsibly.',
+  },
+  features: [
+    {
+      title: 'Supports 5 Media Formats',
+      description: 'Dedicated tabs for Reels, Stories, Videos, Photos, and multi-slide Carousel posts with tailored link guidance.',
+    },
+    {
+      title: 'Original Quality Returned',
+      description: 'Displays only the genuine quality options supplied by the configured media source without fake 4K or 1080p labels.',
+    },
+    {
+      title: 'No Account Login Required',
+      description: 'Never asks for your Instagram password or private session tokens to check supported public links.',
+    },
+    {
+      title: 'Instant Media Preview',
+      description: 'Preview supported video clips and high-resolution images directly inside the page before saving to your device.',
+    },
+    {
+      title: 'Carousel Slide Separation',
+      description: 'Multi-item posts display individual preview cards so you can save exactly the photos or clips you need.',
+    },
+    {
+      title: 'Zero Server File Storage',
+      description: 'Downloads stream directly to your browser without keeping personal media copies on our server disk.',
+    },
+    {
+      title: 'Works Across Devices',
+      description: 'Responsive interface tailored for Android Chrome, iPhone Safari, tablets, Windows, and macOS browsers.',
+    },
+    {
+      title: 'Strict Link Validation',
+      description: 'Checks that every URL belongs to instagram.com or instagr.am before sending requests to the backend.',
+    },
+    {
+      title: 'Free & Transparent',
+      description: 'Clearly reports when a server media API needs configuration, when a Story expires, or when a post is private.',
+    },
+  ],
+  article: {
+    title: 'Instagram Video Downloader – Save Reels, Stories, Videos and Photos',
+    lead: 'An Instagram Video Downloader helps creators, marketers, and everyday users keep accessible copies of public Instagram Reels, active Stories, feed Videos, Photos, and Carousel posts directly inside a web browser—without installing heavy apps or handing over account credentials.',
+    sections: [
+      {
+        heading: 'How Online Instagram Downloading Works',
+        paragraphs: [
+          'When you copy a link to a public Instagram post, the URL points to a specific media identifier such as /reel/, /stories/, /tv/, or /p/. Our downloader first validates the link format right inside your browser to catch typos, wrong domains, or unsupported pages like account settings and direct messages.',
+          'Once submitted, our server-side route forwards the normalized public link to a configured media provider API. When credentials are active and the post is publicly available, the server receives the genuine media metadata—such as thumbnail, format, duration, and available quality links—and displays a clean preview before streaming your chosen file directly as a browser download.',
+        ],
+        bullets: [
+          'Public links only: Private profiles, Close Friends Stories, and login-gated posts cannot be accessed.',
+          'Honest quality display: Only resolutions genuinely reported by the media provider are shown (Original quality, HD, or Standard quality).',
+          'No password needed: Your Instagram credentials are never requested or stored.',
+        ],
+      },
+      {
+        heading: 'Supported Instagram Content Types',
+        paragraphs: [
+          'Different Instagram formats carry different URL structures and expiration rules. Selecting the matching tab above displays tailored instructions and validates your link before lookup.',
+        ],
+        bullets: [
+          'Reels (/reel/ or /reels/): Short vertical MP4 videos often shared across feeds and Explore.',
+          'Stories (/stories/ or /s/): Active 24-hour Story updates and Highlights from public creator or business accounts.',
+          'Videos (/tv/, /video/, or video /p/): Standard feed videos and longer-form uploads.',
+          'Photos (/p/): Single-image feed posts typically delivered in JPG, PNG, or WebP format.',
+          'Carousel (/p/): Multi-slide posts containing any mix of photos and videos, returned slide by slide.',
+        ],
+      },
+      {
+        heading: 'Why Browser-Based Saving Beats Unverified Apps',
+        paragraphs: [
+          'Many third-party mobile downloader apps request unnecessary storage permissions, intrusive overlays, or Instagram logins that risk account safety. A browser-based utility runs safely inside Chrome, Safari, Edge, or Firefox with strict URL verification and no background installation.',
+          'Before saving any content, always double-check that you have permission from the copyright holder or that you are archiving your own original uploads.',
+        ],
+      },
+      {
+        heading: 'Best Practices for Archiving Your Own Media',
+        paragraphs: [
+          'Creators frequently lose original video files after switching phones, clearing camera rolls, or collaborating with freelance editors. Keeping structured folders by campaign, format, and publish date makes repurposing approved Reels and carousels across YouTube Shorts, LinkedIn, or client portfolios effortless.',
+          'Pair downloaded drafts with our other Instagram utilities—including the Instagram Caption Generator, Hashtag Generator, and Video Aspect Ratio Calculator—to prepare cleaner future posts.',
+        ],
+      },
+    ],
+  },
+  guides: [
+    {
+      id: 'reels',
+      code: 'Guide A',
+      title: 'How to Download Instagram Reels',
+      subtitle: 'Save public vertical Reels in MP4 format without losing clarity.',
+      imagePath: GUIDE_IMAGES.reels,
+      imageAlt: 'Step-by-step visual illustration showing how to copy and save an Instagram Reel link',
+      steps: [
+        'Open Instagram and navigate to the public Reel you own or have permission to save.',
+        'Tap the Share (paper plane) icon or the three-dot menu on the Reel.',
+        'Select "Copy Link" to save the /reel/ URL to your clipboard.',
+        'Return to RajSocialBox and select the "Reels" tab inside the downloader card.',
+        'Click "Paste Link" (or press Ctrl+V / Command+V) to insert the copied URL.',
+        'Click "Download" and wait briefly while the public Reel is verified.',
+        'Preview the returned video player, select an available quality option, and save the MP4 file.',
+      ],
+      androidNote: 'On Android Chrome, saved MP4 Reels appear in your Files app under Downloads and automatically index inside Google Photos or Gallery.',
+      iphoneNote: 'On iPhone Safari, tap Download when prompted, open the blue arrow in the address bar, tap the file, then choose Share → Save Video to add it to Photos.',
+      desktopNote: 'On Windows or macOS, browsers save the MP4 file directly into your default Downloads folder for easy editing or backup.',
+    },
+    {
+      id: 'stories',
+      code: 'Guide B',
+      title: 'How to Download Instagram Stories',
+      subtitle: 'Retrieve active public Stories and Highlights before they expire.',
+      imagePath: GUIDE_IMAGES.stories,
+      imageAlt: 'Visual illustration explaining how to copy and retrieve an active public Instagram Story link',
+      steps: [
+        'Open Instagram and go to a public account with an active Story or saved Highlight.',
+        'Tap the Share arrow or three-dot menu inside the Story viewer.',
+        'Choose "Copy Link" to grab the /stories/ or /s/ URL.',
+        'Switch to the "Stories" tab in the RajSocialBox downloader.',
+        'Paste the Story link into the input field and confirm it has not expired.',
+        'Click "Download" to request the Story media details from the server.',
+        'Review the preview thumbnail and download the supported photo or MP4 clip.',
+      ],
+      androidNote: 'Remember that normal Stories expire after 24 hours; save authorized Story clips early into a dedicated Downloads subfolder.',
+      iphoneNote: 'After downloading via Safari, tap the download icon in the browser toolbar to save images directly to Photos or videos to the Files app.',
+      desktopNote: 'Desktop Instagram displays the full /stories/username/id/ URL right in the address bar, making link copying fast and accurate.',
+    },
+    {
+      id: 'videos',
+      code: 'Guide C',
+      title: 'How to Download Instagram Videos',
+      subtitle: 'Preview and save public feed videos and long-form uploads.',
+      imagePath: GUIDE_IMAGES.videos,
+      imageAlt: 'Visual illustration of saving a public Instagram feed video or IGTV clip in a browser',
+      steps: [
+        'Locate the public Instagram feed video or /tv/ clip you want to back up.',
+        'Tap the three-dot menu near the top right of the post.',
+        'Select "Link" or "Copy Link" to place the post URL on your clipboard.',
+        'Choose the "Videos" tab inside the downloader workspace.',
+        'Paste the copied URL using the Paste Link button.',
+        'Press "Download" to check the video and load metadata such as duration and format.',
+        'Play the preview if needed, choose an available quality, and start the download.',
+      ],
+      androidNote: 'Longer videos can consume significant mobile data; switch to Wi-Fi before saving high-resolution MP4 files.',
+      iphoneNote: 'Ensure you have free iPhone storage under Settings → General → iPhone Storage before saving lengthy clips.',
+      desktopNote: 'Desktop browsers handle large video streams smoothly and let you verify playback in QuickTime, VLC, or Windows Media Player.',
+    },
+    {
+      id: 'photos',
+      code: 'Guide D',
+      title: 'How to Download Instagram Photos',
+      subtitle: 'Save single-image public posts in original available image resolution.',
+      imagePath: GUIDE_IMAGES.photos,
+      imageAlt: 'Visual illustration of downloading a single public Instagram photo post',
+      steps: [
+        'Open the public Instagram photo post you want to save.',
+        'Tap the three dots above the image (or copy the browser address on desktop).',
+        'Tap "Copy Link" to copy the /p/ URL.',
+        'Select the "Photos" tab in the RajSocialBox downloader.',
+        'Paste the photo URL into the input box.',
+        'Click "Download" and wait for the image preview card to appear.',
+        'Confirm the image matches what you expected and click the download button.',
+      ],
+      androidNote: 'Saved photos go straight to your Downloads folder and can be viewed immediately in Gallery apps.',
+      iphoneNote: 'Tap the downloaded photo in Safari’s Downloads drawer, hit Share, and select "Save Image" to place it in Apple Photos.',
+      desktopNote: 'Right-clicking isn’t required—use the dedicated Download button so your file saves with a clean filename and proper extension.',
+    },
+    {
+      id: 'carousel',
+      code: 'Guide E',
+      title: 'How to Download Instagram Carousel Posts',
+      subtitle: 'Browse and save individual slides from multi-photo and mixed video posts.',
+      imagePath: GUIDE_IMAGES.carousel,
+      imageAlt: 'Visual illustration showing individual slide previews from an Instagram Carousel post',
+      steps: [
+        'Open the multi-slide public Instagram Carousel post.',
+        'Tap the three-dot menu and choose "Copy Link" (the URL uses /p/).',
+        'Switch to the "Carousel" tab on RajSocialBox.',
+        'Paste the Carousel link into the URL input box.',
+        'Click "Download" to resolve all public slides inside the post.',
+        'Inspect each slide card individually to verify whether it is a photo or video.',
+        'Click the Download button on the specific slides you want to save.',
+      ],
+      androidNote: 'When saving several slides in a row, tap "Allow" if Chrome asks permission to download multiple files.',
+      iphoneNote: 'Save slides one at a time on Safari to keep the Photos library neatly organized in order.',
+      desktopNote: 'Carousel posts return clean numbered filenames so mixed image and video slides stay easy to sort.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Backing Up Your Own Brand Reels',
+      scenario: 'A small business owner published 15 product Reels last year and lost the original phone clips after upgrading devices.',
+      workflow: 'Copy each public Reel link, resolve it through the Reels tab, preview the MP4, and archive the files in a cloud backup folder organized by product line.',
+      permissionNote: 'Always safe when you own the account and original video footage.',
+    },
+    {
+      title: 'Client Portfolio & Agency Reporting',
+      scenario: 'A social media freelancer needs approved campaign visuals and video snapshots to attach to a client quarterly presentation.',
+      workflow: 'Use the Carousel and Photos tabs to save only the contracted campaign assets for internal slide decks and PDF case studies.',
+      permissionNote: 'Confirm written client permission before reusing campaign assets outside the agreed scope.',
+    },
+    {
+      title: 'Cross-Platform Repurposing With Permission',
+      scenario: 'A creator co-hosts a podcast clip on a partner Instagram page and wants to share the authorized MP4 on YouTube Shorts and LinkedIn.',
+      workflow: 'Request approval from the collaborator, fetch the public video clip, verify aspect ratio with our calculator, and upload with proper credit.',
+      permissionNote: 'Written consent from the collaborating creator is required prior to reposting.',
+    },
+    {
+      title: 'Saving Live Event Stories Before Expiry',
+      scenario: 'An event organizer shares live conference highlights on a public Story and wants a quick archive before the 24-hour window closes.',
+      workflow: 'Copy the active Story link during the event, retrieve it via the Stories tab, and store authorized event clips in the press folder.',
+      permissionNote: 'Respect attendee privacy and only archive event footage you are authorized to publish.',
+    },
+    {
+      title: 'Accessibility & Offline Review for Teams',
+      scenario: 'A content editor traveling with limited internet wants to review their team’s scheduled public tutorials offline.',
+      workflow: 'Save the team’s own published videos to a laptop beforehand so audio, caption timing, and visual framing can be audited offline.',
+      permissionNote: 'Intended strictly for personal, internal, or authorized content review.',
+    },
+  ],
+  mistakes: [
+    {
+      title: 'Invalid URL',
+      cause: 'Extra text, missing "https://", or a link from another website was pasted into the input box.',
+      solution: 'Copy the exact link directly from Instagram’s Copy Link button so it begins with https://www.instagram.com/ or https://instagr.am/.',
+    },
+    {
+      title: 'Video Not Loading',
+      cause: 'The media provider timed out, the post was recently deleted, or your network blocked the CDN preview.',
+      solution: 'Refresh the Instagram post to confirm it is still live, check your internet connection, and retry the request.',
+    },
+    {
+      title: 'Private Account Link',
+      cause: 'Instagram restricts private profiles, Close Friends Stories, and login-gated content from public access.',
+      solution: 'Only public posts can be fetched. Ask the account owner to share the original file directly if the post is private.',
+    },
+    {
+      title: 'Expired Story',
+      cause: 'Standard Instagram Stories disappear automatically 24 hours after posting unless saved to a public Highlight.',
+      solution: 'Verify the Story is still visible on the creator’s public profile or check if it was archived into a Highlight.',
+    },
+    {
+      title: 'Unsupported Content',
+      cause: 'You pasted a link to a profile page, Direct Message thread, Explore feed, or account settings screen.',
+      solution: 'Open the exact post, Reel, Story, or video and copy that item’s individual URL instead.',
+    },
+    {
+      title: 'Download Button Not Responding',
+      cause: 'An active popup blocker, strict browser extension, or missing server API configuration paused the download.',
+      solution: 'Check for an inline notice on the page, disable aggressive ad/download blockers for this tab, and retry.',
+    },
+    {
+      title: 'Slow Internet Connection',
+      cause: 'Large MP4 video files take longer to stream over unstable 3G/4G connections or congested Wi-Fi.',
+      solution: 'Move closer to your Wi-Fi router or pause other large downloads until the file completes.',
+    },
+    {
+      title: 'Unsupported Carousel Format',
+      cause: 'A mixed Carousel contains an interactive sticker, restricted music track, or format the upstream API could not return.',
+      solution: 'Try resolving the post again later or save only the accessible slides displayed in the preview grid.',
+    },
+    {
+      title: 'Insufficient Storage',
+      cause: 'Your smartphone or computer drive has run out of free space to store incoming MP4 or high-resolution JPG files.',
+      solution: 'Clear unused downloads or temporary cache files to free up at least 200 MB before saving video clips.',
+    },
+    {
+      title: 'Browser Download Permission',
+      cause: 'Your browser blocked automatic or multiple file downloads from the site until you grant permission.',
+      solution: 'Look at the address bar download icon and choose "Allow" so saved photos and videos proceed normally.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'What is an Instagram Video Downloader?',
+      answer: 'An Instagram Video Downloader is an online utility that takes a direct link to a supported public Instagram Reel, Story, Video, Photo, or Carousel post and helps you preview and save the accessible media file to your device.',
+    },
+    {
+      question: 'How can I download Instagram Reels online?',
+      answer: 'Copy the public Reel link using Instagram’s Share → Copy Link option, select the Reels tab above, paste the URL into the input field, and click Download. When the server media provider is active, a preview player and MP4 download button will appear.',
+    },
+    {
+      question: 'Can I download Instagram Stories?',
+      answer: 'Yes—when the Story is from a public account and has not yet expired past its 24-hour window (or is saved as a public Highlight), and the server-side media API is configured. Private or Close Friends Stories cannot be downloaded.',
+    },
+    {
+      question: 'How do I download Instagram videos without watermark?',
+      answer: 'Instagram Reels and feed videos downloaded directly from their original public media stream normally do not contain third-party downloader watermarks. Note that any logos or text baked into the video by the creator remain part of the original file.',
+    },
+    {
+      question: 'Can I download Instagram photos in HD?',
+      answer: 'Yes, whenever the configured media source returns a high-resolution image file. Our interface displays only the genuine resolution and quality labels provided by the source and never artificially upscales or mislabels files.',
+    },
+    {
+      question: 'Does it support Instagram Carousel posts?',
+      answer: 'Yes. Switch to the Carousel tab and paste a public multi-slide /p/ link. When resolved by the media provider, each photo or video slide is presented separately so you can preview and save the exact slides you want.',
+    },
+    {
+      question: 'Is this Instagram Video Downloader free to use?',
+      answer: 'Yes. RajSocialBox provides the web interface free of charge with no subscription or account sign-up required. Live downloads depend on the configured server-side media provider.',
+    },
+    {
+      question: 'Do I need to install any software?',
+      answer: 'No. Everything runs inside your modern web browser (Chrome, Safari, Firefox, or Edge) on both mobile phones and desktop computers.',
+    },
+    {
+      question: 'Do I need to log into my Instagram account?',
+      answer: 'No. We never ask for your Instagram username, password, or session cookies. Only public URLs are validated and processed.',
+    },
+    {
+      question: 'Can I download videos from private Instagram accounts?',
+      answer: 'No. Private accounts are protected by Instagram privacy settings. Respect creator privacy and do not attempt to bypass access restrictions.',
+    },
+    {
+      question: 'How do I use this tool on Android?',
+      answer: 'Copy the public link from the Instagram app, open RajSocialBox in Chrome or another Android browser, paste the URL, click Download, and find your saved media inside the Downloads folder.',
+    },
+    {
+      question: 'How do I use this tool on iPhone?',
+      answer: 'Copy the link in Instagram, open this page in Safari, paste the link, and tap Download. Tap the download arrow icon in Safari’s toolbar to open the saved file and use Share → Save Video or Save Image.',
+    },
+    {
+      question: 'Can I use it on Windows and Mac computers?',
+      answer: 'Yes. Paste any supported Instagram post URL into the downloader on Chrome, Edge, Safari, or Firefox, preview the media, and save it straight to your computer’s Downloads folder.',
+    },
+    {
+      question: 'What video format is downloaded?',
+      answer: 'Instagram videos and Reels are typically returned in MP4 format, which plays smoothly across Android, iPhone, Windows, macOS, and video editors. Images are usually delivered as JPG, PNG, or WebP.',
+    },
+    {
+      question: 'What quality options are available?',
+      answer: 'Only the real quality options returned by the configured media source are shown—such as Original quality, HD, or Standard quality. We never display fabricated 4K or 1080p choices when the source does not provide them.',
+    },
+    {
+      question: 'Why is my Instagram video not downloading?',
+      answer: 'Common reasons include a mistyped URL, a private or deleted post, an expired Story, missing server API credentials, rate limiting, or a browser download blocker. Review the Common Mistakes section above for step-by-step fixes.',
+    },
+    {
+      question: 'Why is my Instagram Story link not working?',
+      answer: 'Stories expire automatically after 24 hours, and Close Friends or private Stories cannot be accessed publicly. Make sure you copied a direct link to an active public Story or Highlight.',
+    },
+    {
+      question: 'Are downloaded files stored on your server?',
+      answer: 'No. When live media streaming is enabled, files pass directly from the verified media source to your browser as a download stream without being permanently saved on our server disk.',
+    },
+    {
+      question: 'Is this tool officially affiliated with Instagram?',
+      answer: 'No. RajSocialBox is an independent web utilities platform under the RajToolBox Network and is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.',
+    },
+    {
+      question: 'Is it safe and allowed to download Instagram content?',
+      answer: 'Use this tool responsibly and only for your own content or material you have explicit permission from the copyright owner to save. Always respect copyright laws, creator rights, and Instagram’s Terms of Use.',
+    },
+  ],
+  disclaimerParagraphs: [
+    'RajSocialBox is an independent third-party utility platform and is not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc. "Instagram" and related logos and trademarks belong strictly to their respective owners.',
+    'This tool is intended exclusively for downloading your own original uploads or publicly accessible content for which you hold explicit permission from the copyright owner. Users remain solely responsible for complying with applicable copyright laws, intellectual property rights, and Instagram’s Terms of Use.',
+    'Private profiles, login-restricted posts, and expired Stories are not supported. RajSocialBox does not bypass platform authentication or store downloaded user media on its servers.',
+  ],
+};

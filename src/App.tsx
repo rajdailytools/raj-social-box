@@ -14,6 +14,7 @@ import { GuideDetailPage } from './pages/GuideDetailPage';
 import { AboutFounderPage } from './pages/AboutFounderPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
+import { InstagramVideoDownloaderPage } from './pages/InstagramVideoDownloaderPage';
 import {
   AboutPage,
   ContactPage,
@@ -52,8 +53,11 @@ export default function App() {
               {/* Personal Saved Tools Route */}
               <Route path="/saved" element={<SavedToolsPage />} />
 
-              {/* All 34 Published Direct Tool Routes */}
-              {TOOLS.map((tool) => (
+              {/* Dedicated Instagram Video Downloader Route */}
+              <Route path="/instagram-video-downloader" element={<InstagramVideoDownloaderPage />} />
+
+              {/* All Published Direct Tool Routes */}
+              {TOOLS.filter((tool) => tool.slug !== 'instagram-video-downloader').map((tool) => (
                 <Route
                   key={tool.slug}
                   path={`/${tool.slug}`}
