@@ -10,12 +10,14 @@ export type IgErrorCode =
   | 'UNSUPPORTED_LINK'
   | 'INSTAGRAM_UNAVAILABLE'
   | 'RATE_LIMITED'
+  | 'QUOTA_EXCEEDED'
   | 'PROVIDER_NOT_CONFIGURED'
+  | 'BACKEND_UNREACHABLE'
   | 'UPSTREAM_ERROR'
   | 'UPSTREAM_TIMEOUT';
 
 export interface MediaQualityOption {
-  label: 'Original quality' | 'HD' | 'Standard quality';
+  label: string;
   url: string;
   format: string;
   width?: number;
@@ -73,6 +75,7 @@ export interface ResolveMediaError {
 
 export interface ProviderStatusResponse {
   configured: boolean;
+  provider?: 'saveapi' | 'custom' | null;
   missingEnvVars: string[];
 }
 
@@ -429,9 +432,17 @@ export const IG_ERROR_GUIDANCE: Record<IgErrorCode, ErrorGuidance> = {
     title: 'Rate Limit Reached',
     tip: 'Too many requests were made in a short time. Pause for 60 seconds before trying again.',
   },
+  QUOTA_EXCEEDED: {
+    title: 'API Quota Exhausted',
+    tip: 'The server SaveAPI account has run out of credits for now. Top up credits in the SaveAPI dashboard to resume live media downloads.',
+  },
   PROVIDER_NOT_CONFIGURED: {
     title: 'Media API Not Configured',
-    tip: 'URL validation and share-link resolution work live right now. To enable actual media preview and file downloads, configure the server environment variables below.',
+    tip: 'URL validation and share-link resolution work live right now. To enable actual media preview and MP4/image downloads, set SAVEAPI_KEY on the server.',
+  },
+  BACKEND_UNREACHABLE: {
+    title: 'Backend API Endpoint Unavailable',
+    tip: 'The frontend could not reach a running JSON backend at /api/instagram/resolve. If this site is hosted statically without the Node/Express server or serverless /api/instagram/ functions deployed, redeploy with the /api/instagram/ routes enabled.',
   },
   UPSTREAM_ERROR: {
     title: 'Media Processing Failed',

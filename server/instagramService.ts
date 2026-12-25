@@ -14,12 +14,13 @@ export type IgErrorCode =
   | 'UNSUPPORTED_LINK'
   | 'INSTAGRAM_UNAVAILABLE'
   | 'RATE_LIMITED'
+  | 'QUOTA_EXCEEDED'
   | 'PROVIDER_NOT_CONFIGURED'
   | 'UPSTREAM_ERROR'
   | 'UPSTREAM_TIMEOUT';
 
 export interface MediaQualityOption {
-  label: 'Original quality' | 'HD' | 'Standard quality';
+  label: string;
   url: string;
   format: string;
   width?: number;
@@ -129,6 +130,7 @@ const TRACKING_QUERY_PARAMS = new Set([
   'img_index',
 ]);
 
+const SAVEAPI_DOWNLOAD_ENDPOINT = 'https://api.saveapi.org/v1/download';
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const MAX_RESOLVE_PER_WINDOW = 20;
 const MAX_DOWNLOAD_PER_WINDOW = 20;
@@ -200,23 +202,42 @@ export function checkDownloadRateLimit(ip: string): boolean {
   return checkRateLimit(`download:${ip}`, MAX_DOWNLOAD_PER_WINDOW);
 }
 
+export type MediaProviderKind = 'saveapi' | 'custom' | null;
+
 export function getProviderStatus(): {
   configured: boolean;
+  provider: MediaProviderKind;
   missingEnvVars: string[];
   allowedExtraHosts: number;
 } {
-  const missingEnvVars: string[] = [];
-  if (!process.env.INSTAGRAM_MEDIA_API_URL?.trim()) {
-    missingEnvVars.push('INSTAGRAM_MEDIA_API_URL');
-  }
-  if (!process.env.INSTAGRAM_MEDIA_API_KEY?.trim()) {
-    missingEnvVars.push('INSTAGRAM_MEDIA_API_KEY');
+  const extraHosts = parseExtraAllowedHosts(process.env.INSTAGRAM_ALLOWED_CDN_HOSTS);
+  const saveApiKey = process.env.SAVEAPI_KEY?.trim();
+
+  if (saveApiKey) {
+    return {
+      configured: true,
+      provider: 'saveapi',
+      missingEnvVars: [],
+      allowedExtraHosts: extraHosts.length,
+    };
   }
 
-  const extraHosts = parseExtraAllowedHosts(process.env.INSTAGRAM_ALLOWED_CDN_HOSTS);
+  const customUrl = process.env.INSTAGRAM_MEDIA_API_URL?.trim();
+  const customKey = process.env.INSTAGRAM_MEDIA_API_KEY?.trim();
+
+  if (customUrl && customKey) {
+    return {
+      configured: true,
+      provider: 'custom',
+      missingEnvVars: [],
+      allowedExtraHosts: extraHosts.length,
+    };
+  }
+
   return {
-    configured: missingEnvVars.length === 0,
-    missingEnvVars,
+    configured: false,
+    provider: null,
+    missingEnvVars: ['SAVEAPI_KEY'],
     allowedExtraHosts: extraHosts.length,
   };
 }
@@ -975,12 +996,273 @@ function extractItemsFromProviderPayload(
   };
 }
 
+export function extractSaveApiMediaItems(
+  payload: Record<string, unknown>,
+  detectedType: IgDetectedType
+): {
+  items: NormalizedMediaItem[];
+  title?: string;
+  authorHandle?: string;
+  thumbnailUrl?: string;
+  isAlbum: boolean;
+} {
+  const meta =
+    payload.meta && typeof payload.meta === 'object' && !Array.isArray(payload.meta)
+      ? (payload.meta as Record<string, unknown>)
+      : {};
+
+  const rawTitle =
+    typeof meta.title === 'string' && meta.title.trim()
+      ? meta.title.trim()
+      : typeof meta.text === 'string' && meta.text.trim()
+        ? meta.text.trim().slice(0, 140)
+        : undefined;
+
+  const rawAuthor =
+    typeof meta.username === 'string' && meta.username.trim()
+      ? meta.username.trim()
+      : typeof meta.author === 'string' && meta.author.trim()
+        ? meta.author.trim()
+        : undefined;
+
+  const rawRootThumb =
+    typeof meta.thumbnail === 'string' && isSafeMediaDownloadUrl(meta.thumbnail).ok
+      ? meta.thumbnail
+      : undefined;
+
+  const rawDuration = asPositiveNumber(meta.duration);
+  const rawMedias = Array.isArray(payload.medias)
+    ? (payload.medias.filter((x) => x && typeof x === 'object' && !Array.isArray(x)) as Record<
+        string,
+        unknown
+      >[])
+    : [];
+
+  const items: NormalizedMediaItem[] = [];
+
+  rawMedias.forEach((entry, idx) => {
+    const rawUrl = typeof entry.url === 'string' ? entry.url.trim() : '';
+    if (!rawUrl || !isSafeMediaDownloadUrl(rawUrl).ok) return;
+
+    const rawEntryType = typeof entry.type === 'string' ? entry.type.trim().toLowerCase() : '';
+    if (rawEntryType === 'audio') return;
+
+    const isVideo =
+      rawEntryType === 'video' ||
+      rawEntryType.includes('reel') ||
+      (rawEntryType === '' && (detectedType === 'reel' || detectedType === 'video'));
+    const type: 'video' | 'photo' = isVideo ? 'video' : 'photo';
+
+    const rawExt = typeof entry.ext === 'string' ? entry.ext.trim().toUpperCase() : '';
+    const format = rawExt || inferFormatFromUrl(rawUrl, type);
+
+    const rawQuality =
+      typeof entry.quality === 'string' && entry.quality.trim()
+        ? entry.quality.trim()
+        : 'Original quality';
+
+    const width = asPositiveNumber(entry.width);
+    const height = asPositiveNumber(entry.height);
+    const sizeMb = asPositiveNumber(entry.size_mb);
+    const fileSizeBytes = sizeMb ? Math.round(sizeMb * 1024 * 1024) : undefined;
+
+    const qualityOption: MediaQualityOption = {
+      label: rawQuality,
+      url: rawUrl,
+      format,
+      width,
+      height,
+      fileSizeBytes,
+    };
+
+    items.push({
+      id: `saveapi-${idx + 1}`,
+      type,
+      thumbnailUrl: rawRootThumb,
+      previewUrl: rawUrl,
+      durationSeconds: rawDuration,
+      format,
+      width,
+      height,
+      fileSizeBytes,
+      qualities: [qualityOption],
+      caption: typeof meta.text === 'string' && meta.text.trim() ? meta.text.trim() : undefined,
+    });
+  });
+
+  const payloadType = typeof payload.type === 'string' ? payload.type.trim().toLowerCase() : '';
+
+  return {
+    items,
+    title: rawTitle,
+    authorHandle: rawAuthor,
+    thumbnailUrl: rawRootThumb,
+    isAlbum: payloadType === 'album' || items.length > 1,
+  };
+}
+
+export function mapSaveApiError(
+  httpStatus: number,
+  payload: Record<string, unknown> | null,
+  detectedType: IgDetectedType,
+  retryAfterHeader?: string | null
+): {
+  code: IgErrorCode;
+  status: number;
+  message: string;
+} {
+  const errObj =
+    payload && payload.error && typeof payload.error === 'object' && !Array.isArray(payload.error)
+      ? (payload.error as Record<string, unknown>)
+      : null;
+
+  const errorCode =
+    errObj && typeof errObj.code === 'string' ? errObj.code.trim().toUpperCase() : '';
+
+  switch (errorCode) {
+    case 'INVALID_URL':
+      return {
+        code: 'INVALID_URL',
+        status: 400,
+        message: 'The submitted Instagram URL was rejected as invalid. Please copy the link again.',
+      };
+    case 'UNSUPPORTED_PLATFORM':
+    case 'PLATFORM_NOT_ALLOWED':
+    case 'INVALID_FORMAT':
+      return {
+        code: 'UNSUPPORTED_LINK',
+        status: 400,
+        message: 'This Instagram link format is not supported by the media provider.',
+      };
+    case 'MISSING_API_KEY':
+    case 'INVALID_API_KEY':
+    case 'KEY_REVOKED':
+    case 'KEY_EXPIRED':
+    case 'ACCOUNT_SUSPENDED':
+    case 'IP_NOT_ALLOWED':
+      return {
+        code: 'UPSTREAM_ERROR',
+        status: 502,
+        message:
+          'SaveAPI authentication failed. Check that SAVEAPI_KEY is valid, active, and properly configured on the server.',
+      };
+    case 'PRIVATE_CONTENT':
+      return {
+        code: 'PRIVATE_ACCOUNT',
+        status: 403,
+        message: 'This Instagram account or post is private and cannot be downloaded.',
+      };
+    case 'MEDIA_NOT_FOUND':
+      return {
+        code: detectedType === 'story' ? 'EXPIRED_STORY' : 'CONTENT_DELETED',
+        status: 404,
+        message:
+          detectedType === 'story'
+            ? 'This Instagram Story could not be found or has already expired (Stories expire after 24 hours).'
+            : 'No downloadable public media was found for this Instagram link. It may be deleted or unavailable.',
+      };
+    case 'LINK_EXPIRED':
+      return {
+        code: detectedType === 'story' ? 'EXPIRED_STORY' : 'CONTENT_DELETED',
+        status: 410,
+        message:
+          detectedType === 'story'
+            ? 'This Instagram Story link has expired.'
+            : 'This Instagram link has expired or is no longer available.',
+      };
+    case 'RATE_LIMITED': {
+      const waitHint =
+        retryAfterHeader && /^\d+$/.test(retryAfterHeader.trim())
+          ? ` Please wait ${retryAfterHeader.trim()} seconds and try again.`
+          : ' Please wait a minute and try again.';
+      return {
+        code: 'RATE_LIMITED',
+        status: 429,
+        message: `SaveAPI rate limit reached.${waitHint}`,
+      };
+    }
+    case 'QUOTA_EXCEEDED':
+      return {
+        code: 'QUOTA_EXCEEDED',
+        status: 429,
+        message:
+          'The SaveAPI credit quota has been exhausted. Top up credits or upgrade your SaveAPI plan to resume downloads.',
+      };
+    case 'UPSTREAM_TIMEOUT':
+      return {
+        code: 'UPSTREAM_TIMEOUT',
+        status: 504,
+        message: 'SaveAPI timed out while fetching this Instagram media. Please try again shortly.',
+      };
+    case 'UPSTREAM_ERROR':
+    case 'INTERNAL_ERROR':
+      return {
+        code: 'INSTAGRAM_UNAVAILABLE',
+        status: 502,
+        message: 'SaveAPI encountered a temporary upstream error. Please try again in a moment.',
+      };
+  }
+
+  // Fallback mapping by HTTP status when SaveAPI error code is absent
+  if (httpStatus === 401 || httpStatus === 403) {
+    return {
+      code: 'UPSTREAM_ERROR',
+      status: 502,
+      message: 'SaveAPI rejected the request. Verify SAVEAPI_KEY on the server.',
+    };
+  }
+  if (httpStatus === 404) {
+    return {
+      code: detectedType === 'story' ? 'EXPIRED_STORY' : 'CONTENT_DELETED',
+      status: 404,
+      message:
+        detectedType === 'story'
+          ? 'This Instagram Story could not be found or has expired.'
+          : 'This Instagram post appears to be deleted or unavailable.',
+    };
+  }
+  if (httpStatus === 410) {
+    return {
+      code: detectedType === 'story' ? 'EXPIRED_STORY' : 'CONTENT_DELETED',
+      status: 410,
+      message: 'This Instagram link has expired or is no longer accessible.',
+    };
+  }
+  if (httpStatus === 429) {
+    return {
+      code: 'RATE_LIMITED',
+      status: 429,
+      message: 'SaveAPI rate limit or quota was reached. Please try again shortly.',
+    };
+  }
+  if (httpStatus >= 500) {
+    return {
+      code: 'INSTAGRAM_UNAVAILABLE',
+      status: 502,
+      message: 'SaveAPI or Instagram is temporarily unavailable. Please try again shortly.',
+    };
+  }
+
+  return {
+    code: 'UPSTREAM_ERROR',
+    status: 502,
+    message: 'SaveAPI could not process this Instagram link right now.',
+  };
+}
+
 function classifyProviderErrorText(rawText: string, detectedType: IgDetectedType): {
   code: IgErrorCode;
   status: number;
   message: string;
 } {
   const lower = rawText.toLowerCase();
+  if (lower.includes('quota') || lower.includes('credit')) {
+    return {
+      code: 'QUOTA_EXCEEDED',
+      status: 429,
+      message: 'The media processing API credit quota has been exhausted.',
+    };
+  }
   if (lower.includes('private')) {
     return {
       code: 'PRIVATE_ACCOUNT',
@@ -1087,7 +1369,116 @@ export async function resolveInstagramMedia(
     };
   }
 
-  // Step 3: Call configured media provider API with the final validated canonical URL
+  // Step 3A: Primary provider — SaveAPI.org (server-side SAVEAPI_KEY only)
+  if (status.provider === 'saveapi') {
+    const saveApiKey = process.env.SAVEAPI_KEY!.trim();
+    const saveApiUrl = new URL(SAVEAPI_DOWNLOAD_ENDPOINT);
+    saveApiUrl.searchParams.set('url', effectiveParsed.normalizedUrl);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+
+    try {
+      const upstream = await fetch(saveApiUrl.toString(), {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${saveApiKey}`,
+        },
+        signal: controller.signal,
+      });
+
+      const retryAfter = upstream.headers.get('retry-after');
+      const rawText = await upstream.text().catch(() => '');
+      let payload: Record<string, unknown> | null = null;
+      if (rawText) {
+        try {
+          const parsed = JSON.parse(rawText) as unknown;
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            payload = parsed as Record<string, unknown>;
+          }
+        } catch {
+          payload = null;
+        }
+      }
+
+      if (!upstream.ok || !payload || payload.success === false) {
+        const mapped = mapSaveApiError(
+          upstream.status,
+          payload,
+          effectiveParsed.detectedType,
+          retryAfter
+        );
+        return {
+          ok: false,
+          status: mapped.status,
+          code: mapped.code,
+          message: mapped.message,
+          resolution,
+        };
+      }
+
+      const normalized = extractSaveApiMediaItems(payload, effectiveParsed.detectedType);
+      if (normalized.items.length === 0) {
+        return {
+          ok: false,
+          status: 404,
+          code: effectiveParsed.detectedType === 'story' ? 'EXPIRED_STORY' : 'CONTENT_DELETED',
+          message:
+            effectiveParsed.detectedType === 'story'
+              ? 'No active downloadable media was returned for this Story. It may have expired or belong to a private account.'
+              : 'SaveAPI returned no downloadable public photo or video files for this link.',
+          resolution,
+        };
+      }
+
+      const finalMediaType: ResolveMediaSuccess['mediaType'] = normalized.isAlbum
+        ? 'carousel'
+        : effectiveParsed.detectedType === 'reel'
+          ? 'reel'
+          : effectiveParsed.detectedType === 'story'
+            ? 'story'
+            : normalized.items[0].type === 'video'
+              ? 'video'
+              : 'photo';
+
+      return {
+        ok: true,
+        sourceUrl: effectiveParsed.normalizedUrl,
+        mediaType: finalMediaType,
+        title: normalized.title,
+        authorHandle: normalized.authorHandle,
+        thumbnailUrl: normalized.thumbnailUrl,
+        items: normalized.items,
+        providerName: 'SaveAPI',
+        resolution: {
+          ...resolution,
+          detectedContentType: finalMediaType,
+        },
+      };
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return {
+          ok: false,
+          status: 504,
+          code: 'UPSTREAM_TIMEOUT',
+          message: 'SaveAPI timed out while processing this Instagram link. Please try again.',
+          resolution,
+        };
+      }
+      return {
+        ok: false,
+        status: 502,
+        code: 'UPSTREAM_ERROR',
+        message: 'Unable to reach SaveAPI right now. Please try again later.',
+        resolution,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Step 3B: Optional fallback custom media provider API
   const apiUrlRaw = process.env.INSTAGRAM_MEDIA_API_URL!.trim();
   const apiKey = process.env.INSTAGRAM_MEDIA_API_KEY!.trim();
   const apiHost = process.env.INSTAGRAM_MEDIA_API_HOST?.trim();

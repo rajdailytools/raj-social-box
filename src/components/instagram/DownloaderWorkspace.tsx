@@ -367,7 +367,11 @@ export const DownloaderWorkspace: React.FC = () => {
   useEffect(() => {
     let active = true;
     fetch('/api/instagram/status', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return null;
+        return (await res.json()) as ProviderStatusResponse;
+      })
       .then((data: ProviderStatusResponse | null) => {
         if (active && data && typeof data.configured === 'boolean') {
           setProviderStatus(data);
@@ -522,6 +526,19 @@ export const DownloaderWorkspace: React.FC = () => {
         }),
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setApiError({
+          ok: false,
+          status: response.status,
+          code: 'BACKEND_UNREACHABLE',
+          message: `Expected a JSON API response from /api/instagram/resolve, but received HTTP ${response.status} (${contentType || 'non-JSON response'}). Make sure the Express backend or serverless /api/instagram/ functions are deployed on this host.`,
+        });
+        setStatusMessage(null);
+        setStage('idle');
+        return;
+      }
+
       const payload = (await response.json()) as ResolveMediaSuccess | ResolveMediaError;
 
       if (payload.resolution) {
@@ -558,8 +575,9 @@ export const DownloaderWorkspace: React.FC = () => {
     } catch {
       setApiError({
         ok: false,
-        code: 'UPSTREAM_ERROR',
-        message: 'Network error while reaching the server. Please check your connection and try again.',
+        code: 'BACKEND_UNREACHABLE',
+        message:
+          'Could not reach the backend endpoint (/api/instagram/resolve). This usually happens when the app is served statically without the backend server or /api/instagram/ functions deployed, or if your connection dropped.',
       });
       setStatusMessage(null);
       setStage('idle');
@@ -865,20 +883,20 @@ export const DownloaderWorkspace: React.FC = () => {
                 {apiError.code === 'PROVIDER_NOT_CONFIGURED' && (
                   <div className="pt-2 space-y-2">
                     <p className="text-xs font-semibold text-[#0F172A] dark:text-white">
-                      Required server-side environment variables for live media previews and downloads:
+                      Primary server-side environment variable for live SaveAPI media downloads:
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                      <div className="rounded-lg bg-white/80 dark:bg-[#05070D] border border-amber-200 dark:border-[#FF6B00]/30 px-3 py-2 text-[#0F172A] dark:text-[#FFD6B0]">
-                        INSTAGRAM_MEDIA_API_URL
-                      </div>
-                      <div className="rounded-lg bg-white/80 dark:bg-[#05070D] border border-amber-200 dark:border-[#FF6B00]/30 px-3 py-2 text-[#0F172A] dark:text-[#FFD6B0]">
-                        INSTAGRAM_MEDIA_API_KEY
+                      <div className="sm:col-span-2 rounded-lg bg-white/80 dark:bg-[#05070D] border border-amber-300 dark:border-[#FF6B00]/45 px-3 py-2 text-[#0F172A] dark:text-[#FFD6B0] font-semibold">
+                        SAVEAPI_KEY (primary)
                       </div>
                       <div className="rounded-lg bg-white/80 dark:bg-[#05070D] border border-slate-200 dark:border-white/10 px-3 py-2 text-[#4B5B73] dark:text-[#AAB4C5]">
-                        INSTAGRAM_MEDIA_API_HOST (optional)
+                        INSTAGRAM_MEDIA_API_URL (optional fallback)
                       </div>
                       <div className="rounded-lg bg-white/80 dark:bg-[#05070D] border border-slate-200 dark:border-white/10 px-3 py-2 text-[#4B5B73] dark:text-[#AAB4C5]">
-                        INSTAGRAM_ALLOWED_CDN_HOSTS (optional)
+                        INSTAGRAM_MEDIA_API_KEY (optional fallback)
+                      </div>
+                      <div className="sm:col-span-2 rounded-lg bg-white/80 dark:bg-[#05070D] border border-slate-200 dark:border-white/10 px-3 py-2 text-[#4B5B73] dark:text-[#AAB4C5]">
+                        INSTAGRAM_ALLOWED_CDN_HOSTS (optional extra CDN hosts)
                       </div>
                     </div>
                   </div>
@@ -894,9 +912,8 @@ export const DownloaderWorkspace: React.FC = () => {
             <Info className="w-4 h-4 text-[#FF6B00] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               <strong className="text-[#0F172A] dark:text-white">Share link resolution is live.</strong>{' '}
-              To enable actual media previews and file downloads, configure{' '}
-              <code className="font-mono text-[#0F172A] dark:text-[#FFD6B0]">INSTAGRAM_MEDIA_API_URL</code> and{' '}
-              <code className="font-mono text-[#0F172A] dark:text-[#FFD6B0]">INSTAGRAM_MEDIA_API_KEY</code> on the server.
+              To enable actual media previews and MP4 downloads via SaveAPI.org, set{' '}
+              <code className="font-mono text-[#0F172A] dark:text-[#FFD6B0]">SAVEAPI_KEY</code> on the server.
             </p>
           </div>
         )}
