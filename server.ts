@@ -41,9 +41,10 @@ async function startServer() {
     });
   });
 
-  // Resolve a public Instagram link through the configured server-side media provider
+  // Resolve a public Instagram link (including /share/ redirects) through the configured media provider
   app.post('/api/instagram/resolve', async (req, res) => {
     const clientIp = getClientIp(req);
+    res.setHeader('Cache-Control', 'no-store');
     if (!checkResolveRateLimit(clientIp)) {
       res.status(429).json({
         ok: false,
@@ -54,9 +55,9 @@ async function startServer() {
     }
 
     const rawUrl = typeof req.body?.url === 'string' ? req.body.url : '';
-    const result = await resolveInstagramMedia(rawUrl);
+    const resolveOnly = req.body?.resolveOnly === true;
+    const result = await resolveInstagramMedia(rawUrl, { resolveOnly });
 
-    res.setHeader('Cache-Control', 'no-store');
     if (!result.ok) {
       res.status(result.status).json(result);
       return;
