@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { SITE_CONFIG } from '../data/categories';
-import { FOUNDER_INFO, PARENT_NETWORK } from '../data/network';
+import { FOUNDER_INFO } from '../data/network';
 
 interface SeoHeadProps {
   title: string;
@@ -103,8 +103,8 @@ export function buildPersonSchema() {
     },
     worksFor: {
       '@type': 'Organization',
-      name: PARENT_NETWORK.name,
-      url: PARENT_NETWORK.url,
+      name: SITE_CONFIG.brandName,
+      url: `${SITE_CONFIG.domain}/`,
     },
     knowsAbout: [
       'Website Development',
@@ -146,11 +146,6 @@ export function buildOrganizationSchema() {
       '@type': 'Person',
       name: FOUNDER_INFO.name,
       url: `${SITE_CONFIG.domain}/about-founder`,
-    },
-    parentOrganization: {
-      '@type': 'Organization',
-      name: PARENT_NETWORK.name,
-      url: PARENT_NETWORK.url,
     },
     description: SITE_CONFIG.description,
   };

@@ -46,7 +46,6 @@ import { NameGenWorkspace } from '../components/instagram/NameGenWorkspace';
 import { IgFaqSection } from '../components/instagram/IgFaqSection';
 import { ShareToolBar } from '../components/instagram/ShareToolBar';
 import { ToolCard } from '../components/ToolCard';
-import { AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 const TOOL_SLUG = 'instagram-name-username-generator';
 const CANONICAL_PATH = '/instagram-name-username-generator';
@@ -627,9 +626,6 @@ export const InstagramNameUsernameGeneratorPage: React.FC = () => {
         shareTitle={SEO_TITLE}
         description={ui.shareDesc}
       />
-
-      {/* Existing Adsterra Native Banner */}
-      <AdsterraNativeBanner />
 
       {/* Related Published Instagram Tools + Clearly Marked Planned Tools */}
       <section aria-labelledby="related-ig-tools-heading" className="space-y-5">

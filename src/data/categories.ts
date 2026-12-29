@@ -33,17 +33,14 @@ export interface CategoryDefinition {
 export const SITE_CONFIG = {
   brandName: 'RajSocialBox',
   domain: 'https://rajsocialbox.online',
-  parentWebsite: 'https://www.rajtoolbox.com/',
   tagline: 'Create Better. Manage Smarter. Grow Digitally.',
   positioning: 'Social Media Tools & Digital Productivity Platform',
   description:
-    'Free online social media tools, creator productivity utilities, digital marketing calculators, and practical guides—part of the RajToolBox Network.',
+    'Free online social media tools, creator productivity utilities, digital marketing calculators, and practical guides on RajSocialBox.',
   founder: 'Raj Singh Sengar',
   founderEducation: 'B.Sc. Physics',
   founderPhoto: '/assets/aistudio/1798105788942_f4e31304.jpg',
-  network: 'RajToolBox Network',
   email: 'rajdailytools@gmail.com',
-  networkEmail: 'rajdailytools@gmail.com',
   heroImage: '/src/assets/images/hero_midnight_smartphone_1797752394420.jpg',
   heroImageAlt:
     'Futuristic 3D smartphone with glowing red and cyan neon energy rings, floating social media icons, and rising engagement bar chart',

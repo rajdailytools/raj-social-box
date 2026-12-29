@@ -36,7 +36,6 @@ import { DownloaderWorkspace } from '../components/instagram/DownloaderWorkspace
 import { ShareToolBar } from '../components/instagram/ShareToolBar';
 import { IgFaqSection } from '../components/instagram/IgFaqSection';
 import { ToolCard } from '../components/ToolCard';
-import { AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 const TOOL_SLUG = 'instagram-video-downloader';
 const CANONICAL_PATH = '/instagram-video-downloader';
@@ -630,9 +629,6 @@ export const InstagramVideoDownloaderPage: React.FC = () => {
 
       {/* Share This Tool */}
       <ShareToolBar canonicalUrl={CANONICAL_URL} shareTitle={SEO_TITLE} />
-
-      {/* Existing Adsterra Native Banner */}
-      <AdsterraNativeBanner />
 
       {/* Related Instagram Tools */}
       {relatedTools.length > 0 && (

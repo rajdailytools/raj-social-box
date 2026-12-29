@@ -6,7 +6,6 @@ import { CategoryOrbVisual } from '../components/CategoryOrbVisual';
 import { CategoryCardGrid } from '../components/CategoryCardGrid';
 import { ToolExplorer } from '../components/ToolExplorer';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
-import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 import { NotFoundPage } from './NotFoundPage';
 
 export const CategoryDetailPage: React.FC = () => {
@@ -70,16 +69,8 @@ export const CategoryDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile-only 320x50 Banner below category intro */}
-        <div className="md:hidden -mx-4 sm:mx-0">
-          <AdsterraBanner key={`${category.slug}-320x50`} unit="320x50" viewport="mobile" />
-        </div>
-
         {/* Category-level search & combined filters locked to this category */}
         <ToolExplorer fixedCategory={category.slug} />
-
-        {/* Native Banner below category tool listing */}
-        <AdsterraNativeBanner key={`${category.slug}-native`} />
 
         {/* Related Categories using matching Circular Category Card Grid */}
         <section className="pt-10 border-t border-slate-200/70 dark:border-[#1E2E4A]/70 space-y-5">

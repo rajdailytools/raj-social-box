@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ExternalLink, Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { GlobalSearchModal } from './GlobalSearchModal';
 import { useAppContext } from '../context/AppContext';
 import { CATEGORIES } from '../data/categories';
-import { PARENT_NETWORK } from '../data/network';
 
 export const Header: React.FC = () => {
   const { theme, toggleTheme, setSearchOpen, bookmarks } = useAppContext();
@@ -205,21 +204,6 @@ export const Header: React.FC = () => {
                   </Link>
                 ))}
               </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-2">
-              <p className="px-2 text-xs font-extrabold uppercase tracking-widest text-[#FF1744] dark:text-[#FF6B00]">
-                {PARENT_NETWORK.name}
-              </p>
-              <a
-                href={PARENT_NETWORK.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1220] border border-slate-200 dark:border-[#00E5FF]/25 text-xs font-bold text-[#0F172A] dark:text-white hover:border-[#00E5FF] transition-colors"
-              >
-                <span>Visit RajToolBox.com (26 Platforms)</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
-              </a>
             </div>
           </aside>
         </div>

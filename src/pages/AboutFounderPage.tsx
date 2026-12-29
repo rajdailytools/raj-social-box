@@ -3,18 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   Atom,
   Code2,
-  ExternalLink,
   GraduationCap,
   Mail,
-  Network,
   Search,
   Share2,
   Sparkles,
   Target,
   Wrench,
 } from 'lucide-react';
-import { FOUNDER_INFO, FOUNDER_INTERESTS, PARENT_NETWORK } from '../data/network';
-import { NetworkDirectory } from '../components/NetworkDirectory';
+import { FOUNDER_INFO, FOUNDER_INTERESTS } from '../data/network';
 import {
   SeoHead,
   buildBreadcrumbSchema,
@@ -31,15 +28,14 @@ const INTEREST_ICON_MAP: Record<string, React.ComponentType<{ className?: string
   Atom,
   Search,
   GraduationCap,
-  Network,
 };
 
 export const AboutFounderPage: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="Raj Singh Sengar – Founder of RajToolBox Network | B.Sc. Physics"
-        description="Meet Raj Singh Sengar (B.Sc. Physics), Founder of RajToolBox Network—creator of 26 specialized online tool platforms including RajSocialBox."
+        title="Raj Singh Sengar – Founder of RajSocialBox | B.Sc. Physics"
+        description="Meet Raj Singh Sengar (B.Sc. Physics), Founder of RajSocialBox—an independent platform offering free browser-based social media tools and creator guides."
         canonicalPath="/about-founder"
         ogType="profile"
         ogImage={FOUNDER_INFO.photo}
@@ -88,10 +84,10 @@ export const AboutFounderPage: React.FC = () => {
 
             <div className="md:col-span-8 space-y-4 text-center md:text-left">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0088AA] dark:text-[#00E5FF]">
-                {FOUNDER_INFO.education} · {PARENT_NETWORK.name}
+                {FOUNDER_INFO.education} · RajSocialBox
               </p>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight">
-                Raj Singh Sengar – Founder of RajToolBox Network
+                Raj Singh Sengar – Founder of RajSocialBox
               </h1>
               <p className="text-sm sm:text-base text-slate-600 dark:text-[#AAB4C5] leading-relaxed">
                 {FOUNDER_INFO.shortBio}
@@ -104,15 +100,12 @@ export const AboutFounderPage: React.FC = () => {
                   <Mail className="w-4 h-4" />
                   <span>{FOUNDER_INFO.email}</span>
                 </a>
-                <a
-                  href={PARENT_NETWORK.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/contact"
                   className="rsb-glass text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white px-5 py-2.5 rounded-xl hover:border-[#00E5FF] inline-flex items-center gap-2 transition-colors"
                 >
-                  <span>Visit RajToolBox.com</span>
-                  <ExternalLink className="w-4 h-4 text-[#00E5FF]" />
-                </a>
+                  <span>Contact Page</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -205,48 +198,6 @@ export const AboutFounderPage: React.FC = () => {
           </div>
         </section>
 
-        {/* RajToolBox Network Overview */}
-        <section className="rsb-glass rounded-[28px] p-6 sm:p-9 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#0088AA] dark:text-[#00E5FF]">
-                Parent Ecosystem
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-                RajToolBox Network
-              </h2>
-            </div>
-            <a
-              href={PARENT_NETWORK.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="brand-gradient-bg rsb-btn-glow text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl inline-flex items-center gap-2 self-start sm:self-auto"
-            >
-              <span>Visit Main Network</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-          <p className="text-sm sm:text-base font-semibold text-[#FF1744] dark:text-[#FF6B00]">
-            {PARENT_NETWORK.subtitle}
-          </p>
-          <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-            {PARENT_NETWORK.description}
-          </p>
-        </section>
-
-        {/* 26 Specialized Digital Platforms */}
-        <section className="space-y-5">
-          <div className="space-y-2">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#FF6B00]">
-              Connected Portfolio
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-              26 Specialized Digital Platforms
-            </h2>
-          </div>
-          <NetworkDirectory id="founder-network-platforms" showHeader={false} compact />
-        </section>
-
         {/* Vision and Mission */}
         <section className="rsb-glass rounded-[28px] p-6 sm:p-9 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
@@ -280,8 +231,8 @@ export const AboutFounderPage: React.FC = () => {
             Contact Raj Singh Sengar
           </h2>
           <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
-            For feedback, tool suggestions, bug reports, or questions regarding RajSocialBox or any
-            platform in the RajToolBox Network, reach out directly by email or use the contact page.
+            For feedback, tool suggestions, bug reports, or questions regarding RajSocialBox, reach
+            out directly by email or use the contact page.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a

@@ -377,7 +377,7 @@ export const enTranslation: IgDownloaderTranslation = {
     },
     {
       question: 'Is this tool officially affiliated with Instagram?',
-      answer: 'No. RajSocialBox is an independent web utilities platform under the RajToolBox Network and is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.',
+      answer: 'No. RajSocialBox is an independent web utilities platform and is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.',
     },
     {
       question: 'Is it safe and allowed to download Instagram content?',

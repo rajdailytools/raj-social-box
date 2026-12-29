@@ -8,7 +8,6 @@ import { FOUNDER_INFO } from '../data/network';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SeoHead, buildBreadcrumbSchema, buildFaqSchema } from '../components/SeoHead';
-import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 import { NotFoundPage } from './NotFoundPage';
 
 export const GuideDetailPage: React.FC = () => {
@@ -69,8 +68,8 @@ export const GuideDetailPage: React.FC = () => {
         ]}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 xl:flex xl:items-start xl:justify-center xl:gap-8">
-        <article className="w-full max-w-4xl mx-auto xl:mx-0 min-w-0 space-y-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <article className="w-full min-w-0 space-y-10">
           <header className="space-y-4">
             <nav
               aria-label="Breadcrumb"
@@ -118,56 +117,39 @@ export const GuideDetailPage: React.FC = () => {
             </div>
           </header>
 
-          {/* Mobile-only 320x50 Banner below guide header */}
-          <div className="md:hidden -mx-4 sm:mx-0">
-            <AdsterraBanner key={`${guide.slug}-320x50`} unit="320x50" viewport="mobile" />
-          </div>
-
           <div className="rsb-glass rounded-[24px] p-6 sm:p-9 space-y-8">
             <p className="text-base sm:text-lg leading-relaxed text-[#0F172A] dark:text-slate-100 font-medium">
               {guide.intro}
             </p>
 
-            {guide.sections.map((section, sectionIdx) => (
-              <React.Fragment key={section.h2}>
-                <section className="space-y-4">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-                    {section.h2}
-                  </h2>
-                  {section.paragraphs.map((p, idx) => (
-                    <p
-                      key={idx}
-                      className="text-[15px] sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"
-                    >
-                      {p}
-                    </p>
-                  ))}
-                  {section.subSections && (
-                    <div className="space-y-4 pt-1">
-                      {section.subSections.map((sub) => (
-                        <div key={sub.h3} className="space-y-1.5">
-                          <h3 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
-                            {sub.h3}
-                          </h3>
-                          <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-                            {sub.body}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                {sectionIdx === 0 && guide.sections.length > 1 && (
-                  <div className="py-2 -mx-4 sm:mx-0">
-                    <AdsterraBanner
-                      key={`${guide.slug}-300x250`}
-                      unit="300x250"
-                      viewport="all"
-                    />
+            {guide.sections.map((section) => (
+              <section key={section.h2} className="space-y-4">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+                  {section.h2}
+                </h2>
+                {section.paragraphs.map((p, idx) => (
+                  <p
+                    key={idx}
+                    className="text-[15px] sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"
+                  >
+                    {p}
+                  </p>
+                ))}
+                {section.subSections && (
+                  <div className="space-y-4 pt-1">
+                    {section.subSections.map((sub) => (
+                      <div key={sub.h3} className="space-y-1.5">
+                        <h3 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
+                          {sub.h3}
+                        </h3>
+                        <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+                          {sub.body}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 )}
-              </React.Fragment>
+              </section>
             ))}
 
             <section className="rounded-2xl bg-slate-50 dark:bg-[#05070D]/80 border border-slate-200 dark:border-[#00E5FF]/25 p-5 sm:p-6 space-y-2.5">
@@ -183,8 +165,6 @@ export const GuideDetailPage: React.FC = () => {
               </p>
             </section>
           </div>
-
-          <AdsterraNativeBanner key={`${guide.slug}-native`} />
 
           {relatedTools.length > 0 && (
             <section className="space-y-4">
@@ -247,14 +227,6 @@ export const GuideDetailPage: React.FC = () => {
             </section>
           )}
         </article>
-
-        <div className="hidden xl:block w-[176px] shrink-0 sticky top-24">
-          <AdsterraBanner
-            key={`${guide.slug}-160x300`}
-            unit="160x300"
-            viewport="xl-desktop"
-          />
-        </div>
       </div>
     </>
   );

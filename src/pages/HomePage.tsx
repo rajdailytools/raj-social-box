@@ -19,7 +19,6 @@ import { TOOLS, getToolsByCategory, searchAndFilterTools } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { CategoryCarousel } from '../components/CategoryCarousel';
-import { NetworkDirectory } from '../components/NetworkDirectory';
 import { FaqAccordion } from '../components/FaqAccordion';
 import {
   SeoHead,
@@ -27,7 +26,6 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from '../components/SeoHead';
-import { AdsterraBanner, AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 const QUICK_SHORTCUTS = [
   {
@@ -82,19 +80,9 @@ const HOME_FAQS = [
       'No. RajSocialBox runs entirely inside your web browser. We never ask for social media login credentials, never scrape private profiles, and never auto-post without your authorization.',
   },
   {
-    question: 'What is the RajToolBox Network?',
-    answer:
-      'RajToolBox Network (rajtoolbox.com) is an ecosystem of 26 specialized online tool platforms founded by Raj Singh Sengar (B.Sc. Physics). RajSocialBox is the dedicated social media tools and digital productivity platform within the network.',
-  },
-  {
-    question: 'Where are my saved tools, images, calendars, and preferences stored?',
-    answer:
-      'Image resizing and YouTube thumbnail checks happen locally via HTML5 Canvas so files never leave your device. Saved tools, content calendars, and checklists are stored privately in localStorage.',
-  },
-  {
     question: 'Is RajSocialBox officially affiliated with Instagram, YouTube, TikTok, or other networks?',
     answer:
-      'No. RajSocialBox is an independent creator utility platform under the RajToolBox Network founded by Raj Singh Sengar. All platform names belong to their respective owners.',
+      'No. RajSocialBox is an independent creator utility platform founded by Raj Singh Sengar (B.Sc. Physics). All platform names belong to their respective owners.',
   },
 ];
 
@@ -156,7 +144,7 @@ export const HomePage: React.FC = () => {
     <>
       <SeoHead
         title="RajSocialBox – Free Online Social Media Tools & Calculators"
-        description={`${SITE_CONFIG.tagline} Explore ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories plus practical guides—part of the RajToolBox Network.`}
+        description={`${SITE_CONFIG.tagline} Explore ${TOOLS.length} free browser-based social media tools across ${CATEGORIES.length} categories plus practical guides on RajSocialBox.`}
         canonicalPath="/"
         schemas={[
           buildOrganizationSchema(),
@@ -402,11 +390,6 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* Mobile-only 320x50 Ad Placement */}
-      <div className="md:hidden max-w-7xl mx-auto px-0 sm:px-4 pt-2 pb-4">
-        <AdsterraBanner unit="320x50" viewport="mobile" />
-      </div>
 
       {/* 6. POPULAR SOCIAL MEDIA CATEGORIES — SLOW AUTO-SLIDING HORIZONTAL CAROUSEL (ALL 15) */}
       <section
@@ -684,10 +667,7 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* 12. EXPLORE THE RAJTOOLBOX NETWORK (ALL 26 WEBSITES) */}
-      <NetworkDirectory />
-
-      {/* 13. WHY CHOOSE RAJSOCIALBOX */}
+      {/* 12. WHY CHOOSE RAJSOCIALBOX */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#00E5FF] mb-1.5">
@@ -721,8 +701,8 @@ export const HomePage: React.FC = () => {
             {
               icon: ShieldCheck,
               color: '#168BFF',
-              title: 'RajToolBox Network',
-              text: `Founded by ${SITE_CONFIG.founder} (${SITE_CONFIG.founderEducation}) — one of 26 specialized platforms.`,
+              title: 'Independent & Transparent',
+              text: `Founded by ${SITE_CONFIG.founder} (${SITE_CONFIG.founderEducation}) for creators, marketers, and businesses worldwide.`,
             },
           ].map((item) => (
             <div key={item.title} className="rsb-glass rounded-[20px] p-6 space-y-3">
@@ -744,11 +724,6 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
-
-      {/* Native Ad Placement */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdsterraNativeBanner />
-      </div>
 
       {/* 15. FAQS (Section 16 is Footer via Layout) */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70 dark:border-[#1E2E4A]/70">

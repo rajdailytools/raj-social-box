@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Mail, ShieldCheck } from 'lucide-react';
+import { Mail, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_CONFIG } from '../data/categories';
-import { FOUNDER_INFO, PARENT_NETWORK } from '../data/network';
+import { FOUNDER_INFO } from '../data/network';
 
 export const Footer: React.FC = () => {
   return (
@@ -26,17 +26,7 @@ export const Footer: React.FC = () => {
 
             <div className="pt-1 flex items-center gap-2.5 text-xs text-[#4B5B73] dark:text-[#AAB4C5]">
               <ShieldCheck className="w-4 h-4 text-[#00E5FF] shrink-0" />
-              <span>
-                Part of{' '}
-                <a
-                  href={PARENT_NETWORK.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#0F172A] dark:text-white hover:text-[#00E5FF] transition-colors"
-                >
-                  {PARENT_NETWORK.name}
-                </a>
-              </span>
+              <span>Independent Browser-Based Social Media Platform</span>
             </div>
           </div>
 
@@ -70,48 +60,15 @@ export const Footer: React.FC = () => {
                   About the Founder
                 </Link>
               </li>
-              <li>
-                <a
-                  href={PARENT_NETWORK.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#FF1744] dark:hover:text-[#00E5FF] transition-colors"
-                >
-                  <span>{PARENT_NETWORK.name}</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" />
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Our Network */}
+          {/* Contact */}
           <div className="lg:col-span-2 space-y-3.5">
             <h2 className="text-xs font-extrabold tracking-widest uppercase text-[#FF1744] dark:text-[#FF6B00]">
-              Our Network
+              Contact
             </h2>
-            <ul className="space-y-2.5 text-sm text-[#4B5B73] dark:text-[#AAB4C5]">
-              <li>
-                <Link to="/#network" className="hover:text-[#FF1744] dark:hover:text-[#00E5FF] transition-colors">
-                  View All 26 Websites
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={PARENT_NETWORK.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#FF1744] dark:hover:text-[#00E5FF] transition-colors"
-                >
-                  <span>Visit RajToolBox.com</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" />
-                </a>
-              </li>
-            </ul>
-
-            <div className="pt-2 space-y-2.5">
-              <h2 className="text-xs font-extrabold tracking-widest uppercase text-[#FF1744] dark:text-[#FF6B00]">
-                Contact
-              </h2>
+            <div className="space-y-2.5">
               <a
                 href={`mailto:${FOUNDER_INFO.email}`}
                 className="flex items-center gap-2 text-sm text-[#0F172A] dark:text-white hover:text-[#FF1744] dark:hover:text-[#00E5FF] transition-colors break-all"
@@ -141,7 +98,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4B5B73] dark:text-[#AAB4C5]">
-          <p>© 2026 RajSocialBox. Part of RajToolBox Network. All Rights Reserved.</p>
+          <p>© 2026 RajSocialBox. All Rights Reserved.</p>
           <p>
             Independent creator utilities &amp; guides. Founded by{' '}
             <Link to="/about-founder" className="font-semibold text-[#0F172A] dark:text-white hover:text-[#00E5FF]">

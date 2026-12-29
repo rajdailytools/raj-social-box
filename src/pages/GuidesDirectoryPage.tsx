@@ -4,7 +4,6 @@ import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
 import { GUIDES, GUIDE_CATEGORIES, GuideCategory } from '../data/guides';
 import { TOOLS } from '../data/tools';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
-import { AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 export const GuidesDirectoryPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -182,8 +181,6 @@ export const GuidesDirectoryPage: React.FC = () => {
             ))}
           </div>
         )}
-
-        <AdsterraNativeBanner />
       </div>
     </>
   );

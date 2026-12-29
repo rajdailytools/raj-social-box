@@ -54,15 +54,13 @@ export const GlobalSearchModal: React.FC = () => {
     ).slice(0, 4);
   }, [query]);
 
-  const matchFounderOrNetwork = useMemo(() => {
+  const matchFounder = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return false;
     return (
       'raj singh sengar'.includes(q) ||
       q.includes('founder') ||
-      q.includes('physics') ||
-      q.includes('rajtoolbox') ||
-      q.includes('network')
+      q.includes('physics')
     );
   }, [query]);
 
@@ -143,11 +141,11 @@ export const GlobalSearchModal: React.FC = () => {
         </div>
 
         <div className="max-h-[62vh] overflow-y-auto p-4 space-y-5">
-          {matchFounderOrNetwork && (
+          {matchFounder && (
             <div>
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-2 px-2">
                 <User className="w-3.5 h-3.5" />
-                <span>Founder &amp; Network</span>
+                <span>Founder</span>
               </p>
               <button
                 type="button"
@@ -156,10 +154,10 @@ export const GlobalSearchModal: React.FC = () => {
               >
                 <div>
                   <p className="text-sm font-semibold text-[#0F172A] dark:text-white">
-                    Raj Singh Sengar – Founder of RajToolBox Network
+                    Raj Singh Sengar – Founder of RajSocialBox
                   </p>
                   <p className="text-[11px] text-[#4B5B73] dark:text-[#AAB4C5]">
-                    B.Sc. Physics · 26 Specialized Digital Platforms
+                    B.Sc. Physics · Independent Creator Utilities Platform
                   </p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#00E5FF] shrink-0" />

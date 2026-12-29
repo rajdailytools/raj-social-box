@@ -13,7 +13,6 @@ import {
   buildFaqSchema,
   buildSoftwareAppSchema,
 } from '../components/SeoHead';
-import { AdsterraNativeBanner } from '../components/ads/AdsterraAds';
 
 import { ToolBioGenerator } from '../components/tools/ToolBioGenerator';
 import { ToolCaptionGenerator } from '../components/tools/ToolCaptionGenerator';
@@ -317,9 +316,6 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ tool }) => {
             </div>
           )}
         </section>
-
-        {/* Native Banner below the interactive workspace and educational guide */}
-        <AdsterraNativeBanner key={`${tool.slug}-native`} />
 
         {/* 6. Tool FAQs */}
         <section className="space-y-4">

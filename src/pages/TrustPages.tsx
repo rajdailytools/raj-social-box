@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Copy, ExternalLink, Info, Mail, Send, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Copy, Info, Mail, Send, ShieldCheck } from 'lucide-react';
 import { CATEGORIES, SITE_CONFIG } from '../data/categories';
-import { FOUNDER_INFO, PARENT_NETWORK } from '../data/network';
+import { FOUNDER_INFO } from '../data/network';
 import { GUIDES } from '../data/guides';
 import { TOOLS } from '../data/tools';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
@@ -57,9 +57,9 @@ export const AboutPage: React.FC = () => (
   <TrustWrapper
     title="About RajSocialBox"
     seoTitle="About RajSocialBox – Social Media Tools & Digital Productivity Platform"
-    description="Learn about RajSocialBox, our free browser-based social media tools and creator guides, our relationship with RajToolBox Network, and founder Raj Singh Sengar."
+    description="Learn about RajSocialBox, our free browser-based social media tools and creator guides, and founder Raj Singh Sengar."
     path="/about"
-    eyebrow={PARENT_NETWORK.name}
+    eyebrow={SITE_CONFIG.brandName}
   >
     <div className="space-y-2">
       <p className="text-xs font-extrabold uppercase tracking-widest text-[#0088AA] dark:text-[#00E5FF]">
@@ -106,26 +106,6 @@ export const AboutPage: React.FC = () => (
           publishing routines.
         </li>
       </ul>
-    </div>
-
-    <div className="space-y-2">
-      <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">
-        Part of the RajToolBox Network
-      </h2>
-      <p>
-        RajSocialBox is one of <strong>26 specialized digital platforms</strong> inside the{' '}
-        <a
-          href={PARENT_NETWORK.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-[#168BFF] dark:text-[#00E5FF] hover:underline inline-flex items-center gap-1"
-        >
-          <span>{PARENT_NETWORK.name}</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>{' '}
-        ({PARENT_NETWORK.domainLabel})—an ecosystem focused on practical online tools across
-        development, careers, education, business, video, marketing, and everyday digital life.
-      </p>
     </div>
 
     {/* Founder Introduction Card */}
@@ -409,15 +389,6 @@ export const PrivacyPolicyPage: React.FC = () => (
       <Link to="/about-founder" className="underline hover:text-[#00E5FF]">
         {FOUNDER_INFO.name}
       </Link>
-      , part of the{' '}
-      <a
-        href={PARENT_NETWORK.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline hover:text-[#00E5FF]"
-      >
-        {PARENT_NETWORK.name}
-      </a>
       ), protecting visitor privacy is foundational to how every tool is engineered.
     </p>
 
@@ -480,7 +451,7 @@ export const TermsPage: React.FC = () => (
     eyebrow="Legal Terms"
   >
     <p className="text-xs font-mono text-slate-500 dark:text-[#AAB4C5]">
-      Effective Date: December 24, 2026 · Owner: {FOUNDER_INFO.name} ({PARENT_NETWORK.name})
+      Effective Date: December 24, 2026 · Owner: {FOUNDER_INFO.name} ({SITE_CONFIG.brandName})
     </p>
     <p>
       By accessing and using <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain}/), you
@@ -502,7 +473,7 @@ export const TermsPage: React.FC = () => (
       <p>
         You retain full ownership of all captions, bios, calendars, campaign plans, and images you
         create or resize using our tools. The RajSocialBox brand identity and interface code belong to{' '}
-        {FOUNDER_INFO.name} / {PARENT_NETWORK.name}.
+        {FOUNDER_INFO.name} / {SITE_CONFIG.brandName}.
       </p>
     </div>
 
@@ -531,7 +502,7 @@ export const DisclaimerPage: React.FC = () => (
       </h2>
       <p>
         <strong>{SITE_CONFIG.brandName}</strong> is an independent web utility platform owned by{' '}
-        <strong>{FOUNDER_INFO.name}</strong> under the <strong>{PARENT_NETWORK.name}</strong>. It is{' '}
+        <strong>{FOUNDER_INFO.name}</strong>. It is{' '}
         <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to
         Instagram, Meta Platforms Inc., Facebook, YouTube, Google LLC, X Corp., LinkedIn, TikTok,
         Snapchat, or Pinterest. All product names, logos, and trademarks are the property of their

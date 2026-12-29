@@ -260,7 +260,7 @@ const RAW_EXISTING_TOOLS: ToolDefinition[] = [
       {
         question: 'Is RajSocialBox affiliated with Instagram?',
         answer:
-          'No. RajSocialBox is an independent web utility within the RajToolBox Network and has no official affiliation with Instagram or Meta.',
+          'No. RajSocialBox is an independent web utility platform and has no official affiliation with Instagram or Meta.',
       },
     ],
     relatedToolSlugs: [
